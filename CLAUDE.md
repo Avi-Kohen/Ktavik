@@ -7,9 +7,10 @@ derivable from the code or the git history.
   time budget. Do not duplicate it here — link to it.
 - **Glossary:** `GLOSSARY_HE.md` (Hebrew, internal). Avi's personal learning glossary, ordered by
   when each concept becomes relevant. When introducing a new term, check whether it belongs there.
-- **Language:** conversations with Avi are in English, and so is everything committed to this
-  repo — it is read by employers and contributors. The two Hebrew files above are the deliberate
-  exceptions; both are marked internal.
+- **Language:** conversations with Avi are in Hebrew, with technical terms left in English (see
+  *Language of replies* below). Everything committed to this repo is in English — it is read by
+  employers and contributors. The two Hebrew files above are the deliberate exceptions; both are
+  marked internal.
 
 ---
 
@@ -20,11 +21,11 @@ derivable from the code or the git history.
 | Phase | 1 — synthetic data generator (starting) |
 | Started | August 2026 |
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
-| First showable milestone | Vertical skeleton, Phase 2.5 (~January 2027) |
-| Impressive milestone | End of Phase 3 (~March 2027) |
-| **Last completed** | Phase 0 closed. Documentation site on Zensical, deployed from CI; ADR-0003 records the choice. |
-| **Next step** | Phase 1 — the synthetic data generator. Start with font collection and licence review. |
-| **Updated** | 2026-09-26 |
+| First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
+| Impressive milestone | End of Phase 3 (~July 2027) |
+| **Last completed** | Post-break housekeeping: environment rebuilt after the repo moved, CI on least privilege, dev toolchain and Zensical 0.1.5 upgraded. |
+| **Next step** | Phase 1 — font collection and licence review, ending in the first visible output: one word in one font, rendered to a PNG in the README. |
+| **Updated** | 2026-12-08 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 
@@ -220,18 +221,26 @@ Every such pointer is paired with the *why* — why we pin the version at all, w
 not. The command is a means; the reasoning is the thing he has to be able to defend in an interview.
 If he is stuck after a real attempt, narrow the hint rather than jumping to the answer.
 
+**Exception — mechanical housekeeping** (decided 2026-12-08). For steps with no learning value of
+their own — syncing git, repairing an environment, bumping dependencies — Avi chose to receive the
+commands directly, in batches, each with its success criteria and a one-line *why*, and to paste
+output only when something fails. Hints return with Phase work.
+
 ### Language of replies
 
-Replies to Avi are in English, as of 2026-08-16.
+Replies to Avi are in **Hebrew, with technical terms kept in English** inside the sentence, as of
+2026-12-06.
 
-Hebrew was the original choice and was dropped deliberately. Replies rendered in a terminal, where
-mixing right-to-left and left-to-right text on one line reorders it, so the rule was that Hebrew and
-Latin script could never share a line. Every technical term — and they are all English — had to be
-lifted out of the sentence onto a line of its own. The result was stiff, high-register Hebrew that
-read as translated. Clarity is worth more than comfort here.
+The rule has changed twice, and the history explains it. Hebrew was the original choice. On
+2026-08-16 it was dropped for English: replies were rendered in a terminal, where mixing
+right-to-left and left-to-right text on one line reorders it, so every technical term had to be
+lifted onto a line of its own and the Hebrew read as translated. Sessions now run in the Claude app,
+which renders mixed Hebrew and English correctly, and Avi asked to return to Hebrew. If a session
+runs in a terminal again, the rendering problem comes back with it — raise it rather than silently
+working around it.
 
-English is also the language of this repository, of every library's documentation, of every error
-message he will read, and of the interviews this project exists to pass.
+Technical terms stay in English because that is how he will meet them: in this repository, in every
+library's documentation, in every error message, and in the interviews this project exists to pass.
 
 `PROJECT_PLAN.md` and `GLOSSARY_HE.md` stay in Hebrew. They are Avi's own documents, both marked
 internal, and rewriting them buys nothing.
@@ -244,8 +253,10 @@ See `PROJECT_PLAN.md` §6 for the full register. The two that shape day-to-day d
 
 - **sim-to-real gap.** Mitigated by building the real evaluation set in Phase 2, not Phase 3. If the
   gap turns out large, that is a finding, not a failure — Phase 1 gets rebuilt from it.
-- **Burnout across ~10 months.** Phase 3 is the danger zone. Public repo plus a monthly demo video
-  are the countermeasures.
+- **Burnout across ~10 months.** It has already materialised twice, both times before Phase 3 — the
+  register had named Phase 3 as the danger zone, and that assumption was wrong. Countermeasures in
+  force from 2026-12-08: at least one merged PR every week, and from Phase 1 onwards a new image in
+  the README every two weeks. The monthly demo video starts once there is a demo.
 
 ---
 
