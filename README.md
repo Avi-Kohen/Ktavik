@@ -5,8 +5,9 @@ Hebrew script, and the Android application that puts it in your hand at the dig 
 
 **Documentation:** <https://avi-kohen.github.io/Ktavik/>
 
-> **Status:** Phase 0 of 6. The engineering foundation is in place; no recognition model
-> exists yet. See [Status](#status) for exactly what runs today.
+> **Status:** Phase 0 of 6 is complete — the engineering foundation is in place. Phase 1, the
+> synthetic data generator, is next. No recognition model exists yet; see [Status](#status)
+> for exactly what runs today.
 
 ---
 
@@ -147,6 +148,7 @@ and consequences including the costs.
 
 - [ADR-0001 — Monorepo with a uv workspace](docs/adr/0001-monorepo-with-uv-workspace.md)
 - [ADR-0002 — CRNN + CTC for recognition, before TrOCR](docs/adr/0002-crnn-ctc-before-trocr.md)
+- [ADR-0003 — Zensical for the documentation site](docs/adr/0003-zensical-for-the-documentation-site.md)
 
 ## Roadmap
 

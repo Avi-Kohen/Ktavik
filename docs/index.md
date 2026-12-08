@@ -24,7 +24,7 @@ computer vision project that ends in a translation, not a translation system.
 
 ## What exists today
 
-**Phase 0 of 6 — the engineering foundation.** A reproducible `uv` workspace, strict
+**Phase 0 of 6 is complete — the engineering foundation.** A reproducible `uv` workspace, strict
 linting and type checking, tests, pre-commit hooks across three git stages, CI that
 gates every pull request, and this documentation site.
 
@@ -43,3 +43,4 @@ considered, and consequences including what the decision costs.
 
 - [ADR-0001 — Monorepo with a uv workspace](adr/0001-monorepo-with-uv-workspace.md)
 - [ADR-0002 — CRNN + CTC for recognition, before TrOCR](adr/0002-crnn-ctc-before-trocr.md)
+- [ADR-0003 — Zensical for the documentation site](adr/0003-zensical-for-the-documentation-site.md)
