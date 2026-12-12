@@ -44,3 +44,4 @@ considered, and consequences including what the decision costs.
 - [ADR-0001 — Monorepo with a uv workspace](adr/0001-monorepo-with-uv-workspace.md)
 - [ADR-0002 — CRNN + CTC for recognition, before TrOCR](adr/0002-crnn-ctc-before-trocr.md)
 - [ADR-0003 — Zensical for the documentation site](adr/0003-zensical-for-the-documentation-site.md)
+- [ADR-0004 — Vendor the fonts in the repository](adr/0004-vendor-the-fonts-in-the-repository.md)

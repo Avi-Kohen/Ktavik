@@ -149,6 +149,7 @@ and consequences including the costs.
 - [ADR-0001 — Monorepo with a uv workspace](docs/adr/0001-monorepo-with-uv-workspace.md)
 - [ADR-0002 — CRNN + CTC for recognition, before TrOCR](docs/adr/0002-crnn-ctc-before-trocr.md)
 - [ADR-0003 — Zensical for the documentation site](docs/adr/0003-zensical-for-the-documentation-site.md)
+- [ADR-0004 — Vendor the fonts in the repository](docs/adr/0004-vendor-the-fonts-in-the-repository.md)
 
 ## Roadmap
 
@@ -173,6 +174,23 @@ a translation, on a real device.
 - [InscriptiFact, USC](http://www.inscriptifact.com/aboutus/index.shtml) — image archive
 - [Culmus Ancient Semitic fonts](https://culmus.sourceforge.io/ancient/index.html)
 
+## Third-party fonts
+
+The synthetic data generator renders with ten third-party fonts, vendored in
+[`packages/synth/src/ktavik_synth/fonts/`](packages/synth/src/ktavik_synth/fonts/). They are
+not covered by this project's licence; each keeps its own, next to the files:
+
+- **Culmus Ancient Semitic Scripts** (eight fonts, with their FontForge sources) — GPL-2.0
+  with the font exception
+- **Noto Sans Phoenician** — SIL Open Font License 1.1
+- **Paleo-Hebrew Abjad** — SIL Open Font License 1.1
+
+Images rendered with these fonts are not covered by either font licence. The source,
+checksum and licence of every font, and the reason for each of the fifteen that were
+evaluated and left out, are in
+[`fonts.toml`](packages/synth/src/ktavik_synth/fonts.toml). Why the fonts are vendored at all
+is [ADR-0004](docs/adr/0004-vendor-the-fonts-in-the-repository.md).
+
 ## License
 
-Apache 2.0. See [LICENSE](LICENSE).
+Apache 2.0 for everything except the third-party fonts above. See [LICENSE](LICENSE).
