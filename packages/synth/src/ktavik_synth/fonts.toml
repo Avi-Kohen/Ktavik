@@ -1,0 +1,363 @@
+# Ktavik synthetic data generator: font manifest.
+#
+# One [[font]] entry for every font we evaluated, including the ones we do not use, so that
+# each decision is recorded together with its reason. Core and experiment fonts are vendored
+# in fonts/ next to this file; excluded fonts are not. See ADR-0004.
+#
+# Required fields:
+#   id          short unique name
+#   file        path relative to fonts/ next to this file; for excluded fonts, which are not
+#               vendored, the path the file would have there
+#   source_url  where the file was obtained
+#   retrieved   date it was downloaded
+#   license     SPDX license expression
+#   encoding    "phoenician" (U+10900 block) or "hebrew" (U+05D0 block); the loader checks it
+#               against the font's cmap
+#   group       "core", "experiment" or "excluded"
+#   sha256      checksum of the file; the loader refuses a file that does not match
+#
+# Optional fields:
+#   archive       the downloaded archive the file was extracted from
+#   derived_from  the inscription or manuscript the letterforms are based on
+#   era           its date, as given by the source
+#   notes         anything else a reader needs to know about provenance
+#   reason        present if and only if group = "excluded"
+#
+# Historical metadata for the Culmus fonts follows the Culmus 0.06-1 README.
+
+# --- Core: the training set ---------------------------------------------------
+
+[[font]]
+id = "culmus-gezer"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Paleo-Gezer.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "phoenician"
+derived_from = "The Gezer calendar"
+era = "10C BCE"
+group = "core"
+sha256 = "7bebbe6631d15c9a6c1fe4ca97b2c8571d23bf5fab88ef286be70c6669cc3d3b"
+
+[[font]]
+id = "culmus-mesha"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Paleo-Mesha.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "phoenician"
+derived_from = "The Mesha stele (Moabite Stone)"
+era = "850 BCE"
+group = "core"
+sha256 = "b28703487a171f2fdb0390b7a48f2f9b0b237bc34e1c6a067c386bdeb96f76ae"
+
+[[font]]
+id = "culmus-siloam"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Paleo-Siloam.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "phoenician"
+derived_from = "The Siloam inscription"
+era = "703 BCE"
+group = "core"
+sha256 = "906b4915bebb067365e671d8af945d3d9bfe8345ffd033d939270e4d7ac70280"
+
+[[font]]
+id = "culmus-lachish"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Paleo-Lachish.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "phoenician"
+derived_from = "Lachish ostraca"
+era = "~500 BCE"
+group = "core"
+sha256 = "311261e5321848316c42b21f5195d45558df470852a2bba23e78bc040856b877"
+
+[[font]]
+id = "culmus-qumran-paleo"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Paleo-Qumran.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "phoenician"
+derived_from = "Leviticus scroll, Qumran"
+era = "~2C BCE"
+group = "core"
+sha256 = "09f57d68095946ab9f724132b46ba744a28b4eaa21a478bbe2af6919a4862c26"
+
+[[font]]
+id = "culmus-ahiram"
+file = "culmus-ancient-0.06-1/fonts/Phoenician-Ahiram.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "phoenician"
+derived_from = "Ahiram of Gebel sarcophagus"
+era = "~1200 BCE"
+group = "core"
+sha256 = "22790cd588598f836b0e5a00ce348389a46b1c8cbe423756ef403a0f0fa42d4d"
+
+[[font]]
+id = "noto-sans-phoenician"
+file = "noto-sans-phoenician/NotoSansPhoenician-Regular.ttf"
+source_url = "https://github.com/google/fonts/tree/main/ofl/notosansphoenician"
+retrieved = 2026-12-08
+license = "OFL-1.1"
+encoding = "phoenician"
+group = "core"
+notes = "Modern sans-serif design, not modelled on a single inscription. Fetched from the main branch, which is not pinned."
+sha256 = "9c248001ff674977172c89fb7686faf22b827b63641d0122352523f31780d1f4"
+
+[[font]]
+id = "paleo-hebrew-abjad"
+file = "paleo-hebrew-abjad/PaleoHebrewAbjad.ttf"
+source_url = "https://sourceforge.net/projects/paleo-hebrew-abjad/files/"
+archive = "PaleoHebrewAbjad-1.1.0.zip"
+retrieved = 2026-12-08
+license = "OFL-1.1"
+encoding = "hebrew"
+group = "core"
+notes = "A constructivist idealisation of the script, not modelled on a single inscription. Reserved Font Name: \"Paleo-Hebrew Abjad\"."
+sha256 = "256383694cf73fa5c5aa3bec9eeea41488345d929df34375598d1091aef4081e"
+
+# --- Experiment: measured with and without in Phase 2 -------------------------
+
+[[font]]
+id = "culmus-aramaic-early-br-rkb"
+file = "culmus-ancient-0.06-1/fonts/Aramaic-Early-Br-Rkb.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "phoenician"
+derived_from = "Bar Rkb inscription"
+era = "8C BCE"
+group = "experiment"
+notes = "Old Aramaic, close to contemporary Paleo-Hebrew but a distinct script. Phase 2 measures the real-set CER with and without it."
+sha256 = "cc798ea9b34d13de4f79d84cff8e44eec908c5273686c770c4469220c5dfd4b8"
+
+[[font]]
+id = "culmus-samaritan"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Samaritan.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Samaritan Pentateuch"
+era = "14C CE"
+group = "experiment"
+notes = "A late descendant of Paleo-Hebrew. Phase 2 measures the real-set CER with and without it."
+sha256 = "b6b927c30a697254f457fc2d468e220c0fd85905dddaef28ac3a742b066a1083"
+
+# --- Excluded -----------------------------------------------------------------
+
+[[font]]
+id = "culmus-proto-canaanite"
+file = "culmus-ancient-0.06-1/fonts/Proto-Canaanite.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "phoenician"
+derived_from = "Sarabit al-Kadim inscriptions"
+era = "~1500 BCE"
+group = "excluded"
+reason = "Predates the target Paleo-Hebrew script; its earlier letterforms are outside the intended training distribution."
+sha256 = "dd5a1e0a4e4bc9db180f76fd845ae93c538629ad1a9871578ea028f187f2537f"
+
+[[font]]
+id = "culmus-aramaic-viibce"
+file = "culmus-ancient-0.06-1/fonts/Aramaic-VIIBCE.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Gozne inscription"
+era = "7C BCE"
+group = "excluded"
+reason = "Aramaic script, outside the intended training distribution."
+sha256 = "cd3f4969b18ebef83e0dc2dc23856ddf128452908617ab51e4d2ef3b75bc8d0e"
+
+[[font]]
+id = "culmus-aramaic-imperial-yeb"
+file = "culmus-ancient-0.06-1/fonts/Aramaic-Imperial-Yeb.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Yeb (Elephantine) papyri"
+era = "407 BCE"
+group = "excluded"
+reason = "Imperial Aramaic script, outside the intended training distribution."
+sha256 = "d6d3e6bc13218f4d2486320602540ff18646408cbb8db94c6c2e085a5323bc9e"
+
+[[font]]
+id = "culmus-square-isaiah"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Square-Isaiah.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Great Isaiah scroll, Qumran"
+era = "2C BCE"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "565da32402dd198837d4f5c810e1197aef3e9a06bee7ccbad579526b114579c9"
+
+[[font]]
+id = "culmus-square-habakkuk"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Square-Habakkuk.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Habakkuk Commentary, Qumran"
+era = "~0 CE"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "564af99aea05f993cf2a72bf90182886a8ae455a349d719ca0ba8cf79e87b12c"
+
+[[font]]
+id = "culmus-square-benkosba"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Square-BenKosba.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Bar Kochba letters"
+era = "~130 CE"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "e8d4b10085821cb4e699acb4a4af700a956f4c3cafc3dd162c4a65561b5016bd"
+
+[[font]]
+id = "culmus-square-bet-shearim"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-Square-Bet-Shearim.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Bet Shearim burial inscriptions"
+era = "3C CE"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "f7a4518d84843eb3dab673c76b8caf3b7aa8175550f5ce59bd4d963ff5e5301b"
+
+[[font]]
+id = "culmus-soferstam-ashkenaz"
+file = "culmus-ancient-0.06-1/fonts/Hebrew-SoferStam-Ashkenaz.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Traditional Torah scroll letterforms"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "489282cc311daa1344b0cb57d2b8dba108dc346f02cce62c6baf4ca97ba24b8b"
+
+[[font]]
+id = "culmus-keter-aram-tsova"
+file = "culmus-ancient-0.06-1/fonts/KeterAramTsova.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "(GPL-2.0-only WITH Font-exception-2.0) AND MIT"
+encoding = "hebrew"
+derived_from = "Aleppo Codex"
+era = "10C CE"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "88dea1f13dfff4160a98091368015f9c8c426b09bb4db96769ae7475626cbaa6"
+
+[[font]]
+id = "culmus-makabi-yg"
+file = "culmus-ancient-0.06-1/fonts/MakabiYG.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "GPL-2.0-only WITH Font-exception-2.0"
+encoding = "hebrew"
+derived_from = "Great Isaiah scroll, modernised"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "6a43e1cd688588566565417ba5a5281f9b9cba4b006a5e4cbbc98e8b4e348b69"
+
+[[font]]
+id = "culmus-keter-yg-medium"
+file = "culmus-ancient-0.06-1/fonts/KeterYG-Medium.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "(GPL-2.0-only WITH Font-exception-2.0) AND MIT"
+encoding = "hebrew"
+derived_from = "Aleppo Codex, modernised"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "1e56bfd8f81ecb043c0c308ff24a352e290e1b5ac86a9ff5fb8ad358cb5c33ee"
+
+[[font]]
+id = "culmus-keter-yg-medium-oblique"
+file = "culmus-ancient-0.06-1/fonts/KeterYG-MediumOblique.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "(GPL-2.0-only WITH Font-exception-2.0) AND MIT"
+encoding = "hebrew"
+derived_from = "Aleppo Codex, modernised"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "67d5f14234fc5ff6051a2f7148f35f59134cb8275d55ea6d8042633b166e8416"
+
+[[font]]
+id = "culmus-keter-yg-bold"
+file = "culmus-ancient-0.06-1/fonts/KeterYG-Bold.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "(GPL-2.0-only WITH Font-exception-2.0) AND MIT"
+encoding = "hebrew"
+derived_from = "Aleppo Codex, modernised"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "0ca04f6eb7a7b22c3227e30a09876f8fadac5e18a3ecfb17485f3b78ef4d78b7"
+
+[[font]]
+id = "culmus-keter-yg-bold-oblique"
+file = "culmus-ancient-0.06-1/fonts/KeterYG-BoldOblique.ttf"
+source_url = "https://sourceforge.net/projects/culmus/files/ancient_fonts/AncientSemiticFonts-0.06-1/"
+archive = "AncientSemiticFonts-0.06-1.TTF.tgz"
+retrieved = 2026-12-08
+license = "(GPL-2.0-only WITH Font-exception-2.0) AND MIT"
+encoding = "hebrew"
+derived_from = "Aleppo Codex, modernised"
+group = "excluded"
+reason = "Square (Ashuri) script, a different sign system from Paleo-Hebrew."
+sha256 = "14af71ba45e39143841654ec8de53d195e39c9d05b7a8f831cae66cde17e9752"
+
+[[font]]
+id = "robo-paleoheb"
+file = "robo-paleoheb/Robo-PaleoHeb.ttf"
+source_url = "https://github.com/edenberger/Robo-PaleoHeb"
+retrieved = 2026-12-08
+license = "Apache-2.0"
+encoding = "hebrew"
+group = "excluded"
+reason = "The only evidence for its Apache-2.0 licence is one sentence in the repository README. Not vendored until the original author confirms it (ADR-0004)."
+notes = "Derived from Kris J. Udd's Paleo-Hebrew font. The repository README states that Udd approved new versions under Apache-2.0; that statement is the only evidence of the relicensing. Fetched from the master branch, which is not pinned."
+sha256 = "e4974f0a1c20ff7060e2b6bf3b595930e51bcbbbd8e6dd23019c292d8fae7445"
