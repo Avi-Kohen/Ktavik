@@ -18,14 +18,14 @@ derivable from the code or the git history.
 
 | | |
 |---|---|
-| Phase | 1 — synthetic data generator (starting) |
+| Phase | 1 — synthetic data generator (in progress) |
 | Started | August 2026 |
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Post-break housekeeping: environment rebuilt after the repo moved, CI on least privilege, dev toolchain and Zensical 0.1.5 upgraded. |
-| **Next step** | Phase 1 — font collection and licence review, ending in the first visible output: one word in one font, rendered to a PNG in the README. |
-| **Updated** | 2026-12-08 |
+| **Last completed** | Phase 1, step 1: 25 fonts evaluated; 10 vendored with a manifest of sources, licences and checksums (ADR-0004). |
+| **Next step** | A font loader that reads the manifest, verifies checksum and encoding, and renders the core-font specimen for the README. |
+| **Updated** | 2026-12-12 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 
