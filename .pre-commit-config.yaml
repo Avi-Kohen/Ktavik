@@ -5,8 +5,11 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # Vendored third-party files are kept byte-for-byte as distributed (ADR-0004).
       - id: trailing-whitespace
+        exclude: ^packages/synth/src/ktavik_synth/fonts/
       - id: end-of-file-fixer
+        exclude: ^packages/synth/src/ktavik_synth/fonts/
       - id: check-yaml
       - id: check-toml
       - id: check-merge-conflict
