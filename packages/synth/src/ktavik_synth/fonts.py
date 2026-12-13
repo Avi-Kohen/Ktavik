@@ -1,14 +1,17 @@
 """Load the fonts the synthetic data generator renders with.
 
 Every font is described in fonts.toml, next to this module. The generator never opens a
-font file directly: it goes through load_manifest(), so every font it uses has a recorded
-source, licence and checksum.
+font file directly: it goes through fonts_in_use(), which reads the manifest and refuses any
+font whose bytes or encoding do not match what the manifest records.
 """
 
+import hashlib
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
+
+from fontTools.ttLib import TTFont
 
 Encoding = Literal["phoenician", "hebrew"]
 Group = Literal["core", "experiment", "excluded"]
@@ -82,4 +85,33 @@ def load_manifest(path: Path = MANIFEST) -> list[FontSpec]:
                 derived_from=entry.get("derived_from"),
             )
         )
+    return specs
+
+
+def verify(spec: FontSpec) -> None:
+    """Refuse a font whose file or encoding does not match its manifest entry."""
+    if spec.group == "excluded":
+        raise FontError(f"{spec.id}: excluded fonts are not vendored and cannot be used")
+    if not spec.path.is_file():
+        raise FontError(f"{spec.id}: {spec.path} does not exist")
+
+    digest = hashlib.sha256(spec.path.read_bytes()).hexdigest()
+    if digest != spec.sha256:
+        raise FontError(f"{spec.id}: checksum {digest} does not match the manifest")
+
+    # A missing code point would not raise anywhere else: the renderer would quietly draw the
+    # font's empty box while the label still names the letter.
+    with TTFont(spec.path) as font:
+        cmap = font.getBestCmap() or {}
+    missing = [cp for cp in spec.codepoints if cp not in cmap]
+    if missing:
+        names = ", ".join(f"U+{cp:04X}" for cp in missing)
+        raise FontError(f"{spec.id}: no glyph for {names} in the {spec.encoding} block")
+
+
+def fonts_in_use() -> list[FontSpec]:
+    """The core and experiment fonts, each one verified before it is returned."""
+    specs = [spec for spec in load_manifest() if spec.group != "excluded"]
+    for spec in specs:
+        verify(spec)
     return specs
