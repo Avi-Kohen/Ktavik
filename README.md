@@ -5,9 +5,9 @@ Hebrew script, and the Android application that puts it in your hand at the dig 
 
 **Documentation:** <https://avi-kohen.github.io/Ktavik/>
 
-> **Status:** Phase 0 of 6 is complete — the engineering foundation is in place. Phase 1, the
-> synthetic data generator, is next. No recognition model exists yet; see [Status](#status)
-> for exactly what runs today.
+> **Status:** Phase 1 of 6 — the synthetic data generator — is in progress. Its fonts are
+> chosen and verified; nothing is rendered into training data yet, and no recognition model
+> exists. See [Status](#status) for exactly what runs today.
 
 ---
 
@@ -73,7 +73,7 @@ Honest accounting of what exists today.
 | | |
 |---|---|
 | ✅ **Phase 0 — foundations** | Reproducible environment, quality gates, CI, branch protection, first ADRs |
-| ⬜ Phase 1 — synthetic data generator | |
+| 🔄 **Phase 1 — synthetic data generator** | Ten fonts chosen, vendored and verified on load; rendering next |
 | ⬜ Phase 2 — glyph classifier + real evaluation set | |
 | ⬜ Phase 2.5 — vertical skeleton, first end-to-end demo | |
 | ⬜ Phase 3 — line-level detection and recognition | |
@@ -85,6 +85,13 @@ Honest accounting of what exists today.
 pinned by `uv.lock`, ruff and mypy in strict mode, pytest, pre-commit hooks across three
 git stages, and a CI workflow that gates every pull request. There is no model yet, and
 no accuracy to report.
+
+The generator's first module loads its fonts through a
+[manifest](packages/synth/src/ktavik_synth/fonts.toml) and refuses any font whose checksum,
+or whose coverage of the 22 letters, does not match what the manifest records. These are the
+ten fonts it accepts, alef to tav, right to left:
+
+![The ten fonts in use, one row each, with the 22 letters from alef on the right to tav on the left](docs/assets/font-specimen.png)
 
 ## Architecture
 
@@ -133,6 +140,12 @@ That is the whole setup. To run the checks:
 uv run ruff check .
 uv run mypy
 uv run pytest
+```
+
+To regenerate the font specimen above:
+
+```bash
+uv run python -m ktavik_synth.specimen docs/assets/font-specimen.png
 ```
 
 To install the git hooks, once per clone:
