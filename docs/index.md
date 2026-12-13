@@ -30,11 +30,17 @@ gates every pull request, and this documentation site.
 
 There is no recognition model yet, and no accuracy to report.
 
-The next milestone is the **synthetic data generator**. It is the centre of the
+**Phase 1 is in progress: the synthetic data generator.** It is the centre of the
 project rather than a preprocessing step: no labelled corpus of Paleo-Hebrew exists
 at the scale supervised training requires — the entire known corpus is a few thousand
 items, most of them a handful of words — so the training data has to be manufactured
 and the labels derived from what was rendered.
+
+Its fonts are chosen and verified. Each one is loaded through a manifest that records its
+source, licence and checksum, and is refused if the file or its coverage of the 22 letters
+does not match ([ADR-0004](adr/0004-vendor-the-fonts-in-the-repository.md)):
+
+![The ten fonts in use, one row each, with the 22 letters from alef on the right to tav on the left](assets/font-specimen.png)
 
 ## Decisions
 

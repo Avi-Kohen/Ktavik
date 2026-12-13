@@ -23,9 +23,9 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 1: 25 fonts evaluated; 10 vendored with a manifest of sources, licences and checksums (ADR-0004). |
-| **Next step** | A font loader that reads the manifest, verifies checksum and encoding, and renders the core-font specimen for the README. |
-| **Updated** | 2026-12-12 |
+| **Last completed** | Phase 1, step 1 closed: fonts load only through the manifest and are refused on a checksum or coverage mismatch; specimen sheet in the README. |
+| **Next step** | Phase 1, step 2 — the text corpus: licence check and loading of the Westminster Leningrad Codex. |
+| **Updated** | 2026-12-13 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 
