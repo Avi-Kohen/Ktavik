@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 4, part 2: letters carved into procedural stone, lit by Lambert's law from a direction drawn per image (azimuth any, elevation 20–60°); carved sample in the README. |
-| **Next step** | Phase 1, step 4, part 3 — damage: fading, worn strokes, cracks and missing pieces; first decide what the label says for a letter that damage has made unreadable. |
+| **Last completed** | Phase 1, step 4, part 3: `write_line()` adds losses, fading and cracks, and labels `?` for any letter left with under half its ink, as an epigrapher brackets a lost letter. |
+| **Next step** | Phase 1, step 4, part 4 — the camera (perspective, blur, noise, JPEG), then `make_sample()` writes, damages and photographs every line, and the snapshot is drawn again. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.

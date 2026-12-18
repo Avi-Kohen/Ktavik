@@ -104,6 +104,22 @@ NO_JITTER = Jitter(rotation=0, scale=0, stroke=0, baseline_drift=0, baseline_noi
 DEFAULT_JITTER = Jitter()
 
 
+@dataclass(frozen=True)
+class PlacedGlyph:
+    """Where one glyph landed: its own mask, 255 where it has ink, and the mask's top-left."""
+
+    corner: tuple[int, int]
+    mask: Image.Image
+
+
+@dataclass(frozen=True)
+class RenderedLine:
+    """A drawn line, and each of its glyphs in label order (spaces have none)."""
+
+    image: Image.Image
+    glyphs: tuple[PlacedGlyph, ...]
+
+
 def render_line(
     line: Line,
     spec: FontSpec,
@@ -118,6 +134,18 @@ def render_line(
     scaled, thickened and moved off the baseline without touching its neighbours. Any jitter
     needs the caller's RNG: the same RNG state always draws the same image.
     """
+    return render_glyphs(line, spec, divider, jitter, rng, size).image
+
+
+def render_glyphs(
+    line: Line,
+    spec: FontSpec,
+    divider: Divider,
+    jitter: Jitter = NO_JITTER,
+    rng: random.Random | None = None,
+    size: int = 48,
+) -> RenderedLine:
+    """render_line(), keeping where each glyph landed, so that damage can be measured per glyph."""
     if jitter != NO_JITTER and rng is None:
         raise ValueError("jitter needs an rng, so that the image can be drawn again")
     rng = rng or random.Random(0)  # draws nothing when there is no jitter
@@ -149,6 +177,7 @@ def render_line(
 
     image = Image.new("L", (width, height), 255)
     draw = ImageDraw.Draw(image)
+    placed: list[PlacedGlyph] = []
     x = width - margin  # the pen starts at the right edge and moves left
     glyph_index = 0
     for index, word in enumerate(words):
@@ -164,9 +193,9 @@ def render_line(
             x -= advances[glyph_index]
             font = fonts.get(round(size * scales[glyph_index]))
             origin = (x, baseline + shifts[glyph_index] * size)
-            _draw_glyph(image, font, glyph, origin, angles[glyph_index], stroke)
+            placed.append(_draw_glyph(image, font, glyph, origin, angles[glyph_index], stroke))
             glyph_index += 1
-    return image
+    return RenderedLine(image, tuple(placed))
 
 
 def _baseline_offsets(count: int, jitter: Jitter, rng: random.Random) -> list[float]:
@@ -201,7 +230,7 @@ def _draw_glyph(
     origin: tuple[float, float],
     angle: float,
     stroke: int,
-) -> None:
+) -> PlacedGlyph:
     """Draw one glyph with its left end on the baseline at origin, turned about its centre."""
     left, top, right, bottom = font.getbbox(glyph, anchor="ls", stroke_width=stroke)
     pad = 2
@@ -217,6 +246,7 @@ def _draw_glyph(
     centre_y = origin[1] + (top + bottom) / 2
     corner = (round(centre_x - mask.width / 2), round(centre_y - mask.height / 2))
     image.paste(0, (*corner, corner[0] + mask.width, corner[1] + mask.height), mask)
+    return PlacedGlyph(corner, mask)
 
 
 def _draw_divider(
