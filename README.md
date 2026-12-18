@@ -163,6 +163,7 @@ and consequences including the costs.
 - [ADR-0002 — CRNN + CTC for recognition, before TrOCR](docs/adr/0002-crnn-ctc-before-trocr.md)
 - [ADR-0003 — Zensical for the documentation site](docs/adr/0003-zensical-for-the-documentation-site.md)
 - [ADR-0004 — Vendor the fonts in the repository](docs/adr/0004-vendor-the-fonts-in-the-repository.md)
+- [ADR-0005 — Vendor the UXLC text corpus](docs/adr/0005-vendor-the-uxlc-text-corpus.md)
 
 ## Roadmap
 
@@ -204,6 +205,17 @@ evaluated and left out, are in
 [`fonts.toml`](packages/synth/src/ktavik_synth/fonts.toml). Why the fonts are vendored at all
 is [ADR-0004](docs/adr/0004-vendor-the-fonts-in-the-repository.md).
 
+## Third-party text
+
+The generator's text corpus is the Unicode/XML Leningrad Codex (UXLC) 2.6, published by
+Tanach.us Inc. and vendored in
+[`packages/synth/src/ktavik_synth/corpus/`](packages/synth/src/ktavik_synth/corpus/). It is not
+covered by this project's licence. Its own licence lets the biblical Hebrew text be viewed or
+copied without restriction, and asks that it not be presented as the Westminster Leningrad
+Codex, from which it is derived. The checksum of every file is in
+[`corpus.toml`](packages/synth/src/ktavik_synth/corpus.toml); why the text is vendored, and why
+the UXLC was chosen, is [ADR-0005](docs/adr/0005-vendor-the-uxlc-text-corpus.md).
+
 ## License
 
-Apache 2.0 for everything except the third-party fonts above. See [LICENSE](LICENSE).
+Apache 2.0 for everything except the third-party fonts and text above. See [LICENSE](LICENSE).

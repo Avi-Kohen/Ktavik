@@ -51,3 +51,4 @@ considered, and consequences including what the decision costs.
 - [ADR-0002 — CRNN + CTC for recognition, before TrOCR](adr/0002-crnn-ctc-before-trocr.md)
 - [ADR-0003 — Zensical for the documentation site](adr/0003-zensical-for-the-documentation-site.md)
 - [ADR-0004 — Vendor the fonts in the repository](adr/0004-vendor-the-fonts-in-the-repository.md)
+- [ADR-0005 — Vendor the UXLC text corpus](adr/0005-vendor-the-uxlc-text-corpus.md)
