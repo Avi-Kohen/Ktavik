@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 3, part 1: `render.py` cuts lines of 1 to 8 words from a verse and draws them right to left, glyph by glyph, with a dot, stroke or gap between words; labels in the Phoenician block; line sample in the README. |
-| **Next step** | Phase 1, step 3, part 2 — per-glyph jitter in `render_line()`: rotation, scale, stroke width and baseline shift, each drawn from a range the caller's RNG controls. |
+| **Last completed** | Phase 1, step 3, part 2: `render_line()` jitters each glyph (rotation, scale, a baseline that drifts like a hand) and each line's stroke width, all from the caller's RNG; the same seed draws the same image. |
+| **Next step** | Phase 1, step 3, part 3 — reproducibility: one seed per image derived from a run seed and the image's index, and a snapshot test that pins a rendered image byte for byte. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
