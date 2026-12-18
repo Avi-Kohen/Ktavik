@@ -23,9 +23,9 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 2 closed: `corpus.verses()` yields the 23,213 verses of the UXLC, each book verified first, the ketiv kept, every verse reduced to the 22 consonants; unknown markup or characters are refused. |
-| **Next step** | Phase 1, step 3 — the renderer: draw one corpus verse as a line image in each core font, with per-glyph jitter; the first README image of real text is due by 27 December. |
-| **Updated** | 2026-12-18 |
+| **Last completed** | Phase 1, step 3, part 1: `render.py` cuts lines of 1 to 8 words from a verse and draws them right to left, glyph by glyph, with a dot, stroke or gap between words; labels in the Phoenician block; line sample in the README. |
+| **Next step** | Phase 1, step 3, part 2 — per-glyph jitter in `render_line()`: rotation, scale, stroke width and baseline shift, each drawn from a range the caller's RNG controls. |
+| **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 
