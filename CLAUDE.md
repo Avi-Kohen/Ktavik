@@ -23,9 +23,9 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 1 closed: fonts load only through the manifest and are refused on a checksum or coverage mismatch; specimen sheet in the README. |
-| **Next step** | Phase 1, step 2 — the text corpus: licence check and loading of the Westminster Leningrad Codex. |
-| **Updated** | 2026-12-13 |
+| **Last completed** | Phase 1, step 2, part 1: the UXLC 2.6 text corpus (39 book files) is vendored with a SHA-256 manifest; ADR-0005 records why the UXLC and why in git. |
+| **Next step** | Phase 1, step 2, part 2 — `corpus.py`: load the corpus only through `corpus.toml`, and reduce each verse to the 22 consonants. |
+| **Updated** | 2026-12-18 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 
