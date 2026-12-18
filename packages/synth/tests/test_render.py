@@ -1,4 +1,5 @@
 import random
+from itertools import pairwise
 
 import pytest
 from ktavik_synth.corpus import Verse
@@ -8,7 +9,9 @@ from ktavik_synth.render import (
     MAX_WORDS,
     MIN_WORDS,
     Divider,
+    Jitter,
     Line,
+    _baseline_offsets,
     render_line,
     render_sample,
     sample_line,
@@ -35,6 +38,11 @@ def _ink(image_bytes: bytes) -> int:
 def test_label_is_phoenician_with_a_space_between_words() -> None:
     line = Line(verse_id="test", words=("יהוה", "אב"))
     assert line.label == "\U00010909\U00010904\U00010905\U00010904 \U00010900\U00010901"
+
+
+def test_line_refuses_letters_outside_the_22() -> None:
+    with pytest.raises(ValueError, match="22 letters"):
+        Line("test", ("אלהים",))  # a final mem: corpus.py would have made it a regular one
 
 
 def test_label_reads_back_as_the_hebrew_words() -> None:
@@ -102,3 +110,48 @@ def test_sample_has_a_row_per_font() -> None:
     sheet = render_sample(core, GENESIS_1_1)
     row_height = render_line(Line("t", ("א",)), core[0], "dot").height
     assert sheet.height == row_height * len(core)
+
+
+# Eight words, the longest line the sampler cuts, so that jitter has the most room to go wrong.
+LONG_LINE = Line("test", ("בראשית", "ברא", "אלהימ", "את", "השמימ", "ואת", "הארצ", "והארצ"))
+
+
+def test_jitter_without_an_rng_is_refused() -> None:
+    with pytest.raises(ValueError, match="rng"):
+        render_line(LONG_LINE, _font("culmus-siloam"), "dot", Jitter())
+
+
+def test_same_seed_draws_the_same_image() -> None:
+    spec = _font("culmus-lachish")
+    first = render_line(LONG_LINE, spec, "dot", Jitter(), random.Random(5))
+    second = render_line(LONG_LINE, spec, "dot", Jitter(), random.Random(5))
+    assert first.size == second.size
+    assert first.tobytes() == second.tobytes()
+
+
+def test_different_seeds_draw_different_images() -> None:
+    spec = _font("culmus-lachish")
+    first = render_line(LONG_LINE, spec, "dot", Jitter(), random.Random(5))
+    second = render_line(LONG_LINE, spec, "dot", Jitter(), random.Random(6))
+    assert first.tobytes() != second.tobytes()
+
+
+def test_jitter_never_pushes_ink_off_the_image() -> None:
+    # Ink on the outermost row or column would mean a glyph was cut.
+    for seed, spec in enumerate(fonts_in_use() * 3):
+        image = render_line(LONG_LINE, spec, "stroke", Jitter(), random.Random(seed))
+        w, h = image.size
+        frame = [image.crop(box) for box in ((0, 0, w, 1), (0, h - 1, w, h))]
+        frame += [image.crop(box) for box in ((0, 0, 1, h), (w - 1, 0, w, h))]
+        assert all(_ink(edge.tobytes()) == 0 for edge in frame), f"{spec.id}, seed {seed}"
+
+
+def test_baseline_wanders_slowly_and_stays_in_bounds() -> None:
+    jitter = Jitter()
+    offsets = _baseline_offsets(2000, jitter, random.Random(0))
+    limit = jitter.baseline_drift + jitter.baseline_noise
+    assert all(abs(offset) <= limit for offset in offsets)
+    # From one glyph to the next, the walk moves one step at most, and the noise adds its two
+    # ends. An independent offset per glyph would jump across the whole range.
+    largest_jump = jitter.baseline_drift / 4 + 2 * jitter.baseline_noise
+    assert all(abs(b - a) <= largest_jump for a, b in pairwise(offsets))
