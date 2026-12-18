@@ -3,16 +3,28 @@
 The corpus is described in corpus.toml, next to this module. The generator never opens a book
 file directly: it goes through this module, which reads the manifest and refuses any book whose
 bytes do not match what the manifest records.
+
+Where the written text and the reading tradition differ, the written form (ketiv, <k> in the
+UXLC) is kept and the reading (qere, <q>) is dropped. A label describes the letters in the image,
+and the qere includes words that no scribe ever wrote.
 """
 
 import hashlib
 import tomllib
+import xml.etree.ElementTree as ET
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
 PACKAGE_DIR = Path(__file__).resolve().parent
 MANIFEST = PACKAGE_DIR / "corpus.toml"
 CORPUS_DIR = PACKAGE_DIR / "corpus"
+
+# Every element the UXLC places directly inside a verse. The written ones become words; the rest
+# are dropped: the qere, notes, and the paragraph and section marks. An element in neither set
+# is refused, so that a new UXLC release cannot slip unknown markup into the labels unnoticed.
+_WRITTEN = frozenset({"w", "k"})
+_DROPPED = frozenset({"q", "x", "samekh", "pe", "reversednun"})
 
 
 class CorpusError(Exception):
@@ -73,3 +85,70 @@ def verify(spec: BookSpec) -> None:
     digest = hashlib.sha256(spec.path.read_bytes()).hexdigest()
     if digest != spec.sha256:
         raise CorpusError(f"{spec.id}: checksum {digest} does not match the manifest")
+
+
+@dataclass(frozen=True)
+class Verse:
+    """One verse: where it stands, and its words as the book file writes them."""
+
+    book: str
+    chapter: int
+    verse: int
+    words: tuple[str, ...]
+
+    @property
+    def id(self) -> str:
+        """A stable name for the verse, such as "ruth 1:8"."""
+        return f"{self.book} {self.chapter}:{self.verse}"
+
+
+def read_book(spec: BookSpec) -> Iterator[Verse]:
+    """The verses of one book, in order. The book is verified before anything is read."""
+    # verify() runs here, when read_book() is called. Inside a generator it would wait for the
+    # first verse to be asked for, and a tampered book would fail far from where it was opened.
+    verify(spec)
+    return _parse_book(spec.path, spec.id)
+
+
+def _parse_book(path: Path, book_id: str) -> Iterator[Verse]:
+    book = ET.parse(path).getroot().find("tanach/book")
+    if book is None:
+        raise CorpusError(f"{book_id}: {path.name} has no <book> element")
+
+    for chapter in book.findall("c"):
+        for verse in chapter.findall("v"):
+            c, v = _number(chapter, book_id), _number(verse, book_id)
+            where = f"{book_id} {c}:{v}"
+            yield Verse(book=book_id, chapter=c, verse=v, words=_words(verse, where))
+
+
+def _number(element: ET.Element, book_id: str) -> int:
+    n = element.get("n")
+    if n is None or not n.isdigit():
+        raise CorpusError(f"{book_id}: <{element.tag}> without a number")
+    return int(n)
+
+
+def _words(verse: ET.Element, where: str) -> tuple[str, ...]:
+    words = []
+    for element in verse:
+        if element.tag in _WRITTEN:
+            words.append(_text(element, where))
+        elif element.tag not in _DROPPED:
+            raise CorpusError(f"{where}: unknown element <{element.tag}> in a verse")
+    return tuple(words)
+
+
+def _text(word: ET.Element, where: str) -> str:
+    """The letters of a <w> or <k>, without the note markers (<x>) set inside it."""
+    # A note marker can sit in the middle of a word, so its own text must be skipped while the
+    # text after it (its tail) is kept. itertext() would keep both, and the note letter would end up
+    # in the label.
+    parts = [word.text or ""]
+    for child in word:
+        if child.tag == "s":  # a letter written small or large; still part of the word
+            parts.append(child.text or "")
+        elif child.tag != "x":
+            raise CorpusError(f"{where}: unknown element <{child.tag}> in a word")
+        parts.append(child.tail or "")
+    return "".join(parts)
