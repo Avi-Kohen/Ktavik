@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 4, part 1: `degrade.py` lays a rendered line as bleeding, uneven ink on procedural clay, all from the image's seed; numpy added; ink-on-clay sample in the README. |
-| **Next step** | Phase 1, step 4, part 2 — carved stone: a procedural stone surface, and letters cut into it, drawn as light and shadow in the grooves rather than as ink. |
+| **Last completed** | Phase 1, step 4, part 2: letters carved into procedural stone, lit by Lambert's law from a direction drawn per image (azimuth any, elevation 20–60°); carved sample in the README. |
+| **Next step** | Phase 1, step 4, part 3 — damage: fading, worn strokes, cracks and missing pieces; first decide what the label says for a letter that damage has made unreadable. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.

@@ -1,22 +1,30 @@
 """Turn a clean rendered line into something closer to a photograph of an inscription.
 
-Part 1 of the pipeline: ink on a clay surface, the way the ostraca of Lachish, Arad and
-Samaria were written. The surface is procedural, generated from the image's own seed, so it
-needs no licence and is drawn again exactly from that seed. Photographed surfaces can join
-later as further Surface functions, once their licences are checked.
+Two writing techniques, each on its own surface:
+
+- ink on clay, the way the ostraca of Lachish, Arad and Samaria were written;
+- letters carved into stone, as in the Siloam inscription and the Gezer calendar, seen only
+  through the light and shadow in their grooves.
+
+Surfaces are procedural, generated from the image's own seed, so they need no licence and are
+drawn again exactly from that seed. Photographed surfaces can join later as further Surface
+functions, once their licences are checked.
 
 Every random number comes from the caller's RNG. It hands numpy one 64-bit seed, drawn after
 everything the renderer drew, so the image keeps depending on its own seed and nothing else.
 
-Run from the repository root to draw the sample image in the README:
+Run from the repository root to draw the sample images in the README:
 
     uv run python -m ktavik_synth.degrade docs/assets/ostracon-sample.png
+    uv run python -m ktavik_synth.degrade --technique carving docs/assets/carved-sample.png
 """
 
 import argparse
+import math
 import random
 from collections.abc import Callable
 from pathlib import Path
+from typing import Literal
 
 import numpy as np
 import numpy.typing as npt
@@ -33,6 +41,9 @@ Colour = npt.NDArray[np.float32]
 
 # A surface takes an image size (width, height) and an RNG, and returns a colour image.
 Surface = Callable[[tuple[int, int], np.random.Generator], Colour]
+
+Technique = Literal["ink", "carving"]
+TECHNIQUES: tuple[Technique, ...] = ("ink", "carving")
 
 
 def fractal_noise(
@@ -98,20 +109,85 @@ def ink_on(surface: Colour, clean: Image.Image, rng: np.random.Generator) -> Col
     return inked
 
 
-def degrade(clean: Image.Image, rng: random.Random, surface: Surface = clay) -> Image.Image:
-    """The clean greyscale line as ink on a surface, as an 8-bit RGB image of the same size."""
+def stone(size: tuple[int, int], rng: np.random.Generator) -> Colour:
+    """A limestone surface: a pale grey with a faint tint, broad weathering, and pitting."""
+    width, height = size
+    grey = rng.uniform(0.55, 0.75)
+    tint = rng.uniform(-0.03, 0.03)  # a little warmer or cooler than neutral
+    base = np.array([grey + tint, grey, grey - tint], dtype=np.float32)
+    weathering = fractal_noise(size, rng, octaves=3, cells=3)
+    grain = fractal_noise(size, rng, octaves=2, cells=40)  # finer than clay
+    shade = 0.88 + 0.18 * weathering + 0.12 * (grain - 0.5)
+    surface = base[np.newaxis, np.newaxis, :] * shade[:, :, np.newaxis]
+
+    pits = rng.random((height, width), dtype=np.float32)
+    surface[pits < 0.004] *= 0.7
+    return surface.astype(np.float32)
+
+
+def carve(
+    surface: Colour,
+    clean: Image.Image,
+    rng: np.random.Generator,
+    light: tuple[float, float] | None = None,
+) -> Colour:
+    """Cut the clean line into the surface as grooves, and light them from one direction.
+
+    The letters become a height map: a groove wherever there is ink, with sloping walls. Each
+    pixel is then lit by Lambert's law, its brightness following the angle between the way it
+    faces and the way the light comes from. The wall that faces the light brightens, the one
+    opposite falls into shadow, and the flat stone keeps its own colour.
+
+    light is (azimuth, elevation) in radians; when None it is drawn from rng. An azimuth of 0
+    lights from the right, pi/2 from below, pi from the left and -pi/2 from above. Elevation
+    runs from 20 degrees, a raking light that picks out every groove, to 60 degrees, where
+    shallow grooves nearly vanish.
+    """
+    if light is None:
+        light = (rng.uniform(-math.pi, math.pi), math.radians(rng.uniform(20, 60)))
+    azimuth, elevation = light
+
+    walls = rng.uniform(1.0, 2.0)  # how far a wall slopes, in pixels
+    depth = rng.uniform(2.5, 5.0)  # how deep a groove is, in pixels
+    grooves = clean.filter(ImageFilter.GaussianBlur(radius=walls))
+    cut = 1 - np.asarray(grooves, dtype=np.float32) / 255  # 1 at the bottom of a groove
+    height = -depth * cut
+
+    slope_y, slope_x = np.gradient(height)
+    to_light = np.array(
+        [
+            math.cos(elevation) * math.cos(azimuth),
+            math.cos(elevation) * math.sin(azimuth),
+            math.sin(elevation),
+        ],
+        dtype=np.float32,
+    )
+    facing = -slope_x * to_light[0] - slope_y * to_light[1] + to_light[2]
+    lit = facing / np.sqrt(slope_x**2 + slope_y**2 + 1)
+    relative = np.clip(lit / to_light[2], 0, None)  # flat stone keeps its colour: 1.0
+
+    # Dust and shade settle at the bottom of a groove, whatever the light.
+    occlusion = 1 - rng.uniform(0.1, 0.3) * cut
+    carved: Colour = (surface * (relative * occlusion)[:, :, np.newaxis]).astype(np.float32)
+    return carved
+
+
+def degrade(clean: Image.Image, rng: random.Random, technique: Technique = "ink") -> Image.Image:
+    """The clean greyscale line written with one technique, as an 8-bit RGB image of its size."""
     np_rng = np.random.default_rng(rng.getrandbits(64))
-    background = surface(clean.size, np_rng)
-    inked = ink_on(background, clean, np_rng)
-    return Image.fromarray(np.round(np.clip(inked, 0, 1) * 255).astype(np.uint8))
+    if technique == "ink":
+        finished = ink_on(clay(clean.size, np_rng), clean, np_rng)
+    else:
+        finished = carve(stone(clean.size, np_rng), clean, np_rng)
+    return Image.fromarray(np.round(np.clip(finished, 0, 1) * 255).astype(np.uint8))
 
 
 SAMPLE_VERSE = "numbers 6:24"  # the priestly blessing, as in the line sample
 SAMPLE_FONTS = ("culmus-siloam", "culmus-lachish", "culmus-mesha", "noto-sans-phoenician")
 
 
-def render_ostraca(seed: int = 0) -> Image.Image:
-    """The sample verse on clay in four fonts, one row each, every row from its own seed."""
+def render_degradation_sample(technique: Technique, seed: int = 0) -> Image.Image:
+    """The sample verse in four fonts with one technique, one row each, each from its own seed."""
     verse = next(v for v in verses() if v.id == SAMPLE_VERSE)
     line = Line(verse_id=verse.id, words=tuple(verse.text.split(" ")))
     specs = {spec.id: spec for spec in fonts_in_use()}
@@ -119,7 +195,7 @@ def render_ostraca(seed: int = 0) -> Image.Image:
     for index, font_id in enumerate(SAMPLE_FONTS):
         rng = random.Random(seed * 100 + index)
         clean = render_line(line, specs[font_id], "dot", DEFAULT_JITTER, rng)
-        rows.append(degrade(clean, rng))
+        rows.append(degrade(clean, rng, technique))
     width, height = max(row.width for row in rows), sum(row.height for row in rows)
     sheet = Image.new("RGB", (width, height), "white")
     top = 0
@@ -130,10 +206,11 @@ def render_ostraca(seed: int = 0) -> Image.Image:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render the sample of lines inked on clay.")
+    parser = argparse.ArgumentParser(description="Render a sample of degraded lines.")
     parser.add_argument("output", type=Path, help="where to write the PNG")
+    parser.add_argument("--technique", choices=TECHNIQUES, default="ink")
     args = parser.parse_args()
-    render_ostraca().save(args.output)
+    render_degradation_sample(args.technique).save(args.output)
 
 
 if __name__ == "__main__":
