@@ -1,0 +1,232 @@
+# Ktavik synthetic data generator: text corpus manifest.
+#
+# The corpus is the Unicode/XML Leningrad Codex (UXLC), vendored in corpus/ next to this
+# file. [source] records where it came from; one [[book]] entry per vendored file records
+# its checksum. The loader refuses a file that does not match.
+#
+# [source] fields:
+#   name, version, build, released   identify the text; together they pin one edition
+#   publisher, derived_from          the chain of provenance
+#   source_url, archive, retrieved   where and when the archive was downloaded
+#   archive_sha256                   checksum of the downloaded archive, which is not vendored
+#   directory                        folder under corpus/ that holds the vendored files
+#   license                          SPDX expression; LicenseRef- marks a licence with no SPDX id
+#   license_text, license_url        the licence statement relied on, and where it was published
+#   notes                            what a reader needs to know that the fields do not say
+#
+# [[book]] fields, in the order of the UXLC index (the Leningrad Codex order):
+#   id      short unique name
+#   file    path relative to corpus/<directory>/
+#   sha256  checksum of the file; the loader refuses a file that does not match
+
+[source]
+name = "Unicode/XML Leningrad Codex (UXLC)"
+version = "UXLC 2.6"
+build = "27.7"
+released = 2026-10-19
+publisher = "Tanach.us Inc., West Redding, CT, USA"
+derived_from = "Westminster Leningrad Codex 4.20 (25 Jan 2016), J. Alan Groves Center"
+source_url = "https://tanach.us/Books/Tanach.xml.zip"
+archive = "Tanach.xml.zip"
+archive_sha256 = "423469bdcc4bfe36d7666f8e76fbd02c1674d77469093c06cee9779c0fba83e3"
+retrieved = 2026-12-18
+directory = "uxlc-2.6"
+license = "LicenseRef-UXLC"
+license_text = "All biblical Hebrew text, in any format, may be viewed or copied without restriction."
+license_url = "https://tanach.us/License.html"
+notes = "Not the Westminster Leningrad Codex: the licence asks that it not be presented as such. Left out of the archive: the five .DH.xml duplicates of the Torah books, TanachHeader.xml, TanachIndex.xml, and the site's own files, which Tanach.us Inc. keeps under copyright."
+
+[[book]]
+id = "genesis"
+file = "Genesis.xml"
+sha256 = "6c1aa3a69b57b77332d054f3ae9a01faa79b5fb1c2e7d08995a1ace82ff5a92b"
+
+[[book]]
+id = "exodus"
+file = "Exodus.xml"
+sha256 = "863d34307358ae5adbb16c2b1085aa9058cc2f2f49d5bd1f1a69a5c2bfaed538"
+
+[[book]]
+id = "leviticus"
+file = "Leviticus.xml"
+sha256 = "300f2dd9164e581af55e40c2bd854e855bc063b06bfd47c5343ba5e9e8189734"
+
+[[book]]
+id = "numbers"
+file = "Numbers.xml"
+sha256 = "a73aa7a198c012d05bad4c2627a4db7dac80394d1d926aa90b20e072bfdd03f2"
+
+[[book]]
+id = "deuteronomy"
+file = "Deuteronomy.xml"
+sha256 = "7615f0b872e99c47327fec856bc07ff6fcd8a7cfc814121fecda696522f1067f"
+
+[[book]]
+id = "joshua"
+file = "Joshua.xml"
+sha256 = "17081d939dcd693545f48cef9b5ccc404ee7c0670cfc8c53757f09fc4642f91c"
+
+[[book]]
+id = "judges"
+file = "Judges.xml"
+sha256 = "532b6964f2613db04b96de3c4385b3a128074d0911e55fe4b089188306275080"
+
+[[book]]
+id = "samuel-1"
+file = "Samuel_1.xml"
+sha256 = "ce8e2eb1d02562db291edc7f041a8cf3f9f2ad5344022c3011406665ef1d9dd3"
+
+[[book]]
+id = "samuel-2"
+file = "Samuel_2.xml"
+sha256 = "f6c8645a818c6d0a3b0dc8786b475fa889ee1725c349cad1d0ba1d2328ed24e3"
+
+[[book]]
+id = "kings-1"
+file = "Kings_1.xml"
+sha256 = "bed15c0c99580c9826bfc8ed8f74e7b206b07730220c9cb0c743407c2991bba5"
+
+[[book]]
+id = "kings-2"
+file = "Kings_2.xml"
+sha256 = "f0849de16f5d8e3a783f5e567592d18220f0a0fe8c806a9fd00e7adf206fdf5f"
+
+[[book]]
+id = "isaiah"
+file = "Isaiah.xml"
+sha256 = "ec54be0765a51bb6b32490f96554b43107a0a4298ca37236d88b9aab2d4b449a"
+
+[[book]]
+id = "jeremiah"
+file = "Jeremiah.xml"
+sha256 = "f79549d3cc8374a3d7a9500ed2ace94b50244d97564db7f547765fc90e24f126"
+
+[[book]]
+id = "ezekiel"
+file = "Ezekiel.xml"
+sha256 = "7e17e73dde510eeeba97673078a91faa398c7a5b7fb2185fc755f0e6155bc275"
+
+[[book]]
+id = "hosea"
+file = "Hosea.xml"
+sha256 = "566f1997b796b3bc98b450190951dc6a0f695fb1ede6b01e619f406f35864c48"
+
+[[book]]
+id = "joel"
+file = "Joel.xml"
+sha256 = "0531e0b3e710e63e7fbd065d5b1891313e87fdac702d8f2330968a21ed7e3191"
+
+[[book]]
+id = "amos"
+file = "Amos.xml"
+sha256 = "43992ae93b4ee89ecc4377fd4b42a60521861811560bc769352b70f6aad5665b"
+
+[[book]]
+id = "obadiah"
+file = "Obadiah.xml"
+sha256 = "c459204f51a1c831c45a7aaeec5f1792fe056a0622659f5c3cb85c5a2c930cfb"
+
+[[book]]
+id = "jonah"
+file = "Jonah.xml"
+sha256 = "a5ed0a5aa6fbaba5190415daf803c7b80b8592514680e6e9444c27143e8e3fa7"
+
+[[book]]
+id = "micah"
+file = "Micah.xml"
+sha256 = "147d7c72decf6f2592f2e75edb2c6b50ae88a95687476fddea5c1b0e7bb2d80a"
+
+[[book]]
+id = "nahum"
+file = "Nahum.xml"
+sha256 = "23b81bc3198798874fe513e0cc4703ad1b1696556901f239668509f456d9f715"
+
+[[book]]
+id = "habakkuk"
+file = "Habakkuk.xml"
+sha256 = "54d84c561b7d5483207cf7643a5424c7ef71dc892ae699aeeb9a7e5bd312d7de"
+
+[[book]]
+id = "zephaniah"
+file = "Zephaniah.xml"
+sha256 = "95bfb3faf4e7d8c6dd5d233c1f3fe86b7922c1a2f69928e79b7e08cc4697a7cf"
+
+[[book]]
+id = "haggai"
+file = "Haggai.xml"
+sha256 = "82d0b3f85fca2401b6e798ed44173a516ceb199c8106b524c76516c9af6c99a0"
+
+[[book]]
+id = "zechariah"
+file = "Zechariah.xml"
+sha256 = "83c3502694bfa7d49612c41da53b1fd7d3d159224644d341a3537c2eb5864af6"
+
+[[book]]
+id = "malachi"
+file = "Malachi.xml"
+sha256 = "0fb5b657c73916c3e17117350b6b1edb9ebb4d6a7ccbce457852b7706f7b3276"
+
+[[book]]
+id = "chronicles-1"
+file = "Chronicles_1.xml"
+sha256 = "7be4fe2dba1b8c69d9d65a3a30ab878f39919396c50f15cb8a69265829b98d3b"
+
+[[book]]
+id = "chronicles-2"
+file = "Chronicles_2.xml"
+sha256 = "63fe92e487090cd2ab02c297d1d3e3bef0318e6d37833044e448130ff0cfcbaa"
+
+[[book]]
+id = "psalms"
+file = "Psalms.xml"
+sha256 = "c03e54c556b7b0c97ae0c28ff55caab72d05e8e4b954ce464d8a4ace033431ff"
+
+[[book]]
+id = "job"
+file = "Job.xml"
+sha256 = "b69ad54618768c9a0a3babaf713515c746cd37fb55ded3e59c716d034b157e1c"
+
+[[book]]
+id = "proverbs"
+file = "Proverbs.xml"
+sha256 = "79b8f8510459e4a3a72e08d120473f481f6728759f6d4cbff582c49421852b82"
+
+[[book]]
+id = "ruth"
+file = "Ruth.xml"
+sha256 = "70cf33f4e35545174f1ba08d3325cdb7e51989757598c077e0237a12afe64630"
+
+[[book]]
+id = "song-of-songs"
+file = "Song_of_Songs.xml"
+sha256 = "858dc816ef97b51e5a0794cde9cf8d9ef11e6d8dc81317c0c6d96f86bb80ac01"
+
+[[book]]
+id = "ecclesiastes"
+file = "Ecclesiastes.xml"
+sha256 = "59b4a280e7e5fabb6fa307c802726b03224ade1ed099378d117c9e744b5966ed"
+
+[[book]]
+id = "lamentations"
+file = "Lamentations.xml"
+sha256 = "9c13c5fb3858f6f090ebcff18996647e844732e8e674af4b86f8074df253769d"
+
+[[book]]
+id = "esther"
+file = "Esther.xml"
+sha256 = "d862b6d6ccb02d917c77b875af9d81b4a10bc668abba6e27fe47f1933139664c"
+
+[[book]]
+id = "daniel"
+file = "Daniel.xml"
+sha256 = "5d899d396ddee0a04968f0ac69e95e2d7ab7d22e0ff08a0a5bcbb2800c715290"
+
+[[book]]
+id = "ezra"
+file = "Ezra.xml"
+sha256 = "785cbf2a2e4e96cfb9ee8a4d97a79f2edd1b59311a1371fdf4115f51afff389c"
+
+[[book]]
+id = "nehemiah"
+file = "Nehemiah.xml"
+sha256 = "45dd7756a690998feeb35ce4c9b1d1c727598632f701d343e9a8c11ea0d2cbca"
