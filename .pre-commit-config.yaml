@@ -7,9 +7,9 @@ repos:
     hooks:
       # Vendored third-party files are kept byte-for-byte as distributed (ADR-0004).
       - id: trailing-whitespace
-        exclude: ^packages/synth/src/ktavik_synth/fonts/
+        exclude: ^packages/synth/src/ktavik_synth/(fonts|corpus)/
       - id: end-of-file-fixer
-        exclude: ^packages/synth/src/ktavik_synth/fonts/
+        exclude: ^packages/synth/src/ktavik_synth/(fonts|corpus)/
       - id: check-yaml
       - id: check-toml
       - id: check-merge-conflict
