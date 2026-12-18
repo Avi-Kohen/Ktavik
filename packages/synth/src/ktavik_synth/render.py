@@ -11,8 +11,10 @@ Run from the repository root to draw the sample image in the README:
 """
 
 import argparse
+import hashlib
 import math
 import random
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -99,6 +101,7 @@ class Jitter:
 
 
 NO_JITTER = Jitter(rotation=0, scale=0, stroke=0, baseline_drift=0, baseline_noise=0)
+DEFAULT_JITTER = Jitter()
 
 
 def render_line(
@@ -187,7 +190,7 @@ class _FontCache:
 
     def get(self, size: int) -> ImageFont.FreeTypeFont:
         if size not in self._fonts:
-            self._fonts[size] = ImageFont.truetype(self._spec.path, size)
+            self._fonts[size] = self._spec.open(size)
         return self._fonts[size]
 
 
@@ -228,6 +231,50 @@ def _draw_divider(
         top, bottom = baseline - size * 0.55, baseline - size * 0.1
         draw.line((x, top, x, bottom), fill=0, width=max(1, round(size * 0.06)) + stroke)
     # "space": the gap itself is the mark.
+
+
+def image_seed(run_seed: int, index: int) -> int:
+    """The seed of one image, from the run's seed and the image's index and nothing else.
+
+    Hashed rather than added: with run_seed + index, image 1 of run 0 and image 0 of run 1
+    would be the same image.
+    """
+    digest = hashlib.sha256(f"{run_seed}:{index}".encode()).digest()
+    return int.from_bytes(digest[:8], "big")
+
+
+@dataclass(frozen=True)
+class Sample:
+    """One training example: the image, its label, and everything needed to draw it again."""
+
+    image: Image.Image
+    label: str
+    verse_id: str
+    font_id: str
+    divider: Divider
+    seed: int
+
+
+def make_sample(
+    run_seed: int,
+    index: int,
+    texts: Sequence[Verse],
+    specs: Sequence[FontSpec],
+    jitter: Jitter = DEFAULT_JITTER,
+) -> Sample:
+    """Draw image number index of a run. It depends on no other image of the run.
+
+    Every random choice comes from one RNG seeded for this image, in a fixed order: the verse,
+    the font, the divider, the words, then the jitter. Changing that order changes every image.
+    """
+    seed = image_seed(run_seed, index)
+    rng = random.Random(seed)
+    verse = texts[rng.randrange(len(texts))]
+    spec = specs[rng.randrange(len(specs))]
+    divider = rng.choice(DIVIDERS)
+    line = sample_line(verse, rng)
+    image = render_line(line, spec, divider, jitter, rng)
+    return Sample(image, line.label, verse.id, spec.id, divider, seed)
 
 
 SAMPLE_VERSE = "numbers 6:24"  # The priestly blessing, the text of the Ketef Hinnom amulets
