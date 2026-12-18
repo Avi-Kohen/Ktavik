@@ -73,7 +73,7 @@ Honest accounting of what exists today.
 | | |
 |---|---|
 | ✅ **Phase 0 — foundations** | Reproducible environment, quality gates, CI, branch protection, first ADRs |
-| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on clay and letters carved in stone, with damage that marks a lost letter as unreadable; camera effects next |
+| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on clay and letters carved in stone, with damage that marks a lost letter as unreadable; a camera for training-time augmentation; generation runs next |
 | ⬜ Phase 2 — glyph classifier + real evaluation set | |
 | ⬜ Phase 2.5 — vertical skeleton, first end-to-end demo | |
 | ⬜ Phase 3 — line-level detection and recognition | |

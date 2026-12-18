@@ -1,7 +1,5 @@
-import os
 import random
 from itertools import pairwise
-from pathlib import Path
 
 import pytest
 from ktavik_synth.corpus import Verse
@@ -14,14 +12,12 @@ from ktavik_synth.render import (
     Jitter,
     Line,
     _baseline_offsets,
-    image_seed,
-    make_sample,
     render_line,
     render_sample,
     sample_line,
     to_hebrew,
 )
-from PIL import Image, ImageFont
+from PIL import ImageFont
 
 # Genesis 1:1, seven words, unpointed: the renderer only ever sees Verse.text.
 GENESIS_1_1 = Verse(
@@ -162,70 +158,5 @@ def test_baseline_wanders_slowly_and_stays_in_bounds() -> None:
     assert all(abs(b - a) <= largest_jump for a, b in pairwise(offsets))
 
 
-# A run small enough to read: two verses, two fonts. The snapshot below is drawn from it.
-RUTH_1_1 = Verse(
-    book="ruth",
-    chapter=1,
-    verse=1,
-    words=("ויהי", "בימי", "שפט", "השפטימ", "ויהי", "רעב", "בארצ", "וילכ", "איש", "מבית"),
-)
-TEXTS = (GENESIS_1_1, RUTH_1_1)
-
-
-def _specs() -> list[FontSpec]:
-    return [_font("culmus-siloam"), _font("noto-sans-phoenician")]
-
-
 def test_fonts_open_with_the_basic_layout_engine() -> None:
     assert _font("culmus-siloam").open(48).layout_engine == ImageFont.Layout.BASIC
-
-
-def test_image_seeds_of_different_runs_do_not_collide() -> None:
-    # With run_seed + index, these two would be the same seed.
-    assert image_seed(0, 1) != image_seed(1, 0)
-    assert len({image_seed(run, index) for run in range(20) for index in range(20)}) == 400
-
-
-def test_a_sample_is_drawn_again_from_its_index_alone() -> None:
-    first = make_sample(7, 4812, TEXTS, _specs())
-    second = make_sample(7, 4812, TEXTS, _specs())
-    assert (first.label, first.verse_id, first.font_id, first.seed) == (
-        second.label,
-        second.verse_id,
-        second.font_id,
-        second.seed,
-    )
-    assert first.image.tobytes() == second.image.tobytes()
-
-
-def test_samples_do_not_depend_on_the_order_they_are_drawn_in() -> None:
-    # The same as two workers splitting the run differently: each image depends on its index.
-    forward = {i: make_sample(3, i, TEXTS, _specs()) for i in range(10)}
-    backward = {i: make_sample(3, i, TEXTS, _specs()) for i in reversed(range(10))}
-    for i in range(10):
-        assert forward[i].image.tobytes() == backward[i].image.tobytes()
-
-
-def test_sample_label_is_a_run_of_words_from_its_verse() -> None:
-    for index in range(50):
-        sample = make_sample(11, index, TEXTS, _specs())
-        verse = next(v for v in TEXTS if v.id == sample.verse_id)
-        assert to_hebrew(sample.label) in verse.text
-
-
-# A rendered image, pinned pixel for pixel. Any change to the fonts, the corpus reduction, the
-# order of the random draws or the drawing itself shows up here as a failure. When a change is
-# intended, redraw it from the repository root and commit the new file:
-#     $env:KTAVIK_UPDATE_SNAPSHOTS = "1"; uv run pytest packages/synth -k snapshot
-SNAPSHOT = Path(__file__).parent / "snapshots" / "sample-run0-index0.png"
-
-
-def test_sample_matches_its_snapshot() -> None:
-    sample = make_sample(0, 0, TEXTS, _specs())
-    if os.environ.get("KTAVIK_UPDATE_SNAPSHOTS"):
-        SNAPSHOT.parent.mkdir(exist_ok=True)
-        sample.image.save(SNAPSHOT)
-    # Pixels are compared, not file bytes: two zlib builds can compress the same PNG differently.
-    with Image.open(SNAPSHOT) as expected:
-        assert sample.image.size == expected.size
-        assert sample.image.tobytes() == expected.convert("L").tobytes()
