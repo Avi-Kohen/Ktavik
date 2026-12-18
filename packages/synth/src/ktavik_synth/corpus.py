@@ -11,6 +11,7 @@ and the qere includes words that no scribe ever wrote.
 
 import hashlib
 import tomllib
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -25,6 +26,14 @@ CORPUS_DIR = PACKAGE_DIR / "corpus"
 # is refused, so that a new UXLC release cannot slip unknown markup into the labels unnoticed.
 _WRITTEN = frozenset({"w", "k"})
 _DROPPED = frozenset({"q", "x", "samekh", "pe", "reversednun"})
+
+# Besides letters and marks, these are the only characters the UXLC writes inside a word,
+# measured over all 39 books: maqaf, sof pasuq, paseq, the space before a paseq, and a
+# zero-width joiner. Any other character is refused.
+_SEPARATORS = frozenset("\u05be\u05c3\u05c0 \u200d")
+
+# Paleo-Hebrew has no final forms: each final letter is written as its regular letter.
+_FINALS = str.maketrans("ךםןףץ", "כמנפצ")
 
 
 class CorpusError(Exception):
@@ -100,6 +109,28 @@ class Verse:
     def id(self) -> str:
         """A stable name for the verse, such as "ruth 1:8"."""
         return f"{self.book} {self.chapter}:{self.verse}"
+
+    @property
+    def text(self) -> str:
+        """The verse in the 22 letters, with one space between words."""
+        return " ".join(consonants(word, self.id) for word in self.words)
+
+
+def consonants(word: str, where: str) -> str:
+    """The word reduced to the 22 letters, alef to tav, with final forms made regular.
+
+    Vowel points and cantillation marks are Unicode marks, and are dropped, as are the
+    separators above. Any other character is refused, and so is a word with no letters left.
+    """
+    letters = []
+    for ch in word:
+        if "\u05d0" <= ch <= "\u05ea":  # alef to tav, the five final forms included
+            letters.append(ch)
+        elif not (unicodedata.category(ch).startswith("M") or ch in _SEPARATORS):
+            raise CorpusError(f"{where}: unknown character U+{ord(ch):04X} in {word!r}")
+    if not letters:
+        raise CorpusError(f"{where}: no letters in {word!r}")
+    return "".join(letters).translate(_FINALS)
 
 
 def read_book(spec: BookSpec) -> Iterator[Verse]:

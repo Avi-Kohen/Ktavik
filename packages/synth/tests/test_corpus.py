@@ -6,6 +6,7 @@ from ktavik_synth.corpus import (
     BookSpec,
     CorpusError,
     _parse_book,
+    consonants,
     load_manifest,
     read_book,
     verify,
@@ -88,3 +89,38 @@ def test_unknown_element_in_a_verse_is_refused(tmp_path: Path) -> None:
     )
     with pytest.raises(CorpusError, match="newmark"):
         list(_parse_book(book, "test"))
+
+
+def test_marks_are_dropped_and_finals_made_regular() -> None:
+    # The first and third words of Genesis 1:1, as the UXLC writes them.
+    assert consonants("בְּרֵאשִׁ֖ית", "test") == "בראשית"
+    assert consonants("אֱלֹהִ֑ים", "test") == "אלהימ"
+
+
+# Written as escapes: on screen they pass for a hyphen, a colon and a vertical bar.
+MAQAF, SOF_PASUQ, PASEQ = "\u05be", "\u05c3", "\u05c0"
+
+
+def test_separators_are_dropped() -> None:
+    assert consonants("עִם" + MAQAF, "test") == "עמ"  # Ruth 1:8
+    assert consonants("וְעִמָּדִֽי" + SOF_PASUQ, "test") == "ועמדי"  # Ruth 1:8
+    assert consonants("אֱלֹהִ֤ים " + PASEQ, "test") == "אלהימ"  # Genesis 1:5
+
+
+def test_unknown_character_is_refused() -> None:
+    # A Paleo-Hebrew alef (U+10900) is a real letter, but not one the corpus is written in.
+    with pytest.raises(CorpusError, match="U\\+10900"):
+        consonants("שלו\U00010900", "test")
+
+
+def test_word_without_letters_is_refused() -> None:
+    with pytest.raises(CorpusError, match="no letters"):
+        consonants(SOF_PASUQ, "test")
+
+
+def test_ruth_1_1_in_the_22_letters() -> None:
+    verse = next(read_book(_spec("ruth")))
+    assert verse.text == (
+        "ויהי בימי שפט השפטימ ויהי רעב בארצ וילכ איש מבית לחמ "
+        "יהודה לגור בשדי מואב הוא ואשתו ושני בניו"
+    )
