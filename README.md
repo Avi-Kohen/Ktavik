@@ -73,7 +73,7 @@ Honest accounting of what exists today.
 | | |
 |---|---|
 | ✅ **Phase 0 — foundations** | Reproducible environment, quality gates, CI, branch protection, first ADRs |
-| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on procedural clay; carved stone next |
+| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on clay and letters carved in stone; wear and damage next |
 | ⬜ Phase 2 — glyph classifier + real evaluation set | |
 | ⬜ Phase 2.5 — vertical skeleton, first end-to-end demo | |
 | ⬜ Phase 3 — line-level detection and recognition | |
@@ -108,6 +108,13 @@ and grit. The ink bleeds at its edges and thins in patches. The same verse, with
 jitter, in four fonts:
 
 ![Numbers 6:24 in four fonts as dark ink on procedurally generated clay, with jittered glyphs](docs/assets/ostracon-sample.png)
+
+Carved letters have no colour of their own, as on the Siloam inscription or the Gezer calendar:
+they show only as light and shadow in their grooves. The renderer turns each line into a height
+map, lights it by Lambert's law from a direction drawn for each image, and lays it on
+procedural limestone. A raking light picks out every groove; a high one nearly hides them.
+
+![Numbers 6:24 in four fonts carved into procedurally generated stone, each row lit from a different direction](docs/assets/carved-sample.png)
 
 ## Architecture
 
@@ -170,10 +177,11 @@ To regenerate the line sample above:
 uv run python -m ktavik_synth.render docs/assets/line-sample.png
 ```
 
-To regenerate the ink-on-clay sample:
+To regenerate the ink-on-clay and carved samples:
 
 ```bash
 uv run python -m ktavik_synth.degrade docs/assets/ostracon-sample.png
+uv run python -m ktavik_synth.degrade --technique carving docs/assets/carved-sample.png
 ```
 
 To install the git hooks, once per clone:

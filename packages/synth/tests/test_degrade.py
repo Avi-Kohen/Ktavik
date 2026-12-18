@@ -1,7 +1,8 @@
+import math
 import random
 
 import numpy as np
-from ktavik_synth.degrade import clay, degrade, fractal_noise
+from ktavik_synth.degrade import carve, clay, degrade, fractal_noise, stone
 from ktavik_synth.fonts import fonts_in_use
 from ktavik_synth.render import DEFAULT_JITTER, Line, render_line
 from PIL import Image
@@ -64,3 +65,46 @@ def test_ink_stays_darker_than_the_clay() -> None:
     for seed in range(20):
         grey = np.asarray(degrade(clean, random.Random(seed)).convert("L"), dtype=np.float32)
         assert grey[ink].mean() < grey[paper].mean() - 40, f"seed {seed}"
+
+
+def test_stone_is_close_to_grey() -> None:
+    surface = stone(SIZE, np.random.default_rng(0))
+    means = [float(surface[:, :, channel].mean()) for channel in range(3)]
+    assert max(means) - min(means) < 0.06
+
+
+def _groove() -> Image.Image:
+    """A clean image with one vertical stroke, columns 25 to 34, on a flat 60-pixel square."""
+    clean = Image.new("L", (60, 60), 255)
+    clean.paste(0, (25, 10, 35, 50))
+    return clean
+
+
+def _walls(light: tuple[float, float]) -> tuple[float, float]:
+    """The brightness of the groove's left and right walls, relative to the flat stone."""
+    flat = np.full((60, 60, 3), 0.5, dtype=np.float32)
+    carved = carve(flat, _groove(), np.random.default_rng(0), light)[20:40, :, 0] / 0.5
+    return float(carved[:, 23:27].mean()), float(carved[:, 33:37].mean())
+
+
+def test_wall_facing_the_light_is_bright_and_the_other_dark() -> None:
+    from_left = (math.pi, math.radians(30))
+    left, right = _walls(from_left)
+    assert left < 1 < right  # the right wall faces left, towards the light
+    from_right = (0.0, math.radians(30))
+    left, right = _walls(from_right)
+    assert right < 1 < left
+
+
+def test_flat_stone_keeps_its_colour() -> None:
+    flat = np.full((60, 60, 3), 0.5, dtype=np.float32)
+    carved = carve(flat, _groove(), np.random.default_rng(0), (1.0, math.radians(40)))
+    assert np.allclose(carved[:, :10], 0.5, atol=1e-4)
+
+
+def test_carved_line_keeps_its_size_and_comes_from_its_seed() -> None:
+    clean = _clean()
+    first = degrade(clean, random.Random(3), "carving")
+    assert first.size == clean.size
+    assert first.mode == "RGB"
+    assert first.tobytes() == degrade(clean, random.Random(3), "carving").tobytes()
