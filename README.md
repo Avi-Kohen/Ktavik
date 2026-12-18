@@ -73,7 +73,7 @@ Honest accounting of what exists today.
 | | |
 |---|---|
 | ✅ **Phase 0 — foundations** | Reproducible environment, quality gates, CI, branch protection, first ADRs |
-| 🔄 **Phase 1 — synthetic data generator** | Ten fonts chosen, vendored and verified on load; rendering next |
+| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered right to left; per-glyph jitter next |
 | ⬜ Phase 2 — glyph classifier + real evaluation set | |
 | ⬜ Phase 2.5 — vertical skeleton, first end-to-end demo | |
 | ⬜ Phase 3 — line-level detection and recognition | |
@@ -92,6 +92,15 @@ or whose coverage of the 22 letters, does not match what the manifest records. T
 ten fonts it accepts, alef to tav, right to left:
 
 ![The ten fonts in use, one row each, with the 22 letters from alef on the right to tav on the left](docs/assets/font-specimen.png)
+
+The text comes from the [Unicode/XML Leningrad Codex](packages/synth/src/ktavik_synth/corpus/README.md),
+loaded the same way: every book checked against a manifest, and its 23,213 verses reduced to
+the 22 consonants. The renderer cuts lines of one to eight words from them and draws each glyph
+on its own, right to left. Below is Numbers 6:24, the priestly blessing, which survives in
+Paleo-Hebrew script on the Ketef Hinnom silver amulets. It is set in the eight core fonts, with
+the three word dividers the generator draws in turn: a dot, a short stroke, and a plain gap.
+
+![Numbers 6:24 in the eight core fonts, one row each, right to left, with a dot, a stroke or a gap between words](docs/assets/line-sample.png)
 
 ## Architecture
 
@@ -146,6 +155,12 @@ To regenerate the font specimen above:
 
 ```bash
 uv run python -m ktavik_synth.specimen docs/assets/font-specimen.png
+```
+
+To regenerate the line sample above:
+
+```bash
+uv run python -m ktavik_synth.render docs/assets/line-sample.png
 ```
 
 To install the git hooks, once per clone:
