@@ -2,6 +2,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from ktavik_synth import corpus
 from ktavik_synth.corpus import (
     BookSpec,
     CorpusError,
@@ -10,7 +11,9 @@ from ktavik_synth.corpus import (
     load_manifest,
     read_book,
     verify,
+    verses,
 )
+from ktavik_synth.fonts import HEBREW
 
 
 def _spec(book_id: str) -> BookSpec:
@@ -124,3 +127,24 @@ def test_ruth_1_1_in_the_22_letters() -> None:
         "ויהי בימי שפט השפטימ ויהי רעב בארצ וילכ איש מבית לחמ "
         "יהודה לגור בשדי מואב הוא ואשתו ושני בניו"
     )
+
+
+def test_whole_corpus_is_written_in_the_22_letters() -> None:
+    # Every character of every label is a letter the fonts are verified to draw, or a space.
+    allowed = {chr(cp) for cp in HEBREW} | {" "}
+    texts = [verse.text for verse in verses()]
+    assert len(texts) == 23_213
+    assert sum(len(text.replace(" ", "")) for text in texts) == 1_197_043
+    for text in texts:
+        assert set(text) <= allowed
+        assert text == text.strip()
+        assert "  " not in text
+
+
+def test_tampered_book_fails_before_the_first_verse(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The last book in the manifest is the one a lazy check would reach last.
+    specs = load_manifest()
+    specs[-1] = replace(specs[-1], sha256="0" * 64)
+    monkeypatch.setattr(corpus, "load_manifest", lambda: specs)
+    with pytest.raises(CorpusError, match=specs[-1].id):
+        verses()

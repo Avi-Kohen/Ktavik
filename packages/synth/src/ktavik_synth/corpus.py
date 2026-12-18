@@ -2,7 +2,7 @@
 
 The corpus is described in corpus.toml, next to this module. The generator never opens a book
 file directly: it goes through this module, which reads the manifest and refuses any book whose
-bytes do not match what the manifest records.
+bytes do not match what the manifest records. Its entry point is verses().
 
 Where the written text and the reading tradition differ, the written form (ketiv, <k> in the
 UXLC) is kept and the reading (qere, <q>) is dropped. A label describes the letters in the image,
@@ -139,6 +139,23 @@ def read_book(spec: BookSpec) -> Iterator[Verse]:
     # first verse to be asked for, and a tampered book would fail far from where it was opened.
     verify(spec)
     return _parse_book(spec.path, spec.id)
+
+
+def verses() -> Iterator[Verse]:
+    """Every verse of the corpus, book by book in manifest order.
+
+    All the books are verified before the first verse is returned, so a tampered book fails the
+    call itself, not halfway through the corpus.
+    """
+    specs = load_manifest()
+    for spec in specs:
+        verify(spec)
+    return _verses_of(specs)
+
+
+def _verses_of(specs: list[BookSpec]) -> Iterator[Verse]:
+    for spec in specs:
+        yield from _parse_book(spec.path, spec.id)
 
 
 def _parse_book(path: Path, book_id: str) -> Iterator[Verse]:
