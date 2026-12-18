@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 3 closed: `make_sample(run_seed, index)` draws any image of a run on its own, from a seed hashed from the two; fonts open with Pillow's basic layout engine on every platform; a snapshot test pins one image pixel for pixel. |
-| **Next step** | Phase 1, step 4 — the degradation pipeline: stone, clay and papyrus surfaces, fading ink, wear, cracks and lighting, applied to rendered lines from the same per-image seed. |
+| **Last completed** | Phase 1, step 4, part 1: `degrade.py` lays a rendered line as bleeding, uneven ink on procedural clay, all from the image's seed; numpy added; ink-on-clay sample in the README. |
+| **Next step** | Phase 1, step 4, part 2 — carved stone: a procedural stone surface, and letters cut into it, drawn as light and shadow in the grooves rather than as ink. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.

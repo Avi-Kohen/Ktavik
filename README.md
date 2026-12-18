@@ -73,7 +73,7 @@ Honest accounting of what exists today.
 | | |
 |---|---|
 | ✅ **Phase 0 — foundations** | Reproducible environment, quality gates, CI, branch protection, first ADRs |
-| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; degradation next |
+| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on procedural clay; carved stone next |
 | ⬜ Phase 2 — glyph classifier + real evaluation set | |
 | ⬜ Phase 2.5 — vertical skeleton, first end-to-end demo | |
 | ⬜ Phase 3 — line-level detection and recognition | |
@@ -101,6 +101,13 @@ Paleo-Hebrew script on the Ketef Hinnom silver amulets. It is set in the eight c
 the three word dividers the generator draws in turn: a dot, a short stroke, and a plain gap.
 
 ![Numbers 6:24 in the eight core fonts, one row each, right to left, with a dot, a stroke or a gap between words](docs/assets/line-sample.png)
+
+Degradation starts with ink on clay, the way the ostraca of Lachish, Arad and Samaria were
+written. The clay is procedural, generated from each image's seed: uneven firing, fine grain
+and grit. The ink bleeds at its edges and thins in patches. The same verse, with per-glyph
+jitter, in four fonts:
+
+![Numbers 6:24 in four fonts as dark ink on procedurally generated clay, with jittered glyphs](docs/assets/ostracon-sample.png)
 
 ## Architecture
 
@@ -161,6 +168,12 @@ To regenerate the line sample above:
 
 ```bash
 uv run python -m ktavik_synth.render docs/assets/line-sample.png
+```
+
+To regenerate the ink-on-clay sample:
+
+```bash
+uv run python -m ktavik_synth.degrade docs/assets/ostracon-sample.png
 ```
 
 To install the git hooks, once per clone:
