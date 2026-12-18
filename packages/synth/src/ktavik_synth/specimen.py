@@ -50,7 +50,7 @@ def render_specimen(specs: list[FontSpec]) -> Image.Image:
 
         # Each letter is drawn on its own, at a position we choose. Drawing the row as one
         # string would leave the order to the text layout engine.
-        glyph_font = ImageFont.truetype(spec.path, GLYPH_SIZE)
+        glyph_font = spec.open(GLYPH_SIZE)
         for index, codepoint in enumerate(spec.codepoints):
             centre = (_column_centre(width, index), top + CELL / 2)
             draw.text(centre, chr(codepoint), font=glyph_font, fill="black", anchor="mm")

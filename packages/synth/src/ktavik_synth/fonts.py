@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Literal
 
 from fontTools.ttLib import TTFont
+from PIL import ImageFont
 
 Encoding = Literal["phoenician", "hebrew"]
 Group = Literal["core", "experiment", "excluded"]
@@ -57,6 +58,16 @@ class FontSpec:
     def codepoints(self) -> tuple[int, ...]:
         """The 22 letters, alef to tav, at the addresses this font uses for them."""
         return PHOENICIAN if self.encoding == "phoenician" else HEBREW
+
+    def open(self, size: int) -> ImageFont.FreeTypeFont:
+        """The font at a pixel size, always with Pillow's basic layout engine.
+
+        Pillow uses libraqm where it is installed and its basic engine where it is not, and the
+        two place glyphs a pixel or more apart. Linux builds usually have libraqm and Windows
+        builds often do not, so the same code would draw different images on the two. Glyphs
+        are drawn one at a time here, so nothing that libraqm adds is needed.
+        """
+        return ImageFont.truetype(self.path, size, layout_engine=ImageFont.Layout.BASIC)
 
 
 def load_manifest(path: Path = MANIFEST) -> list[FontSpec]:
