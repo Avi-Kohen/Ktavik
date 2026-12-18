@@ -10,6 +10,11 @@ Surfaces are procedural, generated from the image's own seed, so they need no li
 drawn again exactly from that seed. Photographed surfaces can join later as further Surface
 functions, once their licences are checked.
 
+Damage comes on top: pieces of the surface lost, ink or grooves faded in patches, and cracks.
+A letter that damage has left with too little of itself is written "?" in the label, the way
+an epigrapher brackets a lost letter, so that the model learns to mark a gap rather than to
+fill it in from the only text it knows, which is the Bible.
+
 Every random number comes from the caller's RNG. It hands numpy one 64-bit seed, drawn after
 everything the renderer drew, so the image keeps depending on its own seed and nothing else.
 
@@ -23,16 +28,25 @@ import argparse
 import math
 import random
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
 import numpy as np
 import numpy.typing as npt
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 from ktavik_synth.corpus import verses
-from ktavik_synth.fonts import fonts_in_use
-from ktavik_synth.render import DEFAULT_JITTER, Line, render_line
+from ktavik_synth.fonts import FontSpec, fonts_in_use
+from ktavik_synth.render import (
+    DEFAULT_JITTER,
+    Divider,
+    Jitter,
+    Line,
+    PlacedGlyph,
+    render_glyphs,
+    render_line,
+)
 
 # Images in this module are float32 arrays in [0, 1]: (height, width) for a single channel,
 # (height, width, 3) for colour. Values outside [0, 1] are clipped only at the very end.
@@ -44,6 +58,13 @@ Surface = Callable[[tuple[int, int], np.random.Generator], Colour]
 
 Technique = Literal["ink", "carving"]
 TECHNIQUES: tuple[Technique, ...] = ("ink", "carving")
+
+# The label's mark for a letter that damage has made unreadable.
+UNREADABLE = "?"
+# The share of a glyph's ink that must survive for it to count as readable. Set by looking at
+# letters cut down from one side: at 30% none could be told apart, at 50% about half could, at
+# 70% nearly all. Phase 2's real images can move it.
+READABLE = 0.5
 
 
 def fractal_noise(
@@ -90,7 +111,9 @@ def clay(size: tuple[int, int], rng: np.random.Generator) -> Colour:
     return surface.astype(np.float32)
 
 
-def ink_on(surface: Colour, clean: Image.Image, rng: np.random.Generator) -> Colour:
+def ink_on(
+    surface: Colour, clean: Image.Image, rng: np.random.Generator, keep: Grey | None = None
+) -> Colour:
     """Lay the clean line on the surface as carbon ink that soaked into a porous sherd.
 
     The ink is not even: it bleeds a little at its edges, and its density varies in broad
@@ -101,6 +124,8 @@ def ink_on(surface: Colour, clean: Image.Image, rng: np.random.Generator) -> Col
     coverage = 1 - np.asarray(softened, dtype=np.float32) / 255  # 1 where the ink is
 
     density = rng.uniform(0.75, 1.0) * (0.65 + 0.35 * fractal_noise(clean.size, rng, 3, 3))
+    if keep is not None:  # what damage left of the ink
+        density = density * keep
     alpha = (coverage * density)[:, :, np.newaxis]
 
     darkness = rng.uniform(0.06, 0.16)
@@ -130,6 +155,7 @@ def carve(
     clean: Image.Image,
     rng: np.random.Generator,
     light: tuple[float, float] | None = None,
+    keep: Grey | None = None,
 ) -> Colour:
     """Cut the clean line into the surface as grooves, and light them from one direction.
 
@@ -151,6 +177,8 @@ def carve(
     depth = rng.uniform(2.5, 5.0)  # how deep a groove is, in pixels
     grooves = clean.filter(ImageFilter.GaussianBlur(radius=walls))
     cut = 1 - np.asarray(grooves, dtype=np.float32) / 255  # 1 at the bottom of a groove
+    if keep is not None:  # worn grooves are shallower; where stone broke away, they are gone
+        cut = cut * keep
     height = -depth * cut
 
     slope_y, slope_x = np.gradient(height)
@@ -180,6 +208,124 @@ def degrade(clean: Image.Image, rng: random.Random, technique: Technique = "ink"
     else:
         finished = carve(stone(clean.size, np_rng), clean, np_rng)
     return Image.fromarray(np.round(np.clip(finished, 0, 1) * 255).astype(np.uint8))
+
+
+@dataclass(frozen=True)
+class Damage:
+    """How much harm an image may come to. Every amount is drawn uniformly up to its limit."""
+
+    loss: float = 0.5  # the chance that pieces of the surface are missing at all
+    max_lost: float = 0.15  # the largest share of the image they may cover
+    fading: float = 0.6  # ink or grooves may thin by up to this share, in broad patches
+    cracks: int = 3  # up to this many cracks across the surface
+
+
+NO_DAMAGE = Damage(loss=0, max_lost=0, fading=0, cracks=0)
+DEFAULT_DAMAGE = Damage()
+
+
+@dataclass(frozen=True)
+class Harm:
+    """The damage drawn for one image, as maps the size of the image."""
+
+    lost: Grey  # 1 where the surface broke away, with soft edges
+    keep: Grey  # what remains of ink or groove at each pixel: 0 lost, 1 intact
+    cracks: Grey  # 1 on a crack
+
+
+def harm(size: tuple[int, int], rng: np.random.Generator, damage: Damage) -> Harm:
+    """Draw the losses, the fading and the cracks of one image."""
+    width, height = size
+    lost = np.zeros((height, width), dtype=np.float32)
+    if rng.random() < damage.loss:
+        share = rng.uniform(0.02, max(0.02, damage.max_lost))
+        noise = fractal_noise(size, rng, octaves=3, cells=2)
+        edge = float(np.quantile(noise, 1 - share))
+        lost = np.clip((noise - edge) / 0.03, 0, 1).astype(np.float32)
+
+    thinning = rng.uniform(0, damage.fading)
+    fade = 1 - thinning * fractal_noise(size, rng, octaves=3, cells=3)
+    keep = ((1 - lost) * fade).astype(np.float32)
+
+    sketch = Image.new("L", size, 0)
+    draw = ImageDraw.Draw(sketch)
+    for _ in range(int(rng.integers(0, damage.cracks + 1))):
+        x, y = float(rng.uniform(0, width)), float(rng.choice([0, height]))
+        heading = math.atan2(height / 2 - y, rng.uniform(-width, width) / 4)
+        points = [(x, y)]
+        for _ in range(int(rng.integers(8, 30))):
+            heading += rng.uniform(-0.5, 0.5)  # a crack wanders, but keeps its course
+            x, y = x + 4 * math.cos(heading), y + 4 * math.sin(heading)
+            points.append((x, y))
+        draw.line(points, fill=255, width=int(rng.integers(1, 3)))
+    blurred = sketch.filter(ImageFilter.GaussianBlur(0.6))
+    cracks = (np.asarray(blurred, dtype=np.float32) / 255).astype(np.float32)
+    return Harm(lost=lost, keep=keep, cracks=cracks)
+
+
+def survival(glyph: PlacedGlyph, keep: Grey) -> float:
+    """The share of a glyph's ink that damage left, weighed by how dark each pixel was."""
+    left, top = glyph.corner
+    ink = np.asarray(glyph.mask, dtype=np.float32) / 255
+    height, width = keep.shape
+    # A glyph mask can reach past the image edge by its padding; only what is inside counts.
+    x0, y0 = max(0, -left), max(0, -top)
+    x1, y1 = min(ink.shape[1], width - left), min(ink.shape[0], height - top)
+    inside = ink[y0:y1, x0:x1]
+    region = keep[top + y0 : top + y1, left + x0 : left + x1]
+    total = float(inside.sum())
+    return float((inside * region).sum()) / total if total else 1.0
+
+
+def readable_label(
+    line: Line, glyphs: tuple[PlacedGlyph, ...], keep: Grey, threshold: float = READABLE
+) -> str:
+    """The line's label, with UNREADABLE for every letter that kept less than threshold."""
+    survivals = iter(survival(glyph, keep) for glyph in glyphs)
+    return "".join(
+        ch if ch == " " or next(survivals) >= threshold else UNREADABLE for ch in line.label
+    )
+
+
+@dataclass(frozen=True)
+class Written:
+    """A line written with one technique and damaged, with the label that describes it."""
+
+    image: Image.Image
+    label: str
+
+
+def write_line(
+    line: Line,
+    spec: FontSpec,
+    divider: Divider,
+    technique: Technique,
+    rng: random.Random,
+    jitter: Jitter = DEFAULT_JITTER,
+    damage: Damage = DEFAULT_DAMAGE,
+) -> Written:
+    """Render, write and damage one line, and label what can still be read of it.
+
+    The random draws go in a fixed order: the renderer's, then one seed for numpy, from which
+    come the damage, then the surface, then the writing.
+    """
+    rendered = render_glyphs(line, spec, divider, jitter, rng)
+    np_rng = np.random.default_rng(rng.getrandbits(64))
+    size = rendered.image.size
+    hurt = harm(size, np_rng, damage)
+
+    surface = clay if technique == "ink" else stone
+    background = surface(size, np_rng)
+    # A fresh break is a little paler than the weathered face around it; a crack is dark.
+    background = background * (1 + 0.12 * hurt.lost)[:, :, np.newaxis]
+    background = background * (1 - 0.45 * hurt.cracks)[:, :, np.newaxis]
+
+    if technique == "ink":
+        finished = ink_on(background, rendered.image, np_rng, hurt.keep)
+    else:
+        finished = carve(background, rendered.image, np_rng, keep=hurt.keep)
+    image = Image.fromarray(np.round(np.clip(finished, 0, 1) * 255).astype(np.uint8))
+    return Written(image, readable_label(line, rendered.glyphs, hurt.keep))
 
 
 SAMPLE_VERSE = "numbers 6:24"  # the priestly blessing, as in the line sample
