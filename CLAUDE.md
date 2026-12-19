@@ -18,13 +18,13 @@ derivable from the code or the git history.
 
 | | |
 |---|---|
-| Phase | 2 — glyph classifier and real evaluation set (starting) |
+| Phase | 2 — glyph classifier and real evaluation set (in progress) |
 | Started | August 2026 |
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1 closed: the synthetic-versus-real figure in the README sets four CC0 photographs from Wikimedia Commons, vendored as one-line crops with a manifest, beside run-001 samples drawn again from their seed (`ktavik_synth.figure`). |
-| **Next step** | Phase 2 kickoff — orient on the glyph classifier (Deep Aramaic's set-up, on Paleo-Hebrew letters) and decide its first PR; the Android dip and the OpenAPI contract start alongside. |
+| **Last completed** | Phase 2 step 1: single-glyph crops cut out of the degraded synthetic lines (`ktavik_synth.glyphs`, PR 36). `glyphs-001` (2,000 lines) gives 33,390 crops of 64×64; the letters are imbalanced about 22 to 1 (yod 3,901, tet 179), and 1.4% of letters were skipped as unreadable. |
+| **Next step** | Phase 2 step 2 — the glyph classifier: start `packages/models` (PyTorch), decide the network (ResNet from scratch or pretrained) and how to balance the classes, and train on a larger glyph run with experiment tracking. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
