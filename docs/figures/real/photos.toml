@@ -1,0 +1,74 @@
+# Ktavik: photographs of real inscriptions, for the synthetic-versus-real figure.
+#
+# Only openly licensed photographs are published (ADR-0007). Each one is vendored as a crop of
+# one line of writing, made from the original file and never from a thumbnail, so that it can
+# be checked and made again: `python -m ktavik_synth.figure vendor` downloads the original,
+# refuses it unless its SHA-1 matches the one below, and writes the crop to photos/<id>.png.
+#
+# Required fields:
+#   id          short unique name; also the name of the crop, photos/<id>.png
+#   object      what the photograph shows, as the figure labels it
+#   technique   "ink" or "carving", the same names the generator uses; pairs the photograph
+#               with a synthetic sample drawn the same way
+#   source_url  the file's page on Wikimedia Commons, which records its licence
+#   file_url    the original file
+#   sha1        SHA-1 of the original file, as Commons reports it
+#   author      the photographer, as Commons credits them
+#   license     as Commons names it: "Public domain", "CC0", "CC BY x.y" or "CC BY-SA x.y"
+#   retrieved   the date the licence and checksum were read
+#   crop        [left, top, right, bottom] in the original's pixels, after EXIF rotation
+#
+# All four photographs are by one photographer, in one museum, under one kind of light. That is
+# a limit of what is openly licensed today, not a choice: see ADR-0007.
+
+# --- Ink on pottery -----------------------------------------------------------
+
+[[photo]]
+id = "arad-letter"
+object = "Letter, Arad, early 6th century BCE"
+technique = "ink"
+source_url = "https://commons.wikimedia.org/wiki/File:Letter,_Arad,_6th_Century_BC,_Ink_on_Pottery,_Earliest_Reference_to_Solomon%27s_Temple_(42499943804).jpg"
+file_url = "https://upload.wikimedia.org/wikipedia/commons/2/28/Letter%2C_Arad%2C_6th_Century_BC%2C_Ink_on_Pottery%2C_Earliest_Reference_to_Solomon%27s_Temple_%2842499943804%29.jpg"
+sha1 = "73f3796f74ad181cefc5e4964be3dc90859273bb"
+author = "Gary Todd"
+license = "CC0"
+retrieved = 2026-12-19
+crop = [900, 2600, 3450, 3050]
+
+[[photo]]
+id = "horvat-uza-list"
+object = "List of names, Horvat Uza, 7th century BCE"
+technique = "ink"
+source_url = "https://commons.wikimedia.org/wiki/File:Inscribed_Potsherd,_7th_C._BC;_Inscribed_Bone,_Masada,_1st_C._AD_(28348315257).jpg"
+file_url = "https://upload.wikimedia.org/wikipedia/commons/b/bd/Inscribed_Potsherd%2C_7th_C._BC%3B_Inscribed_Bone%2C_Masada%2C_1st_C._AD_%2828348315257%29.jpg"
+sha1 = "72171379436f135aa4b17a2e21a2a973fe4ea5ec"
+author = "Gary Todd"
+license = "CC0"
+retrieved = 2026-12-19
+crop = [1540, 640, 2060, 740]
+
+# --- Carved in limestone ------------------------------------------------------
+
+[[photo]]
+id = "jerusalem-fragment"
+object = "Fragment of an inscription, Jerusalem, 7th century BCE"
+technique = "carving"
+source_url = "https://commons.wikimedia.org/wiki/File:Limestone_Fragment_with_Hebrew_Inscription,_Jerusalem,_7th_Century_BC_(41407638200).jpg"
+file_url = "https://upload.wikimedia.org/wikipedia/commons/e/e1/Limestone_Fragment_with_Hebrew_Inscription%2C_Jerusalem%2C_7th_Century_BC_%2841407638200%29.jpg"
+sha1 = "c252cebd7f56e56483bfa94615f19efa0e588ed7"
+author = "Gary Todd"
+license = "CC0"
+retrieved = 2026-12-19
+crop = [1550, 1650, 3100, 2250]
+
+[[photo]]
+id = "khirbet-el-qom"
+object = "Burial inscription, Khirbet el-Qom, 8th century BCE"
+technique = "carving"
+source_url = "https://commons.wikimedia.org/wiki/File:Limestone_Burial_Inscriptions,_8th_C._BC_and_Sandstone_Tombstone,_7th-6th_Century_BC_(42499423444).jpg"
+file_url = "https://upload.wikimedia.org/wikipedia/commons/8/87/Limestone_Burial_Inscriptions%2C_8th_C._BC_and_Sandstone_Tombstone%2C_7th-6th_Century_BC_%2842499423444%29.jpg"
+sha1 = "d4ba678ed22df5a2a3b591b1b46a6b0f4eb0984e"
+author = "Gary Todd"
+license = "CC0"
+retrieved = 2026-12-19
+crop = [330, 1100, 1400, 1380]
