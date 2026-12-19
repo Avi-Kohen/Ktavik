@@ -32,7 +32,7 @@ from PIL import Image, ImageChops, ImageOps
 from ktavik_synth.corpus import Verse, verses
 from ktavik_synth.degrade import TECHNIQUES, Technique
 from ktavik_synth.fonts import FontSpec, fonts_in_use
-from ktavik_synth.sample import Sample, make_sample  # noqa: F401 (your piece calls it)
+from ktavik_synth.sample import Sample, make_sample
 
 PHOTOS_DIR = Path("docs") / "figures" / "real"
 MANIFEST = PHOTOS_DIR / "photos.toml"
@@ -171,7 +171,15 @@ def matching_samples(
     Give up with a FigureError once limit indices have been looked at without finding
     count samples, rather than search for ever.
     """
-    raise NotImplementedError("Your piece: see the docstring and tests/test_figure.py")
+    found: list[tuple[int, Sample]] = []
+    for index in range(limit):
+        sample = make_sample(run_seed, index, texts, specs)
+        letters = len(sample.label.replace(" ", ""))
+        if sample.technique == technique and min_letters <= letters <= max_letters:
+            found.append((index, sample))
+            if len(found) == count:
+                return found
+    raise FigureError(f"found {len(found)} of {count} {technique} samples in {limit} images")
 
 
 def draw(rows: Sequence[tuple[PhotoSpec, int, Sample]], out: Path = FIGURE) -> None:
