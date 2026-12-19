@@ -91,6 +91,11 @@ service-account*.json
 # `core.autocrlf`. Same reasoning as `.gitattributes`.
 .claude/settings.local.json
 
+# The Claude desktop app saves the files it sends in a chat to "Claude outputs/" inside the
+# attached folder, on every machine where the repository is attached. Ignored here rather than
+# in each clone's .git/info/exclude, for the same reason as the rule above.
+/Claude outputs/
+
 # Operating system
 .DS_Store
 Thumbs.db
