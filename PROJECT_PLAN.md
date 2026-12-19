@@ -263,7 +263,7 @@ Kotlin + Compose + CameraX, inference על מכשיר עם LiteRT, offline-first
 | סיכון | חומרה | מיטיגציה |
 |---|---|---|
 | פער sim-to-real גדול מדי | גבוהה | בונים סט אמת כבר בשלב 2 ולא בשלב 3; fine-tuning על סט אמיתי קטן; domain adaptation |
-| אין מספיק תמונות אמיתיות להערכה | גבוהה | InscriptiFact (הרשמה חינם לחוקרים, ~68k תמונות), דוחות חפירה, אוספי מוזיאונים בגישה פתוחה, מטבעות (זמינים בשפע) |
+| אין מספיק תמונות אמיתיות להערכה | גבוהה | ארכיון InscriptiFact בספרייה הדיגיטלית של USC (לעיון בלבד: לסט ההערכה, לא לפרסום), תמונות ברישיון פתוח מוויקישיתוף לכל מה שמתפרסם (ADR-0007), אוספי מוזיאונים בגישה פתוחה, מטבעות (זמינים בשפע) |
 | רישוי גופנים | בינונית | בדיקת רישיון לכל גופן, קובץ LICENSES ייעודי, העדפת גופנים פתוחים |
 | עקומת למידה של אנדרואיד | בינונית | 2 שבועות למידה מתוקצבים בשלב 5 |
 | זחילת היקף | גבוהה | שערי שלב עם קריטריון "בוצע" מפורש בכתב |
@@ -325,7 +325,8 @@ Kotlin + Compose + CameraX, inference על מכשיר עם LiteRT, offline-first
 - [Computational Handwriting Analysis of Ancient Hebrew Inscriptions — A Survey](https://www.academia.edu/92834148/Computational_Handwriting_Analysis_of_Ancient_Hebrew_Inscriptions_A_Survey)
 - [Forensic document examination and algorithmic handwriting analysis of Judahite biblical period inscriptions — PLOS One](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0237962)
 - [Review of Computational Epigraphy — arXiv](https://arxiv.org/pdf/2406.06570)
-- [InscriptiFact — West Semitic Research Project, USC](http://www.inscriptifact.com/aboutus/index.shtml)
+- [InscriptiFact — West Semitic Research Project, בספרייה הדיגיטלית של USC](https://digitallibrary.usc.edu/Archive/InscriptiFact----an-image-database-of-inscriptions-and-artifacts-2A3BF1OL6PW)
+- [Wikimedia Commons — Ancient Hebrew inscriptions](https://commons.wikimedia.org/wiki/Category:Ancient_Hebrew_inscriptions)
 - [The HHD Dataset — Hebrew handwritten documents](https://beratkurar.github.io/papers/icfhr2020_the_hhd_dataset.pdf)
 - [Culmus Project — Ancient Semitic Scripts fonts](https://culmus.sourceforge.io/ancient/index.html)
 - [Robo-PaleoHeb font — GitHub](https://github.com/edenberger/Robo-PaleoHeb)
