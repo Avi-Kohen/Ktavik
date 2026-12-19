@@ -73,7 +73,7 @@ Honest accounting of what exists today.
 | | |
 |---|---|
 | ✅ **Phase 0 — foundations** | Reproducible environment, quality gates, CI, branch protection, first ADRs |
-| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on clay and letters carved in stone, with damage that marks a lost letter as unreadable; a camera for training-time augmentation; runs generated in parallel with a train, validation and test split; the paper figure next |
+| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on clay and letters carved in stone, with damage that marks a lost letter as unreadable; a camera for training-time augmentation; runs generated in parallel with a train, validation and test split; samples set beside photographs of real inscriptions |
 | ⬜ Phase 2 — glyph classifier + real evaluation set | |
 | ⬜ Phase 2.5 — vertical skeleton, first end-to-end demo | |
 | ⬜ Phase 3 — line-level detection and recognition | |
@@ -115,6 +115,17 @@ map, lights it by Lambert's law from a direction drawn for each image, and lays 
 procedural limestone. A raking light picks out every groove; a high one nearly hides them.
 
 ![Numbers 6:24 in four fonts carved into procedurally generated stone, each row lit from a different direction](docs/assets/carved-sample.png)
+
+The test of all of it is a real inscription. Below, each row sets a photograph of one beside a
+sample from `run-001` written the same way: ink with ink, carving with carving. The photographs
+are openly licensed, cropped to one line of writing, and
+[listed with their sources and checksums](docs/figures/real/photos.toml); the samples are drawn
+again from the run's seed and their index (ADR-0007). The gap is plain to see. Real ink is
+fainter and patchier than ours, and runs into the grain of the clay; real carving is shallow and
+uneven, crossed by scratches and wear, where ours is deep, even and lit like a relief. That gap
+is what Phase 2 measures, on a set of real letters.
+
+![Four rows, each a photograph of a Paleo-Hebrew inscription on the left and a synthetic sample written the same way on the right: two in ink on pottery, two carved in limestone](docs/assets/synthetic-vs-real.png)
 
 ## Architecture
 
@@ -183,6 +194,17 @@ To regenerate the ink-on-clay and carved samples:
 uv run python -m ktavik_synth.degrade docs/assets/ostracon-sample.png
 uv run python -m ktavik_synth.degrade --technique carving docs/assets/carved-sample.png
 ```
+
+To crop the photographs from their originals on Wikimedia Commons, once, and then draw the
+comparison figure above:
+
+```bash
+uv run python -m ktavik_synth.figure vendor
+uv run python -m ktavik_synth.figure draw
+```
+
+`vendor --check` confirms, pixel for pixel, that the crops in the repository are the crops of
+the originals the manifest names.
 
 To generate a run of samples, from a clean checkout so that its `run.json` can name the commit:
 
@@ -271,6 +293,15 @@ copied without restriction, and asks that it not be presented as the Westminster
 Codex, from which it is derived. The checksum of every file is in
 [`corpus.toml`](packages/synth/src/ktavik_synth/corpus.toml); why the text is vendored, and why
 the UXLC was chosen, is [ADR-0005](docs/adr/0005-vendor-the-uxlc-text-corpus.md).
+
+## Third-party photographs
+
+The comparison figure uses four photographs from Wikimedia Commons, taken at the Israel Museum
+by Gary Todd and dedicated to the public domain under CC0. Only a crop of one line from each is
+vendored, in [`docs/figures/real/photos/`](docs/figures/real/). The source, licence, checksum
+and crop box of each are in [`photos.toml`](docs/figures/real/photos.toml); why only openly
+licensed photographs are published is
+[ADR-0007](docs/adr/0007-publish-openly-licensed-photographs-evaluate-on-the-usc-archive.md).
 
 ## How it is built
 
