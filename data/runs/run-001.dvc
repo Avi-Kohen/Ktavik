@@ -1,0 +1,6 @@
+outs:
+- md5: 198978c0e54250bd814a9551cd6d80d0.dir
+  size: 736676071
+  nfiles: 10002
+  hash: md5
+  path: run-001
