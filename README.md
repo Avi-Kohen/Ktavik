@@ -193,7 +193,13 @@ uv run python -m ktavik_synth.generate configs/run-001.toml
 It writes `data/runs/run-001/`: the images, a `labels.jsonl` manifest with each sample's label,
 verse, set, font and seed, and a `run.json` recording the commit, library versions and manifest
 checksums. Runs are versioned with [DVC](https://dvc.org), not git; each clone points DVC at
-its own storage, then fetches with `uv run dvc pull`.
+its own storage, then fetches with `uv run dvc pull`. A run can also be drawn again from its
+commit and config: on the same platform byte for byte, on another pixel for pixel (two zlib
+builds can compress the same PNG differently). DVC's store is a cache, not the only copy.
+
+The first run, `run-001`, holds 10,000 samples: 9,230 train, 499 validation and 271 test,
+736 MB in all. 1.4% of its letters are marked unreadable. Two of its images, drawn again on
+Linux from their seed and index, match the Windows originals pixel for pixel.
 
 To install the git hooks, once per clone:
 

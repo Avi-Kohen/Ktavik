@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 5, part 1: `generate.py` draws a run in parallel from a TOML config into `data/runs/` with a labels manifest and provenance; `split.py` holds out four books for test and 5% for validation, identical texts kept together (ADR-0006). |
-| **Next step** | Phase 1, step 5, part 2 — set up DVC with a local store, generate `run-001` (10,000 samples) from a clean `main`, and commit its `.dvc` pointer. |
+| **Last completed** | Phase 1, step 5 closed: `run-001` (10,000 samples, 736 MB) generated from `main` at b91996e and versioned with DVC in a local store; any run can also be redrawn from its commit and config, pixel for pixel on any platform. |
+| **Next step** | Phase 1 close-out — the synthetic-versus-real comparison figure: register for InscriptiFact and pick the real photographs; the Android dip and the OpenAPI contract start alongside. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.

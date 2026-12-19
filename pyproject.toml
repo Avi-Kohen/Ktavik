@@ -6,6 +6,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "dvc>=3.67.1",
     "ktavik-synth",
     "mypy>=2.3.0",
     "pre-commit>=4.6.1",
