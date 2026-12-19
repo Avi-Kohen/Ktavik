@@ -31,6 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from PIL import Image
 
 from ktavik_synth.degrade import READABLE
@@ -98,7 +99,30 @@ def crop_glyph(
     - The window is then resized to size x size. A window that is already that size is returned
       pixel for pixel.
     """
-    raise NotImplementedError("Avi's piece: see the contract above and tests/test_glyphs.py")
+    left, top, right, bottom = box
+    # 1. The window: a square around the glyph, its side set by the glyph's longer side.
+    side = max(1, round(max(right - left, bottom - top) * (1 + 2 * pad)))
+    x0 = round((left + right) / 2 - side / 2)
+    y0 = round((top + bottom) / 2 - side / 2)
+
+    # 2. Cut the part of the window that lies inside the image...
+    pixels = np.asarray(image)
+    height, width = pixels.shape[:2]
+    inside_x0, inside_y0 = max(0, x0), max(0, y0)
+    inside_x1, inside_y1 = min(width, x0 + side), min(height, y0 + side)
+    inside = pixels[inside_y0:inside_y1, inside_x0:inside_x1]
+    # ...and grow it back to the whole window by repeating its edge pixels. Each pair is how
+    # many pixels the window reaches past the image on that side; colour channels get none.
+    widths = [
+        (inside_y0 - y0, y0 + side - inside_y1),
+        (inside_x0 - x0, x0 + side - inside_x1),
+    ] + [(0, 0)] * (pixels.ndim - 2)
+    window = Image.fromarray(np.pad(inside, widths, mode="edge"))
+
+    # 3. Every crop the same size: the classifier takes one input shape.
+    if side == size:
+        return window
+    return window.resize((size, size), Image.Resampling.BILINEAR)
 
 
 @dataclass(frozen=True)
