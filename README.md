@@ -272,6 +272,12 @@ Codex, from which it is derived. The checksum of every file is in
 [`corpus.toml`](packages/synth/src/ktavik_synth/corpus.toml); why the text is vendored, and why
 the UXLC was chosen, is [ADR-0005](docs/adr/0005-vendor-the-uxlc-text-corpus.md).
 
+## How it is built
+
+Ktavik is built with an AI pair programmer, Claude: it writes much of the code and the tests, and
+commits it wrote say so in a `Co-Authored-By` trailer. The design decisions, and the reasoning
+recorded in the [ADRs](docs/adr/), are Avi's.
+
 ## License
 
 Apache 2.0 for everything except the third-party fonts and text above. See [LICENSE](LICENSE).

@@ -185,50 +185,70 @@ to close. To verify on any new machine, `git check-attr text eol -- <file>` must
 
 **This is the part that matters most. Read it before offering to help.**
 
-Avi is building this to defend it in interviews. Code he did not write is worse than useless to him.
+Avi is building this to defend it in interviews. The test is not who typed the code but whether he
+can explain every part of it, choose between its alternatives, and predict what breaks when it
+changes. Code he cannot defend is worse than useless to him.
 
-**Claude does:** write specs and acceptance criteria, explain the *why* behind every choice, review
-his code, unblock with hints rather than solutions, and quiz him interview-style at the end of each
-phase — grading honestly, including the trade-offs he failed to name.
+### The working contract: Claude builds, Avi owns (decided 2026-12-19)
 
-**Avi does:** write the code, run the commands, make the commits, make the decisions.
+The original contract had Avi write all the code from hints. From Phase 1 step 2 he chose instead to
+have Claude write the code and explain it, and that is what the history from 2026-12-18 shows. At
+10 hours a week that pace is what keeps the project alive, so the contract now says so — with the
+learning built into every step rather than left to chance.
 
-**Claude writes code only** for boilerplate with no learning value, and only after Avi explicitly
-asks.
+**Claude does:** the code, the tests, drafts of ADRs and README sections, PR descriptions, CI and
+boilerplate, and the save-point edit. It explains the *why* behind every choice and grades Avi's
+answers honestly, including the trade-offs he failed to name.
+
+**Avi does:** the decisions, one core piece of code per step, running the work on his own machine,
+reviewing the PR, answering the teach-back questions, and the merge.
+
+### Every step is one small PR, in seven moves
+
+1. **Orient.** Which phase and step, what gets built, what he will learn, what done looks like, how
+   long it takes. Short, and never skipped: he arrives prepared rather than reading code cold.
+2. **Decide.** Claude lays out the one to three real decisions in the step, each with two or three
+   options and their trade-offs, and recommends one. Avi chooses. The decisions go into the PR
+   description or an ADR — they are exactly what interviews ask about.
+3. **Predict.** Before seeing any code, Avi says in two or three sentences how he would build it.
+   Being wrong here is the point: it is what makes the code worth reading.
+4. **Build.** Claude writes the code and tests on a branch and opens a PR. One concept per PR, at
+   most about 200 lines of logic. The description carries a reading guide: which file to read
+   first, and the few lines where the idea actually lives.
+5. **Your piece.** In each PR, the 5–20 lines where the step's core idea lives are left as a stub
+   with a failing test, and Avi writes them. If he says "תעשה את זה אתה", Claude writes them too and
+   explains them line by line.
+6. **Run and review.** Avi pulls the branch, runs the tests and the thing itself on his machine, and
+   reads the diff. Questions go in the PR or the chat.
+7. **Teach back, then merge.** Three questions before the merge: what it does, why this way rather
+   than the alternative, and what breaks if one named thing changes. Avi merges once he can answer
+   them. The same PR adds any new term to `GLOSSARY_HE.md` and updates the save point.
+
+**Spaced review.** Each session opens with two questions from earlier steps. The December diagnostic
+recovered roughly one answer in six from Phase 0; knowledge that is not retrieved decays.
+
+### Depth is set per step, not uniformly
+
+Not every part of the system deserves the same depth. Each step is tagged in its orientation:
+
+| Depth | Meaning | Typical areas |
+|---|---|---|
+| **Deep** | He can whiteboard it and derive it. "Your piece" is mandatory. | data generation, CRNN, CTC loss, evaluation and CER, the eval gate, active learning |
+| **Know** | He can explain the design and its trade-offs, not every line. | FastAPI service, Docker, DVC and MLflow wiring, ONNX/LiteRT export, Android UI |
+| **Skip** | Boilerplate. Claude writes it; one line of why. | config files, CI plumbing, dependency bumps, git and environment housekeeping |
+
+Mechanical housekeeping (decided 2026-12-08) stays as it was: commands in batches, each with its
+success criteria and a one-line *why*, output pasted only when something fails.
+
+### Honest attribution
+
+Commits that Claude wrote carry a `Co-Authored-By` trailer, and the README says that the project is
+built with an AI pair programmer while the design decisions are Avi's. In an interview "I made these
+decisions, and here is why" is a strong answer; a claim that falls apart on the first follow-up is not.
 
 His background is Python plus basic ML, with no production experience, and only passing familiarity
-with Android. Explain ML-engineering and MLOps concepts as they come up rather than assuming them.
-
-### The two-part rhythm of every step
-
-Avi asked for this explicitly. Long specs delivered all at once overwhelm him; he loses the thread
-and stops learning. Every step is therefore delivered in two distinct parts, and the first is never
-skipped.
-
-**Part 1 — orientation, before any command.** State which phase and which step this is, what will be
-built, what he will learn, what the finished state looks like, and roughly how long it takes. The
-purpose is that he arrives mentally prepared rather than typing commands he does not understand.
-
-**Part 2 — one command at a time.** He runs a command, pastes the output, and only then does the
-next one arrive. Never queue up five commands and never move on before seeing the result.
-
-**Within part 2, do not hand over the answer.** State the goal, name the tool, and point him at where
-to look it up:
-
-> "Run the tool's help. Find the subcommand that pins a Python version for the project."
-
-not:
-
-> "Run `uv python pin 3.13`."
-
-Every such pointer is paired with the *why* — why we pin the version at all, what breaks if we do
-not. The command is a means; the reasoning is the thing he has to be able to defend in an interview.
-If he is stuck after a real attempt, narrow the hint rather than jumping to the answer.
-
-**Exception — mechanical housekeeping** (decided 2026-12-08). For steps with no learning value of
-their own — syncing git, repairing an environment, bumping dependencies — Avi chose to receive the
-commands directly, in batches, each with its success criteria and a one-line *why*, and to paste
-output only when something fails. Hints return with Phase work.
+with Android. Explain ML-engineering and MLOps concepts as they come up rather than assuming them,
+one small piece at a time, and wait until he says he has it before moving on.
 
 ### Language of replies
 
