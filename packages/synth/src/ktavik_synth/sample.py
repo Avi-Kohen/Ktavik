@@ -24,7 +24,14 @@ from ktavik_synth.degrade import (
     write_line,
 )
 from ktavik_synth.fonts import FontSpec
-from ktavik_synth.render import DEFAULT_JITTER, DIVIDERS, Divider, Jitter, sample_line
+from ktavik_synth.render import (
+    DEFAULT_JITTER,
+    DIVIDERS,
+    Divider,
+    Jitter,
+    PlacedGlyph,
+    sample_line,
+)
 
 
 def image_seed(run_seed: int, index: int) -> int:
@@ -48,6 +55,9 @@ class Sample:
     divider: Divider
     technique: Technique
     seed: int
+    # One entry per letter of the clean label, spaces having none; see degrade.Written.
+    glyphs: tuple[PlacedGlyph, ...] = ()
+    survivals: tuple[float, ...] = ()
 
 
 def make_sample(
@@ -72,4 +82,14 @@ def make_sample(
     technique = rng.choice(TECHNIQUES)
     line = sample_line(verse, rng)
     written = write_line(line, spec, divider, technique, rng, jitter, damage)
-    return Sample(written.image, written.label, verse.id, spec.id, divider, technique, seed)
+    return Sample(
+        written.image,
+        written.label,
+        verse.id,
+        spec.id,
+        divider,
+        technique,
+        seed,
+        written.glyphs,
+        written.survivals,
+    )

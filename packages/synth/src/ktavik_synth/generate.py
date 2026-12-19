@@ -22,6 +22,7 @@ import platform
 import subprocess
 import tomllib
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from importlib.metadata import version
 from pathlib import Path
@@ -72,21 +73,44 @@ def load_config(path: Path) -> RunConfig:
 
 def generate(config: RunConfig, runs_dir: Path = RUNS_DIR, workers: int | None = None) -> Path:
     """Draw every sample of the run into its own folder, and return that folder."""
-    out = runs_dir / config.name
+    out = new_run_dir(runs_dir, config.name)
+    rows = draw_in_parallel(config, out, _draw, workers)
+    write_jsonl(out / "labels.jsonl", rows)
+    record = provenance(config, Counter(row["split"] for row in rows))
+    (out / "run.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
+def new_run_dir(runs_dir: Path, name: str) -> Path:
+    """Make the run's folder and its images/ folder, refusing one that already exists."""
+    out = runs_dir / name
     if out.exists():
         raise FileExistsError(f"{out} already exists; a run is written once, under a new name")
     (out / "images").mkdir(parents=True)
+    return out
 
+
+def draw_in_parallel[Row](
+    config: RunConfig,
+    out: Path,
+    draw: Callable[[tuple[RunConfig, int, str]], Row],
+    workers: int | None = None,
+) -> list[Row]:
+    """draw((config, index, out)) for every index of the run, in index order, on a pool.
+
+    Each worker loads the inputs once; draw reads them with inputs(). draw must be a
+    module-level function, so that a worker process can import it.
+    """
     jobs = [(config, index, str(out)) for index in range(config.count)]
     with multiprocessing.Pool(workers, initializer=_load_inputs, initargs=(config,)) as pool:
-        rows = pool.map(_draw, jobs, chunksize=64)
+        return pool.map(draw, jobs, chunksize=64)
 
-    with (out / "labels.jsonl").open("w", encoding="utf-8", newline="\n") as f:
+
+def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
+    """One JSON object per line, letters written as themselves rather than escaped."""
+    with path.open("w", encoding="utf-8", newline="\n") as f:
         for row in rows:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-    provenance = _provenance(config, Counter(row["split"] for row in rows))
-    (out / "run.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
-    return out
 
 
 # Each worker loads the corpus and the fonts once, not once per sample.
@@ -100,6 +124,11 @@ def _load_inputs(config: RunConfig) -> None:
     _TEXTS = list(verses())
     _SPECS = [spec for spec in fonts_in_use() if config.fonts == "all" or spec.group == "core"]
     _SPLITS = assign_splits(_TEXTS, config.test_books, config.validation)
+
+
+def inputs() -> tuple[list[Verse], list[FontSpec], dict[str, Split]]:
+    """The corpus, the fonts and the splits this worker loaded for the run."""
+    return _TEXTS, _SPECS, _SPLITS
 
 
 def _draw(job: tuple[RunConfig, int, str]) -> dict[str, Any]:
@@ -120,11 +149,12 @@ def _draw(job: tuple[RunConfig, int, str]) -> dict[str, Any]:
     }
 
 
-def _provenance(config: RunConfig, splits: Counter[str]) -> dict[str, Any]:
+def provenance(config: RunConfig, splits: Counter[str]) -> dict[str, Any]:
+    """What a run was drawn from: its config, the code, the libraries and the manifests."""
     return {
         "config": asdict(config),
-        "commit": _git("rev-parse", "HEAD"),
-        "uncommitted_changes": bool(_git("status", "--porcelain")),
+        "commit": git("rev-parse", "HEAD"),
+        "uncommitted_changes": bool(git("status", "--porcelain")),
         "versions": {
             "python": platform.python_version(),
             "ktavik-synth": version("ktavik-synth"),
@@ -139,7 +169,7 @@ def _provenance(config: RunConfig, splits: Counter[str]) -> dict[str, Any]:
     }
 
 
-def _git(*args: str) -> str | None:
+def git(*args: str) -> str | None:
     """The output of a git command, or None outside a git checkout."""
     try:
         done = subprocess.run(["git", *args], capture_output=True, text=True, check=True)
@@ -158,7 +188,7 @@ def main() -> None:
         help="generate even with uncommitted changes, which run.json then records",
     )
     args = parser.parse_args()
-    if not args.allow_dirty and _git("status", "--porcelain"):
+    if not args.allow_dirty and git("status", "--porcelain"):
         raise SystemExit("Uncommitted changes: commit first, so run.json can name the code.")
     out = generate(load_config(args.config), workers=args.workers)
     print(f"Wrote {out}")
