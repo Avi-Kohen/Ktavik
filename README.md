@@ -73,7 +73,7 @@ Honest accounting of what exists today.
 | | |
 |---|---|
 | ✅ **Phase 0 — foundations** | Reproducible environment, quality gates, CI, branch protection, first ADRs |
-| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on clay and letters carved in stone, with damage that marks a lost letter as unreadable; a camera for training-time augmentation; generation runs next |
+| 🔄 **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on clay and letters carved in stone, with damage that marks a lost letter as unreadable; a camera for training-time augmentation; runs generated in parallel with a train, validation and test split; the paper figure next |
 | ⬜ Phase 2 — glyph classifier + real evaluation set | |
 | ⬜ Phase 2.5 — vertical skeleton, first end-to-end demo | |
 | ⬜ Phase 3 — line-level detection and recognition | |
@@ -184,6 +184,17 @@ uv run python -m ktavik_synth.degrade docs/assets/ostracon-sample.png
 uv run python -m ktavik_synth.degrade --technique carving docs/assets/carved-sample.png
 ```
 
+To generate a run of samples, from a clean checkout so that its `run.json` can name the commit:
+
+```bash
+uv run python -m ktavik_synth.generate configs/run-001.toml
+```
+
+It writes `data/runs/run-001/`: the images, a `labels.jsonl` manifest with each sample's label,
+verse, set, font and seed, and a `run.json` recording the commit, library versions and manifest
+checksums. Runs are versioned with [DVC](https://dvc.org), not git; each clone points DVC at
+its own storage, then fetches with `uv run dvc pull`.
+
 To install the git hooks, once per clone:
 
 ```bash
@@ -200,6 +211,7 @@ and consequences including the costs.
 - [ADR-0003 — Zensical for the documentation site](docs/adr/0003-zensical-for-the-documentation-site.md)
 - [ADR-0004 — Vendor the fonts in the repository](docs/adr/0004-vendor-the-fonts-in-the-repository.md)
 - [ADR-0005 — Vendor the UXLC text corpus](docs/adr/0005-vendor-the-uxlc-text-corpus.md)
+- [ADR-0006 — Split by verse groups, and hold out whole books](docs/adr/0006-split-by-verse-groups-and-held-out-books.md)
 
 ## Roadmap
 
