@@ -1,0 +1,14 @@
+# The first run of single-glyph crops, for the glyph classifier of Phase 2.
+# Lines are drawn exactly as in run-001 and cut into one crop per readable letter; see glyphs.py.
+# Its output goes to data/runs/glyphs-001/ and is versioned with DVC, not git.
+
+[run]
+name = "glyphs-001"
+seed = 1
+count = 2000  # lines, not crops: at about 14 letters a line, some 25,000 crops
+fonts = "core"  # "core", or "all" to add the experiment fonts
+validation = 0.05  # share of non-test verses held out to watch training
+
+[test]
+# Whole books the model never sees. See split.py for why these four.
+books = ["esther", "song-of-songs", "lamentations", "ecclesiastes"]
