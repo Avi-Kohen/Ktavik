@@ -218,6 +218,7 @@ and consequences including the costs.
 - [ADR-0004 — Vendor the fonts in the repository](docs/adr/0004-vendor-the-fonts-in-the-repository.md)
 - [ADR-0005 — Vendor the UXLC text corpus](docs/adr/0005-vendor-the-uxlc-text-corpus.md)
 - [ADR-0006 — Split by verse groups, and hold out whole books](docs/adr/0006-split-by-verse-groups-and-held-out-books.md)
+- [ADR-0007 — Publish openly licensed photographs, evaluate on the USC archive](docs/adr/0007-publish-openly-licensed-photographs-evaluate-on-the-usc-archive.md)
 
 ## Roadmap
 
@@ -239,7 +240,8 @@ a translation, on a real device.
 
 - [Deep Aramaic — PLOS One, 2024](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0299297) · [arXiv](https://arxiv.org/abs/2310.07310)
 - [A Review of Computational Approaches to Epigraphy](https://arxiv.org/pdf/2406.06570)
-- [InscriptiFact, USC](http://www.inscriptifact.com/aboutus/index.shtml) — image archive
+- [InscriptiFact, in the USC Digital Library](https://digitallibrary.usc.edu/Archive/InscriptiFact----an-image-database-of-inscriptions-and-artifacts-2A3BF1OL6PW) — image archive, study use only
+- [Wikimedia Commons — Ancient Hebrew inscriptions](https://commons.wikimedia.org/wiki/Category:Ancient_Hebrew_inscriptions) — openly licensed photographs
 - [Culmus Ancient Semitic fonts](https://culmus.sourceforge.io/ancient/index.html)
 
 ## Third-party fonts

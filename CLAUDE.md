@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 5 closed: `run-001` (10,000 samples, 736 MB) generated from `main` at b91996e and versioned with DVC in a local store; any run can also be redrawn from its commit and config, pixel for pixel on any platform. |
-| **Next step** | Phase 1 close-out — the synthetic-versus-real comparison figure: register for InscriptiFact and pick the real photographs; the Android dip and the OpenAPI contract start alongside. |
+| **Last completed** | Phase 1 close-out begun: InscriptiFact turned out to be closed, its images moved to the USC Digital Library for study only, so ADR-0007 splits the real photographs: openly licensed ones to publish, USC ones to evaluate in private. |
+| **Next step** | Phase 1 close-out — the synthetic-versus-real comparison figure: pick 4–8 openly licensed photographs of Paleo-Hebrew inscriptions on Wikimedia Commons and vendor them with a manifest (ADR-0007); the Android dip and the OpenAPI contract start alongside. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
@@ -148,6 +148,10 @@ Each gets its own ADR under `docs/adr/`. Recorded here so a fresh session does n
 - **Measure the incumbents in Phase 2.** Run Tesseract and Google Vision against the real truth set
   and record how badly they do. One number in the README separating the state of the art from
   Ktavik turns the project from an exercise into a demonstrated need.
+- **Real photographs: open licences to publish, the USC archive to evaluate.** InscriptiFact's
+  images now sit in the USC Digital Library for study only, and showing one needs written
+  permission. Anything published uses public-domain, CC0, CC BY or CC BY-SA photographs, vendored
+  with a manifest; the USC images stay private and are only measured on (ADR-0007).
 
 ---
 
@@ -264,8 +268,10 @@ See `PROJECT_PLAN.md` §6 for the full register. The two that shape day-to-day d
 
 - [Deep Aramaic — PLOS One, 2024](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0299297)
   ([arXiv](https://arxiv.org/abs/2310.07310)) — the methodological blueprint
-- [InscriptiFact, USC](http://www.inscriptifact.com/aboutus/index.shtml) — ~68k images, free
-  registration for researchers; the main source of real evaluation photographs
+- [InscriptiFact, in the USC Digital Library](https://digitallibrary.usc.edu/Archive/InscriptiFact----an-image-database-of-inscriptions-and-artifacts-2A3BF1OL6PW) —
+  archival photographs, study use only; the private source of real evaluation images (ADR-0007)
+- [Wikimedia Commons — Ancient Hebrew inscriptions](https://commons.wikimedia.org/wiki/Category:Ancient_Hebrew_inscriptions) — openly
+  licensed photographs, the source of everything published; check each file's licence
 - [Culmus Ancient Semitic fonts](https://culmus.sourceforge.io/ancient/index.html) ·
   [Robo-PaleoHeb](https://github.com/edenberger/Robo-PaleoHeb) — check the license on every font
 - [Review of Computational Epigraphy — arXiv](https://arxiv.org/pdf/2406.06570)
