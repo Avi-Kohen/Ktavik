@@ -281,18 +281,31 @@ def readable_label(
     line: Line, glyphs: tuple[PlacedGlyph, ...], keep: Grey, threshold: float = READABLE
 ) -> str:
     """The line's label, with UNREADABLE for every letter that kept less than threshold."""
-    survivals = iter(survival(glyph, keep) for glyph in glyphs)
-    return "".join(
-        ch if ch == " " or next(survivals) >= threshold else UNREADABLE for ch in line.label
-    )
+    return mark_unreadable(line.label, tuple(survival(glyph, keep) for glyph in glyphs), threshold)
+
+
+def mark_unreadable(label: str, survivals: tuple[float, ...], threshold: float = READABLE) -> str:
+    """The label with UNREADABLE for every letter whose survival is below threshold.
+
+    survivals holds one share per letter, in label order; spaces have none.
+    """
+    left = iter(survivals)
+    return "".join(ch if ch == " " or next(left) >= threshold else UNREADABLE for ch in label)
 
 
 @dataclass(frozen=True)
 class Written:
-    """A line written with one technique and damaged, with the label that describes it."""
+    """A line written with one technique and damaged, with the label that describes it.
+
+    glyphs and survivals hold one entry per letter of the clean label, in label order, spaces
+    having none: where each glyph landed, and the share of its ink that damage left. They are
+    what a glyph can be cut out of the line with.
+    """
 
     image: Image.Image
     label: str
+    glyphs: tuple[PlacedGlyph, ...] = ()
+    survivals: tuple[float, ...] = ()
 
 
 def write_line(
@@ -325,7 +338,10 @@ def write_line(
     else:
         finished = carve(background, rendered.image, np_rng, keep=hurt.keep)
     image = Image.fromarray(np.round(np.clip(finished, 0, 1) * 255).astype(np.uint8))
-    return Written(image, readable_label(line, rendered.glyphs, hurt.keep))
+    # Measured after every random draw, and drawing nothing: the image is the same as before.
+    survivals = tuple(survival(glyph, hurt.keep) for glyph in rendered.glyphs)
+    label = mark_unreadable(line.label, survivals)
+    return Written(image, label, rendered.glyphs, survivals)
 
 
 SAMPLE_VERSE = "numbers 6:24"  # the priestly blessing, as in the line sample
