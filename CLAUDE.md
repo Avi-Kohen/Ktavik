@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1, step 4 closed: `sample.make_sample()` writes, damages and labels every line, ink or carving; `camera.photograph()` is a training-time augmentation seeded per epoch and image; snapshot drawn again. |
-| **Next step** | Phase 1, step 5 — a generation run: a config file, samples written to `data/` with a labels manifest, the train/test split by verse with duplicate texts kept together, tracked by DVC. |
+| **Last completed** | Phase 1, step 5, part 1: `generate.py` draws a run in parallel from a TOML config into `data/runs/` with a labels manifest and provenance; `split.py` holds out four books for test and 5% for validation, identical texts kept together (ADR-0006). |
+| **Next step** | Phase 1, step 5, part 2 — set up DVC with a local store, generate `run-001` (10,000 samples) from a clean `main`, and commit its `.dvc` pointer. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.

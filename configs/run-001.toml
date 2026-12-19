@@ -1,0 +1,13 @@
+# The first generation run: small enough to check the whole pipeline in minutes.
+# Its output goes to data/runs/run-001/ and is versioned with DVC, not git.
+
+[run]
+name = "run-001"
+seed = 1
+count = 10000
+fonts = "core"  # "core", or "all" to add the experiment fonts
+validation = 0.05  # share of non-test verses held out to watch training
+
+[test]
+# Whole books the model never sees. See split.py for why these four.
+books = ["esther", "song-of-songs", "lamentations", "ecclesiastes"]
