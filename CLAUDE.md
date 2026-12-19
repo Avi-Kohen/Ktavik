@@ -18,13 +18,13 @@ derivable from the code or the git history.
 
 | | |
 |---|---|
-| Phase | 1 — synthetic data generator (in progress) |
+| Phase | 2 — glyph classifier and real evaluation set (starting) |
 | Started | August 2026 |
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 1 close-out begun: InscriptiFact turned out to be closed, its images moved to the USC Digital Library for study only, so ADR-0007 splits the real photographs: openly licensed ones to publish, USC ones to evaluate in private. |
-| **Next step** | Phase 1 close-out — the synthetic-versus-real comparison figure: pick 4–8 openly licensed photographs of Paleo-Hebrew inscriptions on Wikimedia Commons and vendor them with a manifest (ADR-0007); the Android dip and the OpenAPI contract start alongside. |
+| **Last completed** | Phase 1 closed: the synthetic-versus-real figure in the README sets four CC0 photographs from Wikimedia Commons, vendored as one-line crops with a manifest, beside run-001 samples drawn again from their seed (`ktavik_synth.figure`). |
+| **Next step** | Phase 2 kickoff — orient on the glyph classifier (Deep Aramaic's set-up, on Paleo-Hebrew letters) and decide its first PR; the Android dip and the OpenAPI contract start alongside. |
 | **Updated** | 2026-12-19 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
