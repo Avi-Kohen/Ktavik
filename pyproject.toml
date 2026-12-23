@@ -7,6 +7,7 @@ dependencies = []
 [dependency-groups]
 dev = [
     "dvc>=3.67.1",
+    "ktavik-models",
     "ktavik-synth",
     "mypy>=2.3.0",
     "pre-commit>=4.6.1",
@@ -18,10 +19,33 @@ docs = [
 ]
 
 [tool.uv.sources]
+ktavik-models = { workspace = true }
 ktavik-synth = { workspace = true }
+# One lock file for two kinds of machine: CUDA on Windows, where the models are trained, and the
+# CPU everywhere else, CI included (ADR-0008).
+torch = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]
+torchvision = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]
+
+# explicit: used only for the packages that name them above, never for anything else.
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.uv.workspace]
 members = [
+    "packages/models",
     "packages/synth",
 ]
 
@@ -50,9 +74,9 @@ select = [
 strict = true
 files = ["packages"]
 
-# fontTools ships no type information.
+# fontTools and torchvision ship no type information.
 [[tool.mypy.overrides]]
-module = ["fontTools.*"]
+module = ["fontTools.*", "torchvision.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
