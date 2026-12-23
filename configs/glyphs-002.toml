@@ -1,0 +1,16 @@
+# The run of single-glyph crops that the glyph classifier trains on: five times glyphs-001.
+# With 2,000 lines the rarest letters had 6 test crops, so one mistake moved their score by 17%.
+# The seed is that of glyphs-001, so its lines are the first 2,000 of these: more data, not other
+# data.
+# Its output goes to data/runs/glyphs-002/ and is versioned with DVC, not git.
+
+[run]
+name = "glyphs-002"
+seed = 1
+count = 10000  # lines, not crops: at about 17 letters a line, some 166,000 crops
+fonts = "core"  # "core", or "all" to add the experiment fonts
+validation = 0.05  # share of non-test verses held out to watch training
+
+[test]
+# Whole books the model never sees. See split.py for why these four.
+books = ["esther", "song-of-songs", "lamentations", "ecclesiastes"]
