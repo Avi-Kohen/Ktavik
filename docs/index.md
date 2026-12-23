@@ -54,3 +54,4 @@ considered, and consequences including what the decision costs.
 - [ADR-0005 — Vendor the UXLC text corpus](adr/0005-vendor-the-uxlc-text-corpus.md)
 - [ADR-0006 — Split by verse groups, and hold out whole books](adr/0006-split-by-verse-groups-and-held-out-books.md)
 - [ADR-0007 — Publish openly licensed photographs, evaluate on the USC archive](adr/0007-publish-openly-licensed-photographs-evaluate-on-the-usc-archive.md)
+- [ADR-0008 — PyTorch with CUDA on Windows, and for the CPU elsewhere](adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md)
