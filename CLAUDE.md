@@ -23,9 +23,9 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 2 step 1: single-glyph crops cut out of the degraded synthetic lines (`ktavik_synth.glyphs`, PR 36). `glyphs-001` (2,000 lines) gives 33,390 crops of 64×64; the letters are imbalanced about 22 to 1 (yod 3,901, tet 179), and 1.4% of letters were skipped as unreadable. |
-| **Next step** | Phase 2 step 2 — the glyph classifier: start `packages/models` (PyTorch), decide the network (ResNet from scratch or pretrained) and how to balance the classes, and train on a larger glyph run with experiment tracking. |
-| **Updated** | 2026-12-19 |
+| **Last completed** | Phase 2 step 2, first half: `packages/models` feeds the glyph crops to a network (`ktavik_models.crops`): a weighted sampler with an off switch, a new photograph of each crop every epoch, and ImageNet scaling. PyTorch 2.16 runs on the RTX 5070 from the same lock file CI uses (ADR-0008). |
+| **Next step** | Phase 2 step 2, second half: the training loop for a ResNet-18 pretrained on ImageNet (decided 2026-12-23), F1 for each letter, and two runs, balanced and not, to measure what balancing is worth. |
+| **Updated** | 2026-12-23 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 
