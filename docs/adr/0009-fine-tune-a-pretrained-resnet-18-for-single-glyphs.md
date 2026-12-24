@@ -65,3 +65,11 @@ like a photograph of an object. Freezing also adds a number to choose, where to 
   Phase 2 is for.
 - The rarest letter, tet, has 28 test crops. One mistake moves its recall by 3.6 points, so small
   differences between two trainings on one letter mean little.
+
+## Measured (2026-12-24)
+
+One training of each config, five epochs: macro F1 on the test crops is 0.994 balanced and 0.992
+unbalanced. That is a distance of about eight crops in 4,224, too small to credit to balancing. Both
+are so close to perfect that this test can no longer tell two networks apart: it holds out books,
+but its eight fonts are the eight fonts of training. Balancing stays on, since it costs nothing,
+and the question is open again on the first test the network can fail.
