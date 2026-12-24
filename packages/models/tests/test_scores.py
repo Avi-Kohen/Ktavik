@@ -29,6 +29,11 @@ def test_a_letter_that_never_comes_up_scores_zero_rather_than_nan() -> None:
     assert f1[TET] == 0
 
 
+def test_macro_f1_leaves_out_letters_that_have_no_crops() -> None:
+    truth = torch.tensor([TET, YOD])
+    assert macro_f1(confusion_matrix(truth, truth)) == 1
+
+
 def test_macro_f1_sees_the_rare_letter_that_accuracy_hides() -> None:
     # Every letter once and yod 1,000 times more, with tet always read as yod.
     truth = torch.cat([torch.arange(22), torch.full((1000,), YOD)])

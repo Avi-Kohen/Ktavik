@@ -43,15 +43,29 @@ IMAGENET_STD = (0.229, 0.224, 0.225)
 
 
 class GlyphCrops(Dataset[tuple[Tensor, int]]):
-    """One split of a run of crops: item i is a photographed crop and the class of its letter."""
+    """One split of a run of crops: item i is a photographed crop and the class of its letter.
+
+    without leaves out every crop drawn in that font, and only leaves out every other font's:
+    together they train a network on seven hands and test it on the eighth.
+    """
 
     def __init__(
-        self, run: Path, split: Split, seed: int = 0, camera: Camera = DEFAULT_CAMERA
+        self,
+        run: Path,
+        split: Split,
+        seed: int = 0,
+        camera: Camera = DEFAULT_CAMERA,
+        without: str | None = None,
+        only: str | None = None,
     ) -> None:
         with (run / "labels.jsonl").open(encoding="utf-8") as f:
             rows = [json.loads(line) for line in f]
         # Each crop keeps its row number in the run: it seeds the crop's photographs.
-        self.rows = [(i, row) for i, row in enumerate(rows) if row["split"] == split]
+        self.rows = [
+            (i, row)
+            for i, row in enumerate(rows)
+            if row["split"] == split and row["font"] != without and only in (None, row["font"])
+        ]
         if not self.rows:
             raise ValueError(f"{run} has no {split} crops")
         self.targets = [CLASSES[row["letter"]] for _, row in self.rows]

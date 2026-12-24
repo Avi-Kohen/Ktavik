@@ -51,11 +51,26 @@ class TrainConfig:
     batch_size: int
     learning_rate: float
     seed: int
+    held_out_font: str | None = None  # train and validate without it, and test on nothing else
 
 
 def load_config(path: Path) -> TrainConfig:
     with path.open("rb") as f:
         return TrainConfig(**tomllib.load(f)["train"])
+
+
+def load_splits(config: TrainConfig, run: Path) -> tuple[GlyphCrops, GlyphCrops, GlyphCrops]:
+    """The crops to train on, to choose the epoch by, and to test on.
+
+    A held-out font is in the test alone. Validation must not see it either: choosing the epoch
+    that reads it best would already be learning from it.
+    """
+    hidden = config.held_out_font
+    return (
+        GlyphCrops(run, "train", config.seed, without=hidden),
+        GlyphCrops(run, "validation", without=hidden),
+        GlyphCrops(run, "test", only=hidden),
+    )
 
 
 def glyph_classifier(pretrained: bool = True) -> nn.Module:
@@ -118,12 +133,10 @@ def train(
     optimizer = AdamW(network.parameters(), lr=config.learning_rate)
 
     run = runs_dir / config.run
-    crops = GlyphCrops(run, "train", config.seed)
+    crops, validation_crops, test_crops = load_splits(config, run)
     batches = train_loader(crops, config.batch_size, config.balanced, config.seed, workers)
-    validation, test = (
-        DataLoader(GlyphCrops(run, split), config.batch_size, num_workers=workers)
-        for split in ("validation", "test")
-    )
+    validation = DataLoader(validation_crops, config.batch_size, num_workers=workers)
+    test = DataLoader(test_crops, config.batch_size, num_workers=workers)
 
     open_tracking(tracking_dir)
     with mlflow.start_run(run_name=config.name):
