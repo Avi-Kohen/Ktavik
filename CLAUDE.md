@@ -23,9 +23,9 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 2 step 2: the glyph classifier (`ktavik_models.train`), a ResNet-18 pretrained on ImageNet and fine-tuned on `glyphs-002` (ADR-0009), every training recorded in a local MLflow (ADR-0010). Macro F1 on synthetic test crops: 0.994 with the letters balanced, 0.992 without, too close to call. The test shares its eight fonts with training, so it says nothing yet about real inscriptions. |
-| **Next step** | Phase 2 step 3 — a test the classifier can fail: decide how to start, with a font held out of training or straight with the truth set of glyph crops from openly licensed photographs (ADR-0007). |
-| **Updated** | 2026-12-24 |
+| **Last completed** | Phase 2 step 3, first half: a test the classifier can fail (`ktavik_models.held_out`, ADR-0011). With each font held out in turn, macro F1 falls from 0.994 to 0.688 and accuracy from 0.996 to 0.731; the ink hands are the hardest, Qumran at 0.461 and Lachish at 0.610. |
+| **Next step** | Decide how to teach the classifier new hands before the truth set of real photographs: distort the shapes of the letters it trains on, add fonts, or go to the photographs as it is. The held-out-font score measures whether it helped. |
+| **Updated** | 2026-12-25 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 

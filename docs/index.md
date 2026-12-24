@@ -57,3 +57,4 @@ considered, and consequences including what the decision costs.
 - [ADR-0008 — PyTorch with CUDA on Windows, and for the CPU elsewhere](adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md)
 - [ADR-0009 — Fine-tune a pretrained ResNet-18 for single glyphs](adr/0009-fine-tune-a-pretrained-resnet-18-for-single-glyphs.md)
 - [ADR-0010 — Track experiments with a local MLflow](adr/0010-track-experiments-with-a-local-mlflow.md)
+- [ADR-0011 — Judge the classifier on fonts it never saw](adr/0011-judge-the-classifier-on-fonts-it-never-saw.md)
