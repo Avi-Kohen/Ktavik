@@ -10,6 +10,7 @@ from ktavik_models.train import (
     evaluate,
     glyph_classifier,
     load_config,
+    load_splits,
     train,
     train_epoch,
 )
@@ -22,6 +23,7 @@ from torch.optim import SGD
 
 CPU = torch.device("cpu")
 Batches = list[tuple[Tensor, Tensor]]
+FONTS = ("gezer", "siloam")
 CONFIGS = Path(__file__).parents[3] / "configs"
 
 
@@ -131,7 +133,8 @@ def runs(tmp_path: Path) -> Path:
             file = f"images/{i:03d}-{j:02d}.png"
             pixels = rng.integers(90, 200, (CROP_SIZE, CROP_SIZE, 3), dtype=np.uint8)
             Image.fromarray(pixels).save(run / file)
-            rows.append(json.dumps({"file": file, "letter": letter, "split": split}))
+            row = {"file": file, "letter": letter, "split": split, "font": FONTS[j % 2]}
+            rows.append(json.dumps(row))
     (run / "labels.jsonl").write_text("\n".join(rows) + "\n", encoding="utf-8")
     (run / "run.json").write_text("{}", encoding="utf-8")
     return tmp_path / "runs"
@@ -153,3 +156,12 @@ def test_a_training_is_recorded_with_its_config_scores_and_weights(
 
     weights = artifacts.download_artifacts(run_id=run.info.run_id, artifact_path="weights.pt")
     glyph_classifier(pretrained=False).load_state_dict(torch.load(weights))
+
+
+def test_a_held_out_font_is_in_the_test_and_nowhere_else(runs: Path) -> None:
+    def fonts(held_out_font: str | None) -> list[set[str]]:
+        config = TrainConfig("tiny", "tiny", True, 1, 16, 1e-4, 1, held_out_font)
+        return [{row["font"] for _, row in c.rows} for c in load_splits(config, runs / "tiny")]
+
+    assert fonts("siloam") == [{"gezer"}, {"gezer"}, {"siloam"}]
+    assert fonts(None) == [{"gezer", "siloam"}] * 3

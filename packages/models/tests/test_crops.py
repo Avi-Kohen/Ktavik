@@ -35,7 +35,8 @@ def run(tmp_path: Path) -> Path:
         file = f"images/{i:06d}-00.png"
         pixels = rng.integers(90, 200, (CROP_SIZE, CROP_SIZE, 3), dtype=np.uint8)
         Image.fromarray(pixels).save(tmp_path / file)
-        rows.append({"file": file, "letter": letter, "split": split})
+        font = "gezer" if i % 2 else "siloam"
+        rows.append({"file": file, "letter": letter, "split": split, "font": font})
     text = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
     (tmp_path / "labels.jsonl").write_text(text, encoding="utf-8")
     return tmp_path
@@ -51,6 +52,15 @@ def test_there_is_one_class_for_each_letter() -> None:
 def test_a_split_holds_its_own_crops_and_their_classes(run: Path) -> None:
     assert GlyphCrops(run, "train").targets == [CLASSES[YOD]] * 90 + [CLASSES[TET]] * 10
     assert GlyphCrops(run, "validation").targets == [CLASSES[YOD]] * 3
+
+
+def test_a_held_out_font_is_in_no_training_crop_and_in_every_test_crop(run: Path) -> None:
+    everything = GlyphCrops(run, "train")
+    others = GlyphCrops(run, "train", without="siloam")
+    hidden = GlyphCrops(run, "train", only="siloam")
+    assert {row["font"] for _, row in others.rows} == {"gezer"}
+    assert {row["font"] for _, row in hidden.rows} == {"siloam"}
+    assert sorted(others.rows + hidden.rows, key=lambda crop: crop[0]) == everything.rows
 
 
 def test_a_split_with_no_crops_is_refused(run: Path) -> None:

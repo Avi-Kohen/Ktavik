@@ -33,8 +33,8 @@ def accuracy(confusion: Tensor) -> float:
 
 
 def macro_f1(confusion: Tensor) -> float:
-    """The average of the letters' F1, every letter counting the same."""
-    return float(f1_per_letter(confusion).mean())
+    """The average F1 of the letters that have crops, each letter counting the same."""
+    return float(f1_per_letter(confusion)[confusion.sum(dim=1) > 0].mean())
 
 
 def score_table(confusion: Tensor) -> str:
