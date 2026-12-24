@@ -23,9 +23,9 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 2 step 2, first half: `packages/models` feeds the glyph crops to a network (`ktavik_models.crops`): a weighted sampler with an off switch, a new photograph of each crop every epoch, and ImageNet scaling. PyTorch 2.16 runs on the RTX 5070 from the same lock file CI uses (ADR-0008). |
-| **Next step** | Phase 2 step 2, second half: the training loop for a ResNet-18 pretrained on ImageNet (decided 2026-12-23), F1 for each letter, and two runs, balanced and not, to measure what balancing is worth. |
-| **Updated** | 2026-12-23 |
+| **Last completed** | Phase 2 step 2: the glyph classifier (`ktavik_models.train`), a ResNet-18 pretrained on ImageNet and fine-tuned on `glyphs-002` (ADR-0009), every training recorded in a local MLflow (ADR-0010). Macro F1 on synthetic test crops: 0.994 with the letters balanced, 0.992 without, too close to call. The test shares its eight fonts with training, so it says nothing yet about real inscriptions. |
+| **Next step** | Phase 2 step 3 — a test the classifier can fail: decide how to start, with a font held out of training or straight with the truth set of glyph crops from openly licensed photographs (ADR-0007). |
+| **Updated** | 2026-12-24 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 

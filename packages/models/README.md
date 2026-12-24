@@ -20,5 +20,23 @@ uv run python -m ktavik_models.train configs/classifier-unbalanced.toml
 uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
 ```
 
+## Results
+
+Trained on `glyphs-002`, 153,457 synthetic crops, for five epochs, on an RTX 5070 in about ten
+minutes each. Scored on 4,224 crops of text from four books that training never saw (2026-12-24):
+
+| training | macro F1 | accuracy | lowest letter |
+|---|---:|---:|---|
+| letters balanced | 0.994 | 0.996 | pe, 0.954 |
+| letters as in the text | 0.992 | 0.994 | gimel, 0.962 |
+
+- **Balancing made no measurable difference.** The two networks are about 17 and 25 mistakes away
+  from perfect, after one training each. Tet, the rarest letter, is read without a mistake by
+  both.
+- **These are synthetic letters in familiar shapes.** The test holds out books, not fonts: all
+  eight fonts of the test were also in training. The scores say that the network learned those
+  eight hands through damage and a camera. They do not say how it reads a real inscription.
+- Both networks read pe as gimel twice. The two letters look alike in this script.
+
 PyTorch comes from its own package index, built for CUDA on Windows and for the CPU elsewhere.
 [ADR-0008](../../docs/adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md) says why.
