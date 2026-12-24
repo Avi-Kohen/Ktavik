@@ -1,0 +1,11 @@
+# The glyph classifier, trained with the letters balanced. Its twin differs in the name and in
+# `balanced` alone, so the distance between their scores is what balancing is worth.
+
+[train]
+name = "classifier-balanced"
+run = "glyphs-002"
+balanced = true  # draw every letter equally often
+epochs = 5
+batch_size = 128
+learning_rate = 1e-4  # small: the whole pretrained network moves, and a large step would wreck it
+seed = 1
