@@ -73,6 +73,7 @@ select = [
 [tool.mypy]
 strict = true
 files = ["packages"]
+untyped_calls_exclude = ["torch"]  # torch types its results, but not all of its methods
 
 # fontTools and torchvision ship no type information.
 [[tool.mypy.overrides]]

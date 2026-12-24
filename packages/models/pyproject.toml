@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "ktavik-synth",
+    "mlflow>=3.19.0",
     "numpy>=2.5.5",
     "pillow>=13.0.0",
     "torch>=2.16.0",
