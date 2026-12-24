@@ -52,6 +52,7 @@ class TrainConfig:
     learning_rate: float
     seed: int
     held_out_font: str | None = None  # train and validate without it, and test on nothing else
+    bend: float = 0.0  # how strongly training letters are bent, as if by other hands; 0 is not
 
 
 def load_config(path: Path) -> TrainConfig:
@@ -63,11 +64,12 @@ def load_splits(config: TrainConfig, run: Path) -> tuple[GlyphCrops, GlyphCrops,
     """The crops to train on, to choose the epoch by, and to test on.
 
     A held-out font is in the test alone. Validation must not see it either: choosing the epoch
-    that reads it best would already be learning from it.
+    that reads it best would already be learning from it. Only training letters are bent: the
+    other two splits stay as they were, so that scores can be compared whatever the bend.
     """
     hidden = config.held_out_font
     return (
-        GlyphCrops(run, "train", config.seed, without=hidden),
+        GlyphCrops(run, "train", config.seed, without=hidden, bend=config.bend),
         GlyphCrops(run, "validation", without=hidden),
         GlyphCrops(run, "test", only=hidden),
     )

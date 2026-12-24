@@ -1,5 +1,6 @@
 import json
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -118,6 +119,13 @@ def test_the_two_trainings_differ_only_in_balancing() -> None:
     assert TrainConfig(**vars(on) | same) == TrainConfig(**vars(off) | same)
 
 
+@pytest.mark.parametrize("bend", [0.5, 1, 1.5])
+def test_the_bent_trainings_differ_from_the_balanced_one_only_in_bending(bend: float) -> None:
+    straight = load_config(CONFIGS / "classifier-balanced.toml")
+    bent = load_config(CONFIGS / f"classifier-bend-{bend}.toml")
+    assert bent == replace(straight, name=f"classifier-bend-{bend}", bend=bend)
+
+
 # --- a whole training ------------------------------------------------------------------------
 
 
@@ -165,3 +173,8 @@ def test_a_held_out_font_is_in_the_test_and_nowhere_else(runs: Path) -> None:
 
     assert fonts("siloam") == [{"gezer"}, {"gezer"}, {"siloam"}]
     assert fonts(None) == [{"gezer", "siloam"}] * 3
+
+
+def test_only_training_letters_are_bent(runs: Path) -> None:
+    config = TrainConfig("tiny", "tiny", True, 1, 16, 1e-4, 1, bend=0.5)
+    assert [crops.bend for crops in load_splits(config, runs / "tiny")] == [0.5, 0, 0]

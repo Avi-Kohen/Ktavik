@@ -110,6 +110,15 @@ def test_the_camera_leaves_the_letter_its_size(run: Path) -> None:
     assert np.mean(areas) == pytest.approx(32 * 32, rel=0.1)
 
 
+def test_a_bent_crop_is_bent_anew_in_every_epoch(run: Path) -> None:
+    crops = GlyphCrops(run, "train", camera=NO_CAMERA, bend=1.0)
+    first = crops.picture(0).tobytes()
+    assert first != GlyphCrops(run, "train", camera=NO_CAMERA).picture(0).tobytes()
+    assert crops.picture(0).tobytes() == first
+    crops.set_epoch(1)
+    assert crops.picture(0).tobytes() != first
+
+
 # --- the tensor ------------------------------------------------------------------------------
 
 
