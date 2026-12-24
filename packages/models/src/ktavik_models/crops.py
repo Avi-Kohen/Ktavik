@@ -5,8 +5,8 @@ than reading them:
 
 - the sampler picks which crop comes next. Letters are as unequal here as in the Bible, about 22
   yods for each tet, so a balanced epoch draws every letter about as often as any other;
-- the camera then photographs the crop again, differently in every epoch, so that a tet drawn
-  many times is never quite the same picture twice;
+- the camera then photographs the crop again, differently in every epoch. A tet drawn several
+  times in one epoch is the same photograph each time, so rare letters still need many crops;
 - the result becomes the tensor a network pretrained on ImageNet expects.
 
 Validation and test crops are photographed too, as real ones will be, but always the same way,

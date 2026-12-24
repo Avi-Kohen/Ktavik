@@ -7,6 +7,18 @@ the crops that `ktavik-synth` cuts out of synthetic lines.
 
 - `ktavik_models.crops` feeds those crops to the network: which crop comes next, how it is
   photographed, and the tensor it becomes.
+- `ktavik_models.train` trains a ResNet-18 pretrained on ImageNet on them
+  ([ADR-0009](../../docs/adr/0009-fine-tune-a-pretrained-resnet-18-for-single-glyphs.md)) and
+  records every training in a local MLflow
+  ([ADR-0010](../../docs/adr/0010-track-experiments-with-a-local-mlflow.md)).
+- `ktavik_models.scores` scores it letter by letter: the confusion matrix, F1 and macro F1.
+
+```
+uv run python -m ktavik_synth.glyphs configs/glyphs-002.toml
+uv run python -m ktavik_models.train configs/classifier-balanced.toml
+uv run python -m ktavik_models.train configs/classifier-unbalanced.toml
+uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
+```
 
 PyTorch comes from its own package index, built for CUDA on Windows and for the CPU elsewhere.
 [ADR-0008](../../docs/adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md) says why.

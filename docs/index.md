@@ -55,3 +55,5 @@ considered, and consequences including what the decision costs.
 - [ADR-0006 — Split by verse groups, and hold out whole books](adr/0006-split-by-verse-groups-and-held-out-books.md)
 - [ADR-0007 — Publish openly licensed photographs, evaluate on the USC archive](adr/0007-publish-openly-licensed-photographs-evaluate-on-the-usc-archive.md)
 - [ADR-0008 — PyTorch with CUDA on Windows, and for the CPU elsewhere](adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md)
+- [ADR-0009 — Fine-tune a pretrained ResNet-18 for single glyphs](adr/0009-fine-tune-a-pretrained-resnet-18-for-single-glyphs.md)
+- [ADR-0010 — Track experiments with a local MLflow](adr/0010-track-experiments-with-a-local-mlflow.md)
