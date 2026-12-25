@@ -24,13 +24,20 @@ computer vision project that ends in a translation, not a translation system.
 
 ## What exists today
 
-**Phase 0 of 6 is complete — the engineering foundation.** A reproducible `uv` workspace, strict
+**Phase 2 of 6 is in progress: a classifier of single letters.** It learned only from
+synthetic images of eight fonts, and reads 90.0% of 720 letters that people wrote on the Arad
+and Samaria ostraca 2,600 to 2,800 years ago. Researchers traced those letters clean and whole,
+so this is not yet the accuracy on photographs, which are measured next
+([ADR-0013](adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)). Under each
+letter is the network's answer, green where it is right:
+
+![Eleven columns of six real Paleo-Hebrew letters in ink on clay, each with the network's answer under it in the modern Hebrew script, most of them right](assets/real-hands.png)
+
+**Phase 0 is complete: the engineering foundation.** A reproducible `uv` workspace, strict
 linting and type checking, tests, pre-commit hooks across three git stages, CI that
 gates every pull request, and this documentation site.
 
-There is no recognition model yet, and no accuracy to report.
-
-**Phase 1 is in progress: the synthetic data generator.** It is the centre of the
+**Phase 1 is complete: the synthetic data generator.** It is the centre of the
 project rather than a preprocessing step: no labelled corpus of Paleo-Hebrew exists
 at the scale supervised training requires — the entire known corpus is a few thousand
 items, most of them a handful of words — so the training data has to be manufactured
