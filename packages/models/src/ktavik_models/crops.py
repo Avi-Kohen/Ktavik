@@ -11,7 +11,8 @@ than reading them:
 - the result becomes the tensor a network pretrained on ImageNet expects.
 
 Validation and test crops are photographed too, as real ones will be, but always the same way,
-so that two epochs are scored on the same pictures.
+so that two epochs are scored on the same pictures. Only crops cut from a real photograph
+(ktavik_synth.photographs) are left as they are.
 
     uv run python -m ktavik_models.crops data/runs/glyphs-001 --sheet crops.png
 
@@ -28,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from ktavik_synth.camera import DEFAULT_CAMERA, Camera, epoch_seed, photograph
+from ktavik_synth.camera import DEFAULT_CAMERA, NO_CAMERA, Camera, epoch_seed, photograph
 from ktavik_synth.glyphs import CROP_SIZE, LETTERS, letter_name
 from ktavik_synth.split import SPLITS, Split
 from PIL import Image
@@ -94,8 +95,10 @@ class GlyphCrops(Dataset[tuple[Tensor, int]]):
         number, row = self.rows[index]
         epoch = self.epoch if self.split == "train" else 0
         rng = random.Random(epoch_seed(self.seed, epoch, number))
+        # A crop of a real photograph has been through a camera; ours would blur it twice.
+        camera = NO_CAMERA if row.get("photographed") else self.camera
         with Image.open(self.run / row["file"]) as crop:
-            photo = photograph(bend_letter(crop, rng, self.bend), rng, self.camera)
+            photo = photograph(bend_letter(crop, rng, self.bend), rng, camera)
         # The camera adds a margin of flat colour for the tilt; cut it off, so that the letter
         # stays the size it was.
         left, top = (photo.width - CROP_SIZE) // 2, (photo.height - CROP_SIZE) // 2
