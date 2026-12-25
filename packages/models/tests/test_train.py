@@ -119,7 +119,7 @@ def test_the_two_trainings_differ_only_in_balancing() -> None:
     assert TrainConfig(**vars(on) | same) == TrainConfig(**vars(off) | same)
 
 
-@pytest.mark.parametrize("bend", [0.5, 1, 1.5])
+@pytest.mark.parametrize("bend", [0.5, 1, 1.5, 2])
 def test_the_bent_trainings_differ_from_the_balanced_one_only_in_bending(bend: float) -> None:
     straight = load_config(CONFIGS / "classifier-balanced.toml")
     bent = load_config(CONFIGS / f"classifier-bend-{bend}.toml")
