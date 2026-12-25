@@ -1,0 +1,63 @@
+# Ktavik: bare parts of real sherds, for measuring how rough a surface the classifier can read on.
+#
+# Each one is a picture in sherds/, <id>.png: a part of an ostracon that nobody wrote on, cut from
+# an openly licensed photograph (ADR-0007). Letters are written on it by ktavik_synth.sherds.
+#
+# These sherds steer the generator, so none of them can be a final test later (ADR-0015). Arad 16
+# and Arad 18 are tests, and must never be added here.
+#
+# Required fields:
+#   id         the picture's name
+#   object     what the photograph shows, and when it was written on
+#   authors    whom to credit
+#   source     the paper whose figure the picture was cut from
+#   license    of the figure, as the paper states it
+#   file_url   the paper's PDF, which holds a larger copy of the figure than its web page
+#   sha1       checksum of that PDF
+#   page       the page of the PDF that `pdfimages -png -f <page> -l <page>` takes the figure from
+#   crop       [left, top, right, bottom] of the bare part, in the figure's pixels
+#   sha256     checksum of the picture's pixels, in RGB, and not of the PNG file (photographs.toml)
+#   retrieved  the date the figure and its licence were read
+#
+# In all three figures a letter is about 36 pixels high, the size that ktavik_synth.sherds writes,
+# so the pictures are used as they are. A sherd from a larger photograph would have to be reduced
+# first, or its grain would come out too coarse for its letters.
+
+[[sherd]]
+id = "samaria-14"
+object = "Samaria ostracon 14, first half of the 8th century BCE; a negative of the Harvard expedition"
+authors = "Faigenbaum-Golovin, Shaus, Sober, Turkel, Piasetzky and Finkelstein"
+source = "https://doi.org/10.1371/journal.pone.0227452"
+license = "CC BY 4.0"
+file_url = "https://pmc-oa-opendata.s3.amazonaws.com/PMC6975535.1/PMC6975535.1.pdf"
+sha1 = "3f6caeb001758cf945dc0aeeea37e29c0f3ce34c"
+page = 2
+crop = [250, 205, 490, 330]
+sha256 = "ba52f10e7e400958359ef05c271e680c17f6837a3105b2def70259777937dd58"
+retrieved = 2026-12-26
+
+[[sherd]]
+id = "samaria-18"
+object = "Samaria ostracon 18, first half of the 8th century BCE; a negative of the Harvard expedition"
+authors = "Faigenbaum-Golovin, Shaus, Sober, Turkel, Piasetzky and Finkelstein"
+source = "https://doi.org/10.1371/journal.pone.0227452"
+license = "CC BY 4.0"
+file_url = "https://pmc-oa-opendata.s3.amazonaws.com/PMC6975535.1/PMC6975535.1.pdf"
+sha1 = "3f6caeb001758cf945dc0aeeea37e29c0f3ce34c"
+page = 2
+crop = [655, 195, 905, 355]
+sha256 = "b77dd1c9b5ebbefbdd9be58a25e64ad7877163a370c57d38d223f454d14eda84"
+retrieved = 2026-12-26
+
+[[sherd]]
+id = "arad-40"
+object = "Arad ostracon 40, in colour; photograph by courtesy of Yana Gerber and the Israel Antiquities Authority"
+authors = "Shaus, Gerber, Faigenbaum-Golovin, Sober, Piasetzky and Finkelstein"
+source = "https://doi.org/10.1371/journal.pone.0237962"
+license = "CC BY 4.0"
+file_url = "https://pmc-oa-opendata.s3.amazonaws.com/PMC7480862.1/PMC7480862.1.pdf"
+sha1 = "f385e6c2f0c0a2d42ffb723703ea6498c5e65430"
+page = 3
+crop = [345, 640, 525, 800]
+sha256 = "0bafd2588b32dd896d043dd68a5bbabff8bd33f09737e27571c75b2b869caafb"
+retrieved = 2026-12-26
