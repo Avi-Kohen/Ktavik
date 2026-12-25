@@ -50,3 +50,17 @@ The pictures are vendored in `src/ktavik_synth/photographs/`, cut from a figure 
 - Faigenbaum-Golovin, Mendel-Geberovich, Shaus, Sober, Cordonsky, Levin, Moinester, Sass, Turkel,
   Piasetzky and Finkelstein, [Multispectral imaging reveals biblical-period inscription unnoticed for
   half a century](https://doi.org/10.1371/journal.pone.0178400), PLOS ONE, 2017, CC BY 4.0.
+
+## Real sherds
+
+`ktavik_synth.sherds` writes the letters of our fonts on bare parts of real sherds, to measure how
+rough a surface a network can read on
+([ADR-0015](../../docs/adr/0015-steer-the-generator-by-known-letters-on-real-sherds.md)):
+
+```
+uv run python -m ktavik_synth.sherds data/runs/sherds-001
+```
+
+The pictures are vendored in `src/ktavik_synth/sherds/`. Samaria 14 and 18 are cut from a figure of
+the first paper under *Real letters*, and Arad 40 from a figure of the second, where the image is by
+courtesy of Yana Gerber and the Israel Antiquities Authority. Both papers are CC BY 4.0.
