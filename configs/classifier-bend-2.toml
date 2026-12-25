@@ -1,0 +1,13 @@
+# The balanced classifier, with its training letters bent as if other hands had written them.
+# It differs from classifier-balanced.toml in the name and in `bend` alone, so the distance
+# between their scores is what this much bending is worth.
+
+[train]
+name = "classifier-bend-2"
+run = "glyphs-002"
+balanced = true  # draw every letter equally often
+bend = 2.0  # twice as far, to see where bending stops helping
+epochs = 5
+batch_size = 128
+learning_rate = 1e-4  # small: the whole pretrained network moves, and a large step would wreck it
+seed = 1
