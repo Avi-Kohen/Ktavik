@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 2 step 4, first part: the classifier was tested on 720 real letters, traced by researchers from the Samaria and Arad ostraca and written in our ink on our clay (`ktavik_synth.ostraca`, `ktavik_models.real_hands`, ADR-0013). It read 90.0% of them, against a yardstick of 86.5% set beforehand. Without bent letters it reads 79.0%, without the Lachish font 83.2%. Only 11 of the 22 letters are there, and none is a photograph. |
-| **Next step** | Phase 2 step 4, second part, the truth set: decide which photographs to cut glyphs from and how to label them (ADR-0007), then read them with the network of `classifier-bend-1.5`, and with Tesseract and Google Vision beside it. |
+| **Last completed** | Phase 2 step 4, second part, first inscription: the 118 letters of Arad 16 were cut from its researchers' drawing and from its infrared and colour photographs (`ktavik_synth.photographs`, `ktavik_models.price`, ADR-0014). The network of `classifier-bend-1.5` reads 65.3% in the drawing, 9.3% in infrared and 3.4% in colour. In infrared the cause is the sherd, more than three times as grainy as our clay; in colour it is the ink, almost gone. On clean traced letters it reads 90.0% (ADR-0013). |
+| **Next step** | Decide how the generator learns rough clay, faint ink and crowded letters without tuning on Arad 16, then train again and measure. After it: Arad 18, boxed by hand in Label Studio, and Tesseract and Google Vision on the same letters. |
 | **Updated** | 2026-12-25 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
