@@ -46,9 +46,9 @@ def hold_out_each_font(
     return confusions
 
 
-def font_table(confusions: Mapping[str, Tensor]) -> str:
+def font_table(confusions: Mapping[str, Tensor], title: str = "held-out font") -> str:
     """How well each font was read by the network that never saw it, the hardest font first."""
-    lines = [f"{'held-out font':<24}{'crops':>8}{'accuracy':>10}{'macro F1':>10}"]
+    lines = [f"{title:<24}{'crops':>8}{'accuracy':>10}{'macro F1':>10}"]
     for font, confusion in sorted(confusions.items(), key=lambda item: accuracy(item[1])):
         scores = f"{accuracy(confusion):>10.3f}{macro_f1(confusion):>10.3f}"
         lines.append(f"{font:<24}{int(confusion.sum()):>8}{scores}")

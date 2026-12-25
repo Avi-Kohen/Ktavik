@@ -47,5 +47,10 @@ def test_the_table_names_the_commonest_mistake() -> None:
     truth = torch.tensor([TET, TET, TET, YOD])
     predicted = torch.tensor([YOD, YOD, 0, YOD])
     lines = score_table(confusion_matrix(truth, predicted)).splitlines()
-    assert lines[1 + TET].split() == ["tet", "3", "0.000", "yod", "(2)"]
-    assert lines[1 + YOD].endswith("-")
+    assert lines[1].split() == ["tet", "3", "0.000", "yod", "(2)"]
+    assert lines[2].endswith("-")
+
+
+def test_the_table_leaves_out_letters_that_have_no_crops() -> None:
+    lines = score_table(confusion_matrix(torch.tensor([YOD]), torch.tensor([TET]))).splitlines()
+    assert [line.split()[0] for line in lines[1:-1]] == ["yod"]
