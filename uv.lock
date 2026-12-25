@@ -1744,6 +1744,7 @@ version = "0.1.0"
 source = { editable = "packages/models" }
 dependencies = [
     { name = "ktavik-synth" },
+    { name = "matplotlib" },
     { name = "mlflow" },
     { name = "numpy" },
     { name = "pillow" },
@@ -1758,6 +1759,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "ktavik-synth", editable = "packages/synth" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "mlflow", specifier = ">=3.19.0" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pillow", specifier = ">=13.0.0" },
