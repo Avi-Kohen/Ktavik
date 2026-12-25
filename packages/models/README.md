@@ -20,6 +20,9 @@ the crops that `ktavik-synth` cuts out of synthetic lines.
 - `ktavik_models.real_hands` tests a finished training on letters that people wrote
   ([ADR-0013](../../docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)).
 - `ktavik_models.readings` draws what it reads in them, mistakes included.
+- `ktavik_models.price` compares its readings of the same letters in a drawing and in photographs,
+  letter by letter
+  ([ADR-0014](../../docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)).
 
 ```
 uv run python -m ktavik_synth.glyphs configs/glyphs-002.toml
@@ -30,6 +33,8 @@ uv run python -m ktavik_models.held_out configs/classifier-bend-1.5.toml
 uv run python -m ktavik_synth.ostraca data/runs/ostraca-001
 uv run python -m ktavik_models.real_hands classifier-bend-1.5 data/runs/ostraca-001
 uv run python -m ktavik_models.readings classifier-bend-1.5 data/runs/ostraca-001 real-hands.png
+uv run python -m ktavik_synth.photographs data/runs/arad-16-001
+uv run python -m ktavik_models.price classifier-bend-1.5 data/runs/arad-16-001
 uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
 ```
 
@@ -83,7 +88,24 @@ clay, so that only the hand is new (2026-12-25):
   a new font.
 - Bending is worth 11 points on real hands, and was worth 10 on held-out fonts.
 - This is not the accuracy on photographs. The shapes are clean and whole, and only 11 of the 22
-  letters are among them. Photographs are measured next.
+  letters are among them.
+
+### Letters in photographs
+
+The 118 letters of Arad ostracon 16, published as a drawing and two photographs at one scale, read
+by the network trained with bent letters (2026-12-25):
+
+| view | accuracy | lost since the drawing | gained |
+|---|---:|---:|---:|
+| the drawing, in our ink on our clay | 0.653 | | |
+| infrared photograph | 0.093 | 69 | 3 |
+| colour photograph | 0.034 | 73 | 0 |
+
+- It does not read photographs yet. To most of these letters it answers samekh, and to the bare sherd
+  too: the real surface is more than three times as grainy as the clay it was trained on.
+- The drawing itself is harder than the 720 letters above. Those stood alone, and this scribe's crowd
+  each other: the boxes of 41% of neighbours overlap, against 4% in the generator's lines.
+- One sherd by one scribe says nothing yet about photographs in general.
 
 PyTorch comes from its own package index, built for CUDA on Windows and for the CPU elsewhere.
 [ADR-0008](../../docs/adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md) says why.
