@@ -300,6 +300,7 @@ and consequences including the costs.
 - [ADR-0012 — Bend the training letters, as if other hands had written them](docs/adr/0012-bend-the-training-letters-as-if-other-hands-had-written-them.md)
 - [ADR-0013 — Test the classifier on real hands, written in our ink](docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)
 - [ADR-0014 — Price a photograph against a drawing of the same letters](docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)
+- [ADR-0015 — Steer the generator by known letters on real sherds](docs/adr/0015-steer-the-generator-by-known-letters-on-real-sherds.md)
 
 ## Roadmap
 

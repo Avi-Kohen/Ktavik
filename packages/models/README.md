@@ -22,7 +22,9 @@ the crops that `ktavik-synth` cuts out of synthetic lines.
 - `ktavik_models.readings` draws what it reads in them, mistakes included.
 - `ktavik_models.price` compares its readings of the same letters in a drawing and in photographs,
   letter by letter
-  ([ADR-0014](../../docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)).
+  ([ADR-0014](../../docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)),
+  or on our clay and on real sherds
+  ([ADR-0015](../../docs/adr/0015-steer-the-generator-by-known-letters-on-real-sherds.md)).
 
 ```
 uv run python -m ktavik_synth.glyphs configs/glyphs-002.toml
@@ -35,6 +37,8 @@ uv run python -m ktavik_models.real_hands classifier-bend-1.5 data/runs/ostraca-
 uv run python -m ktavik_models.readings classifier-bend-1.5 data/runs/ostraca-001 real-hands.png
 uv run python -m ktavik_synth.photographs data/runs/arad-16-001
 uv run python -m ktavik_models.price classifier-bend-1.5 data/runs/arad-16-001
+uv run python -m ktavik_synth.sherds data/runs/sherds-001
+uv run python -m ktavik_models.price classifier-bend-1.5 data/runs/sherds-001
 uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
 ```
 
@@ -106,6 +110,19 @@ by the network trained with bent letters (2026-12-25):
 - The drawing itself is harder than the 720 letters above. Those stood alone, and this scribe's crowd
   each other: the boxes of 41% of neighbours overlap, against 4% in the generator's lines.
 - One sherd by one scribe says nothing yet about photographs in general.
+
+### Known letters on real sherds
+
+The 22 letters of the eight training fonts, in the same ink, on our clay and on bare parts of three
+real sherds, read by the same network (2026-12-26). This is the development set that the generator's
+rougher clay is steered by, and the line to reach is at most 10 points below our clay on each:
+
+| surface | read, of 176 | change |
+|---|---:|---:|
+| our clay | 176 | |
+| Samaria 14 | 156 | -11 points |
+| Samaria 18 | 93 | -47 points |
+| Arad 40, in colour | 69 | -61 points |
 
 PyTorch comes from its own package index, built for CUDA on Windows and for the CPU elsewhere.
 [ADR-0008](../../docs/adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md) says why.

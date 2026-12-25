@@ -23,9 +23,9 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 2 step 4, second part, first inscription: the 118 letters of Arad 16 were cut from its researchers' drawing and from its infrared and colour photographs (`ktavik_synth.photographs`, `ktavik_models.price`, ADR-0014). The network of `classifier-bend-1.5` reads 65.3% in the drawing, 9.3% in infrared and 3.4% in colour. In infrared the cause is the sherd, more than three times as grainy as our clay; in colour it is the ink, almost gone. On clean traced letters it reads 90.0% (ADR-0013). |
-| **Next step** | Decide how the generator learns rough clay, faint ink and crowded letters without tuning on Arad 16, then train again and measure. After it: Arad 18, boxed by hand in Label Studio, and Tesseract and Google Vision on the same letters. |
-| **Updated** | 2026-12-25 |
+| **Last completed** | A development set for the generator's clay: the 176 letters the network knows, on our clay and on bare parts of three real sherds (`ktavik_synth.sherds`, `ktavik_models.price`, ADR-0015). The network of `classifier-bend-1.5` reads 176 on our clay, 156 on Samaria 14, 93 on Samaria 18 and 69 on Arad 40. The line fixed beforehand is at most 10 points below our clay on each. Before it: Arad 16, read at 65.3% in the drawing, 9.3% in infrared and 3.4% in colour (ADR-0014). |
+| **Next step** | Decide what roughness the generator's clay gets and how wide its range is, then train again and measure on the three sherds, and only then on Arad 16, once. After it: faint ink, crowded letters, Arad 18 boxed by hand in Label Studio, and Tesseract and Google Vision on the same letters. |
+| **Updated** | 2026-12-26 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
 
