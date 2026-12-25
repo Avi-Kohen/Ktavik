@@ -26,8 +26,9 @@ language:
   eroded, cracked, or lost entirely.
 - Spacing is irregular and glyph boundaries are frequently absent, so the line cannot
   simply be cut into letters and classified one at a time.
-- **No labelled dataset exists.** The entire known corpus is a few thousand items, most
-  of them a handful of words. Ordinary supervised training is not an option.
+- **There is almost no labelled data.** The entire known corpus is a few thousand items,
+  most of them a handful of words, and the only labelled letters found so far are 720, of
+  11 of the 22 kinds. Ordinary supervised training is not an option.
 
 ## What is actually hard here — and what is not
 
@@ -45,7 +46,7 @@ vision project that ends in a translation, not a translation system.
 
 ## The approach
 
-Since no labelled corpus exists, **the synthetic data generator is the centre of the
+Since there is no labelled corpus to train on, **the synthetic data generator is the centre of the
 project**, not a preprocessing step. It renders public-domain Hebrew text in ancient
 scripts, perturbs every glyph to imitate a human hand, and applies a photorealistic
 degradation pipeline — ceramic and stone substrates, ink fading, erosion, cracks,

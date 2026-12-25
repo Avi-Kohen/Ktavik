@@ -59,3 +59,4 @@ considered, and consequences including what the decision costs.
 - [ADR-0010 — Track experiments with a local MLflow](adr/0010-track-experiments-with-a-local-mlflow.md)
 - [ADR-0011 — Judge the classifier on fonts it never saw](adr/0011-judge-the-classifier-on-fonts-it-never-saw.md)
 - [ADR-0012 — Bend the training letters, as if other hands had written them](adr/0012-bend-the-training-letters-as-if-other-hands-had-written-them.md)
+- [ADR-0013 — Test the classifier on real hands, written in our ink](adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)
