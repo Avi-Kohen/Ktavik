@@ -112,7 +112,12 @@ def ink_into(patch: Image.Image, strokes: Image.Image) -> Image.Image:
       in a photograph, and is not covered by one flat colour.
     - In between, at the edges, it is darkened in proportion to the ink there.
     """
-    raise NotImplementedError("your piece: see the contract above")
+    soft = strokes.filter(ImageFilter.GaussianBlur(radius=BLEED))
+    page = np.asarray(soft, dtype=np.float32) / 255  # 1 on white paper, 0 on a black stroke
+    surface = np.asarray(patch, dtype=np.float32) / 255
+    ink = 1 - page  # the mask: 1 where the ink is, 0 where there is none
+    written = surface * (1 - DARKER * ink[:, :, np.newaxis])
+    return to_picture(written.astype(np.float32))
 
 
 def write_on_sherds(out: Path, seed: int = 0, manifest: Path = MANIFEST) -> Path:
