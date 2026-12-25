@@ -92,6 +92,11 @@ def fractal_noise(
     return (total - total.min()) / spread
 
 
+def to_picture(colour: Colour) -> Image.Image:
+    """Colours from 0 to 1 as an 8-bit RGB image."""
+    return Image.fromarray(np.round(np.clip(colour, 0, 1) * 255).astype(np.uint8))
+
+
 def clay(size: tuple[int, int], rng: np.random.Generator) -> Colour:
     """A fired-clay surface: a warm base colour, uneven firing, fine grain and grit."""
     width, height = size
@@ -207,7 +212,7 @@ def degrade(clean: Image.Image, rng: random.Random, technique: Technique = "ink"
         finished = ink_on(clay(clean.size, np_rng), clean, np_rng)
     else:
         finished = carve(stone(clean.size, np_rng), clean, np_rng)
-    return Image.fromarray(np.round(np.clip(finished, 0, 1) * 255).astype(np.uint8))
+    return to_picture(finished)
 
 
 @dataclass(frozen=True)
@@ -337,7 +342,7 @@ def write_line(
         finished = ink_on(background, rendered.image, np_rng, hurt.keep)
     else:
         finished = carve(background, rendered.image, np_rng, keep=hurt.keep)
-    image = Image.fromarray(np.round(np.clip(finished, 0, 1) * 255).astype(np.uint8))
+    image = to_picture(finished)
     # Measured after every random draw, and drawing nothing: the image is the same as before.
     survivals = tuple(survival(glyph, hurt.keep) for glyph in rendered.glyphs)
     label = mark_unreadable(line.label, survivals)

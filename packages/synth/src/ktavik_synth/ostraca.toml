@@ -1,0 +1,43 @@
+# Ktavik: published sets of real Paleo-Hebrew letters, for testing the classifier on real hands.
+#
+# Each set is one archive of black-on-white images, one letter in each: the strokes of a letter
+# on an ostracon, traced by its researchers from photographs. An image's folder names its text
+# and its letter, as in Text_24/Alphabet/6_Waw/3.bmp. The archives are downloaded when needed and
+# not vendored: the papers publish them under CC BY 4.0, but the licence field of their figshare
+# records is empty.
+#
+# Required fields:
+#   id        short unique name
+#   object    what the letters were written on, and when
+#   authors   whom to credit
+#   paper     the paper that published the set, and states its licence
+#   doi       the set itself
+#   file_url  the archive
+#   sha256    checksum of the archive; a file that does not match is refused
+#   license   as the paper states it
+#   letters   how many letters the archive holds
+#   retrieved the date the archive and its licence were read
+
+[[set]]
+id = "samaria"
+object = "Samaria ostraca, first half of the 8th century BCE"
+authors = "Faigenbaum-Golovin, Shaus, Sober, Turkel, Piasetzky and Finkelstein"
+paper = "https://doi.org/10.1371/journal.pone.0227452"
+doi = "https://doi.org/10.6084/m9.figshare.10266206.v1"
+file_url = "https://ndownloader.figshare.com/files/18543257"
+sha256 = "3265abfc34566fef1d76a6ba39bff6ac9bcc4d7c6da105f6b2025fa998abac09"
+license = "CC BY 4.0"
+letters = 293
+retrieved = 2026-12-25
+
+[[set]]
+id = "arad"
+object = "Arad ostraca, about 600 BCE"
+authors = "Shaus, Gerber, Faigenbaum-Golovin, Sober, Piasetzky and Finkelstein"
+paper = "https://doi.org/10.1371/journal.pone.0237962"
+doi = "https://doi.org/10.6084/m9.figshare.11423181.v1"
+file_url = "https://ndownloader.figshare.com/files/20363931"
+sha256 = "8aca84140dd004c1362ba1a1a2d6f2566fa70afd40e2674fd4bef32184edf050"
+license = "CC BY 4.0"
+letters = 427
+retrieved = 2026-12-25

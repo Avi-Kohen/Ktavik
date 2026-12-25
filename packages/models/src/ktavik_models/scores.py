@@ -38,15 +38,20 @@ def macro_f1(confusion: Tensor) -> float:
 
 
 def score_table(confusion: Tensor) -> str:
-    """Each letter's crops, its F1, and the letter it is most often mistaken for."""
+    """Each letter's crops, its F1, and the letter it is most often mistaken for.
+
+    Letters that have no crops are left out: nothing was asked about them.
+    """
     lines = [f"{'letter':<8}{'crops':>8}{'F1':>8}  mistaken for"]
     f1 = f1_per_letter(confusion).tolist()
     for i, letter in enumerate(LETTERS):
+        crops = int(confusion[i].sum())
+        if crops == 0:
+            continue
         mistakes = confusion[i].clone()
         mistakes[i] = 0
         count, worst = (int(n) for n in mistakes.max(dim=0))
         mistaken = f"{letter_name(LETTERS[worst])} ({count})" if count else "-"
-        crops = int(confusion[i].sum())
         lines.append(f"{letter_name(letter):<8}{crops:>8}{f1[i]:>8.3f}  {mistaken}")
     lines.append(f"macro F1 {macro_f1(confusion):.3f}, accuracy {accuracy(confusion):.3f}")
     return "\n".join(lines)

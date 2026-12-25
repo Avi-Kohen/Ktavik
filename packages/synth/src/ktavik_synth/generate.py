@@ -153,6 +153,18 @@ def provenance(config: RunConfig, splits: Counter[str]) -> dict[str, Any]:
     """What a run was drawn from: its config, the code, the libraries and the manifests."""
     return {
         "config": asdict(config),
+        **code_version(),
+        "manifests": {
+            "fonts.toml": hashlib.sha256(FONTS_MANIFEST.read_bytes()).hexdigest(),
+            "corpus.toml": hashlib.sha256(CORPUS_MANIFEST.read_bytes()).hexdigest(),
+        },
+        "samples": dict(sorted(splits.items())),
+    }
+
+
+def code_version() -> dict[str, Any]:
+    """The commit the code ran from, and the libraries that draw."""
+    return {
         "commit": git("rev-parse", "HEAD"),
         "uncommitted_changes": bool(git("status", "--porcelain")),
         "versions": {
@@ -161,11 +173,6 @@ def provenance(config: RunConfig, splits: Counter[str]) -> dict[str, Any]:
             "numpy": version("numpy"),
             "pillow": version("pillow"),
         },
-        "manifests": {
-            "fonts.toml": hashlib.sha256(FONTS_MANIFEST.read_bytes()).hexdigest(),
-            "corpus.toml": hashlib.sha256(CORPUS_MANIFEST.read_bytes()).hexdigest(),
-        },
-        "samples": dict(sorted(splits.items())),
     }
 
 
