@@ -35,3 +35,18 @@ The shapes are not ours. They were traced and published, under CC BY 4.0, by
 
 The archives are downloaded when the command runs, and checked against
 `src/ktavik_synth/ostraca.toml`.
+
+`ktavik_synth.photographs` cuts the letters of a real inscription out of photographs of it, and out of
+its researchers' drawing, so that a network can be asked about the same letter with the damage and
+without
+([ADR-0014](../../docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)):
+
+```
+uv run python -m ktavik_synth.photographs data/runs/arad-16-001
+```
+
+The pictures are vendored in `src/ktavik_synth/photographs/`, cut from a figure of
+
+- Faigenbaum-Golovin, Mendel-Geberovich, Shaus, Sober, Cordonsky, Levin, Moinester, Sass, Turkel,
+  Piasetzky and Finkelstein, [Multispectral imaging reveals biblical-period inscription unnoticed for
+  half a century](https://doi.org/10.1371/journal.pone.0178400), PLOS ONE, 2017, CC BY 4.0.

@@ -27,9 +27,12 @@ computer vision project that ends in a translation, not a translation system.
 **Phase 2 of 6 is in progress: a classifier of single letters.** It learned only from
 synthetic images of eight fonts, and reads 90.0% of 720 letters that people wrote on the Arad
 and Samaria ostraca 2,600 to 2,800 years ago. Researchers traced those letters clean and whole,
-so this is not yet the accuracy on photographs, which are measured next
-([ADR-0013](adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)). Under each
-letter is the network's answer, green where it is right:
+so this is not the accuracy on photographs
+([ADR-0013](adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)). On the first
+photographs, of one ostracon, it reads 9% in infrared and 3% in colour, because a real sherd is
+far rougher than the clay it learned on
+([ADR-0014](adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)). Under each
+letter below is the network's answer, green where it is right:
 
 ![Eleven columns of six real Paleo-Hebrew letters in ink on clay, each with the network's answer under it in the modern Hebrew script, most of them right](assets/real-hands.png)
 
@@ -67,3 +70,4 @@ considered, and consequences including what the decision costs.
 - [ADR-0011 — Judge the classifier on fonts it never saw](adr/0011-judge-the-classifier-on-fonts-it-never-saw.md)
 - [ADR-0012 — Bend the training letters, as if other hands had written them](adr/0012-bend-the-training-letters-as-if-other-hands-had-written-them.md)
 - [ADR-0013 — Test the classifier on real hands, written in our ink](adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)
+- [ADR-0014 — Price a photograph against a drawing of the same letters](adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)

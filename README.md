@@ -7,8 +7,8 @@ Hebrew script, and the Android application that puts it in your hand at the dig 
 
 > **Status:** Phase 2 of 6 is in progress. A first model, trained only on synthetic images,
 > reads single letters: **90.0% of 720 letters that people wrote on ostraca 2,600 to 2,800
-> years ago**, traced by researchers and shown to it in synthetic ink. Photographs are
-> measured next. See [Status](#status) for exactly what runs today.
+> years ago**, traced by researchers and shown to it in synthetic ink. It does not read
+> photographs yet: on the first one, 9%. See [Status](#status) for exactly what runs today.
 
 ---
 
@@ -28,8 +28,8 @@ language:
 - Spacing is irregular and glyph boundaries are frequently absent, so the line cannot
   simply be cut into letters and classified one at a time.
 - **There is almost no labelled data.** The entire known corpus is a few thousand items,
-  most of them a handful of words, and the only labelled letters found so far are 720, of
-  11 of the 22 kinds. Ordinary supervised training is not an option.
+  most of them a handful of words, and the only labelled set of letters found so far holds
+  720, of 11 of the 22 kinds. Ordinary supervised training is not an option.
 
 ## What is actually hard here — and what is not
 
@@ -76,7 +76,7 @@ Honest accounting of what exists today.
 |---|---|
 | ✅ **Phase 0 — foundations** | Reproducible environment, quality gates, CI, branch protection, first ADRs |
 | ✅ **Phase 1 — synthetic data generator** | Fonts and text corpus verified on load; lines rendered with per-glyph jitter, each image reproducible from its seed; ink on clay and letters carved in stone, with damage that marks a lost letter as unreadable; a camera for training-time augmentation; runs generated in parallel with a train, validation and test split; samples set beside photographs of real inscriptions |
-| 🔄 **Phase 2 — glyph classifier + real evaluation set** | A ResNet-18 that reads single letters, tested on fonts it never saw and on 720 real letters; every training recorded in MLflow. Still to come: letters cut from photographs, and Tesseract and Google Vision on the same letters |
+| 🔄 **Phase 2 — glyph classifier + real evaluation set** | A ResNet-18 that reads single letters, tested on fonts it never saw, on 720 real letters and on the first photographs; every training recorded in MLflow. Still to come: a generator whose clay is as rough as a real sherd, more photographs, and Tesseract and Google Vision on the same letters |
 | ⬜ Phase 2.5 — vertical skeleton, first end-to-end demo | |
 | ⬜ Phase 3 — line-level detection and recognition | |
 | ⬜ Phase 4 — inference service and MLOps | |
@@ -106,9 +106,17 @@ was bending every training letter, as if another hand had written it:
 | **720 real letters** | **79.0%** | **90.0%** |
 
 What this is not: the accuracy on photographs. Researchers traced these letters clean and
-whole, the ink and the clay are synthetic, and only 11 of the 22 letters are among them. The
-[models package](packages/models/README.md) has the full results, and
-[ADR-0013](docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md) the
+whole, the ink and the clay are synthetic, and only 11 of the 22 letters are among them.
+
+**On photographs it fails, and we know why.** One ostracon, Arad 16, was published as a drawing, an
+infrared photograph and a colour photograph of the same letters. The network reads 65% of its
+118 letters in the drawing, 9% in infrared and 3% in colour. The real sherd is more than three
+times as grainy as the generator's clay, and the network answers "samekh" even where there is no
+letter at all. So the generator's clay is rebuilt next.
+
+The [models package](packages/models/README.md) has the full results,
+[ADR-0013](docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md) and
+[ADR-0014](docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md) the
 reasoning.
 
 ### What the generator draws
@@ -260,6 +268,13 @@ uv run python -m ktavik_models.real_hands classifier-bend-1.5 data/runs/ostraca-
 uv run python -m ktavik_models.readings classifier-bend-1.5 data/runs/ostraca-001 docs/assets/real-hands.png
 ```
 
+To read the same letters in a drawing and in photographs, and count what each photograph cost:
+
+```bash
+uv run python -m ktavik_synth.photographs data/runs/arad-16-001
+uv run python -m ktavik_models.price classifier-bend-1.5 data/runs/arad-16-001
+```
+
 To install the git hooks, once per clone:
 
 ```bash
@@ -284,11 +299,13 @@ and consequences including the costs.
 - [ADR-0011 — Judge the classifier on fonts it never saw](docs/adr/0011-judge-the-classifier-on-fonts-it-never-saw.md)
 - [ADR-0012 — Bend the training letters, as if other hands had written them](docs/adr/0012-bend-the-training-letters-as-if-other-hands-had-written-them.md)
 - [ADR-0013 — Test the classifier on real hands, written in our ink](docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)
+- [ADR-0014 — Price a photograph against a drawing of the same letters](docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)
 
 ## Roadmap
 
-Next is the rest of Phase 2: a real evaluation set, of letters cut from published
-photographs of inscriptions.
+Next is the rest of Phase 2. The first letters cut from photographs showed that the generator's
+clay is too smooth, so it is made rougher first. The real evaluation set then grows from one
+ostracon to several inscriptions.
 
 Phase 2 also measures the incumbents: Tesseract and Google Vision are run against the
 same evaluation set and their error rates recorded. No off-the-shelf Paleo-Hebrew model

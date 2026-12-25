@@ -71,7 +71,7 @@ def compare(clean: Sequence[bool], photo: Sequence[bool]) -> Price:
     both = sum(before and after for before, after in pairs)
     lost = sum(before and not after for before, after in pairs)
     gained = sum(after and not before for before, after in pairs)
-    return Price(both, lost, gained, neither=len(pairs) - both - lost - gained)
+    return Price(both, lost, gained, len(pairs) - both - lost - gained)
 
 
 def price_table(right: dict[str, list[bool]]) -> str:

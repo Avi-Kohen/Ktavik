@@ -65,8 +65,48 @@ researchers' marks with our own.
 The honest case for it: the best photographs there are. They can be studied but not shown (ADR-0007),
 so nobody could check these results by looking.
 
+## Measured (2026-12-25)
+
+The network of `classifier-bend-1.5`, trained on all eight fonts, read each of the 118 letters three
+times:
+
+| view | accuracy | what was fixed beforehand |
+|---|---:|---|
+| the drawing, in our ink on our clay | 0.653 | about 0.836 |
+| infrared photograph | 0.093 | at most 10 points below the drawing |
+| colour photograph | 0.034 | above 0.11, always answering lamed |
+
+| from the drawing to | read in both | lost | gained | read in neither | change |
+|---|---:|---:|---:|---:|---|
+| infrared | 8 | 69 | 3 | 38 | 56 points down, give or take 10 |
+| colour | 4 | 73 | 0 | 41 | 62 points down, give or take 9 |
+
+**The network does not read photographs yet.** To most letters of both it answers samekh. A few
+single experiments with the same network, each changing one thing, say why:
+
+- **In infrared it is the sherd more than the ink.** The drawing's strokes, laid on a bare part of the
+  real sherd and half as bright as it, are easy for a person to read. The network reads 0.169 of
+  them, against 0.653 on our clay. Shown the bare sherd with no letter on it, it answers samekh 115
+  times in 118. The sherd's fine grain varies by 7.7% of its brightness, and that of our clay by
+  2.2%.
+- **In colour it is the ink.** The same strokes on the bare sherd in colour are read as well as on our
+  clay, 0.653. But the real ink is only 8% darker than the sherd around it, against 25% in infrared
+  and 47% in the generator.
+- **Grey is a small part of it.** The drawn letters turned grey are read at 0.627.
+
+**The drawing missed its mark too, and the rule for that case was too narrow.** It said that the
+fault would be in how the letters were cut. The boxes are where they should be. With the strokes of
+their neighbours taken away the same letters are read at 0.737, so part of it is crowding: the boxes
+of neighbouring letters overlap in 41% of the pairs here, and in 4% of the generator's. The rest is
+probably the hand itself. Neither comes near explaining a loss of 56 points.
+
+These experiments were run once, outside the repository. The step that changes the generator brings
+them in, to measure the change with.
+
 ## Consequences
 
+- **The generator's surface is rebuilt before Phase 3**, as was fixed beforehand: rougher clay, fainter
+  ink, letters closer together. Arad 16 judges the result and is not what it is tuned on.
 - The run can be made again from the repository alone: the three pictures are vendored, with
   checksums of their pixels.
 - **One sherd, one scribe.** A score here is about Arad 16 and not about photographs in general.
@@ -74,7 +114,5 @@ so nobody could check these results by looking.
   words. No photograph should be expected to reach the drawing's score.
 - The colour photograph hides most of the letters from people too. A low score there is about the
   photograph as much as the network.
-- The figure is small: a letter is about 30 pixels high. The network was trained on letters of about
-  36, so this costs something, and the drawing does not pay it.
-- The network has only seen clay in colour, and the infrared photograph is grey. That is part of
-  what it costs.
+- The figure is small: a letter is about 30 pixels high, where the network was trained on letters of
+  about 36.
