@@ -19,6 +19,7 @@ the crops that `ktavik-synth` cuts out of synthetic lines.
   ([ADR-0011](../../docs/adr/0011-judge-the-classifier-on-fonts-it-never-saw.md)).
 - `ktavik_models.real_hands` tests a finished training on letters that people wrote
   ([ADR-0013](../../docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)).
+- `ktavik_models.readings` draws what it reads in them, mistakes included.
 
 ```
 uv run python -m ktavik_synth.glyphs configs/glyphs-002.toml
@@ -28,6 +29,7 @@ uv run python -m ktavik_models.train configs/classifier-bend-1.5.toml
 uv run python -m ktavik_models.held_out configs/classifier-bend-1.5.toml
 uv run python -m ktavik_synth.ostraca data/runs/ostraca-001
 uv run python -m ktavik_models.real_hands classifier-bend-1.5 data/runs/ostraca-001
+uv run python -m ktavik_models.readings classifier-bend-1.5 data/runs/ostraca-001 real-hands.png
 uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
 ```
 
