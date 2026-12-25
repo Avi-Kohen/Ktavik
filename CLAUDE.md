@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 2 step 3, first half: a test the classifier can fail (`ktavik_models.held_out`, ADR-0011). With each font held out in turn, macro F1 falls from 0.994 to 0.688 and accuracy from 0.996 to 0.731; the ink hands are the hardest, Qumran at 0.461 and Lachish at 0.610. |
-| **Next step** | Decide how to teach the classifier new hands before the truth set of real photographs: distort the shapes of the letters it trains on, add fonts, or go to the photographs as it is. The held-out-font score measures whether it helped. |
+| **Last completed** | Phase 2 step 3, second part: training letters are bent as if other hands had written them (`ktavik_models.hands`, ADR-0012). On fonts it never saw, the classifier went from accuracy 0.731 to 0.832 and macro F1 from 0.688 to 0.812, at strength 1.5. Lachish did not move, 0.621: its letters are built differently, and bending varies a shape but does not invent one. |
+| **Next step** | Phase 2 step 4, the truth set: decide which openly licensed photographs to cut glyphs from and how to label them (ADR-0007), then read them with the network of `classifier-bend-1.5`, and with Tesseract and Google Vision beside it. |
 | **Updated** | 2026-12-25 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
