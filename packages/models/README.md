@@ -7,6 +7,8 @@ the crops that `ktavik-synth` cuts out of synthetic lines.
 
 - `ktavik_models.crops` feeds those crops to the network: which crop comes next, how it is
   photographed, and the tensor it becomes.
+- `ktavik_models.hands` bends the training letters, as if other hands had written them
+  ([ADR-0012](../../docs/adr/0012-bend-the-training-letters-as-if-other-hands-had-written-them.md)).
 - `ktavik_models.train` trains a ResNet-18 pretrained on ImageNet on them
   ([ADR-0009](../../docs/adr/0009-fine-tune-a-pretrained-resnet-18-for-single-glyphs.md)) and
   records every training in a local MLflow
@@ -20,7 +22,8 @@ the crops that `ktavik-synth` cuts out of synthetic lines.
 uv run python -m ktavik_synth.glyphs configs/glyphs-002.toml
 uv run python -m ktavik_models.train configs/classifier-balanced.toml
 uv run python -m ktavik_models.train configs/classifier-unbalanced.toml
-uv run python -m ktavik_models.held_out configs/classifier-balanced.toml
+uv run python -m ktavik_models.train configs/classifier-bend-1.5.toml
+uv run python -m ktavik_models.held_out configs/classifier-bend-1.5.toml
 uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
 ```
 
@@ -28,31 +31,36 @@ uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
 
 Trained on `glyphs-002`, 153,457 synthetic crops, for five epochs, on an RTX 5070 in under ten
 minutes a training. Scored on 4,224 crops of text from four books that training never saw
-(2026-12-24):
+(2026-12-25):
 
 | test | macro F1 | accuracy |
 |---|---:|---:|
-| fonts seen in training, letters balanced | 0.994 | 0.996 |
-| fonts seen in training, letters as in the text | 0.992 | 0.994 |
-| **fonts never seen in training**, letters balanced | **0.688** | **0.731** |
+| fonts seen in training | 0.994 | 0.996 |
+| fonts seen in training, **training letters bent** | 0.989 | 0.993 |
+| fonts never seen in training | 0.688 | 0.731 |
+| fonts never seen in training, **training letters bent** | **0.812** | **0.832** |
 
-The network reads hands it knows almost without a mistake, and misreads about one letter in four
-in a hand that is new to it. The last row holds out each of the eight fonts in turn:
+The network reads hands it knows almost without a mistake. In a hand that is new to it, it misread
+one letter in four. Bending the letters it trains on, so that no two look alike, brought that down
+to one in six. Each of the eight fonts held out in turn:
 
-| held-out font | crops | accuracy | macro F1 |
+| held-out font | crops | accuracy | with bent letters |
 |---|---:|---:|---:|
-| Qumran, Leviticus scroll | 647 | 0.461 | 0.366 |
-| Lachish letters | 564 | 0.610 | 0.612 |
-| Paleo-Hebrew Abjad, no one inscription | 656 | 0.671 | 0.644 |
-| Mesha stele | 497 | 0.797 | 0.781 |
-| Noto Sans Phoenician, no one inscription | 589 | 0.817 | 0.755 |
-| Ahiram sarcophagus | 404 | 0.861 | 0.840 |
-| Siloam inscription | 360 | 0.864 | 0.757 |
-| Gezer calendar | 507 | 0.923 | 0.846 |
+| Qumran, Leviticus scroll | 647 | 0.461 | 0.617 |
+| Lachish letters | 564 | 0.610 | 0.621 |
+| Paleo-Hebrew Abjad, no one inscription | 656 | 0.671 | 0.907 |
+| Mesha stele | 497 | 0.797 | 0.891 |
+| Noto Sans Phoenician, no one inscription | 589 | 0.817 | 0.932 |
+| Ahiram sarcophagus | 404 | 0.861 | 0.864 |
+| Siloam inscription | 360 | 0.864 | 0.961 |
+| Gezer calendar | 507 | 0.923 | 0.957 |
 
+- The two hands written in ink with a pen, Qumran and Lachish, are the hardest. Some letters of
+  Lachish are built differently from every other font, and bending does not help there.
+- How strongly to bend was measured too: strengths 0.5, 1, 1.5 and 2 reached an accuracy of 0.761,
+  0.808, 0.832 and 0.830.
 - **Balancing the letters made no measurable difference** on known fonts: about 17 mistakes against
   25, after one training each.
-- The two hands written in ink with a pen, Qumran and Lachish, are the hardest.
 - These are still synthetic letters. Real inscriptions are measured next, on a truth set of
   photographs.
 
