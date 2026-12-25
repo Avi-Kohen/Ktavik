@@ -17,6 +17,8 @@ the crops that `ktavik-synth` cuts out of synthetic lines.
 - `ktavik_models.held_out` repeats a training with each font held out in turn, to test the network
   on hands it never saw
   ([ADR-0011](../../docs/adr/0011-judge-the-classifier-on-fonts-it-never-saw.md)).
+- `ktavik_models.real_hands` tests a finished training on letters that people wrote
+  ([ADR-0013](../../docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)).
 
 ```
 uv run python -m ktavik_synth.glyphs configs/glyphs-002.toml
@@ -24,6 +26,8 @@ uv run python -m ktavik_models.train configs/classifier-balanced.toml
 uv run python -m ktavik_models.train configs/classifier-unbalanced.toml
 uv run python -m ktavik_models.train configs/classifier-bend-1.5.toml
 uv run python -m ktavik_models.held_out configs/classifier-bend-1.5.toml
+uv run python -m ktavik_synth.ostraca data/runs/ostraca-001
+uv run python -m ktavik_models.real_hands classifier-bend-1.5 data/runs/ostraca-001
 uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
 ```
 
@@ -61,8 +65,23 @@ to one in six. Each of the eight fonts held out in turn:
   0.808, 0.832 and 0.830.
 - **Balancing the letters made no measurable difference** on known fonts: about 17 mistakes against
   25, after one training each.
-- These are still synthetic letters. Real inscriptions are measured next, on a truth set of
-  photographs.
+
+### Letters that people wrote
+
+720 letters from the Samaria and Arad ostraca, traced by researchers and written in our ink on our
+clay, so that only the hand is new (2026-12-25):
+
+| network | Arad, 427 | Samaria, 293 | together |
+|---|---:|---:|---:|
+| **trained with bent letters** | **0.883** | **0.925** | **0.900** |
+| the same, without the Lachish font | 0.796 | 0.884 | 0.832 |
+| the same, without bending | 0.742 | 0.860 | 0.790 |
+
+- Fonts it never saw, weighted by the same letters, give 0.865: real hands are no harder for it than
+  a new font.
+- Bending is worth 11 points on real hands, and was worth 10 on held-out fonts.
+- This is not the accuracy on photographs. The shapes are clean and whole, and only 11 of the 22
+  letters are among them. Photographs are measured next.
 
 PyTorch comes from its own package index, built for CUDA on Windows and for the CPU elsewhere.
 [ADR-0008](../../docs/adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md) says why.

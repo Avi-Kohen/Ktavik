@@ -23,8 +23,8 @@ derivable from the code or the git history.
 | Repo | https://github.com/avi-kohen/Ktavik · public · Apache 2.0 |
 | First showable milestone | Vertical skeleton, Phase 2.5 (~April 2027) |
 | Impressive milestone | End of Phase 3 (~July 2027) |
-| **Last completed** | Phase 2 step 3, second part: training letters are bent as if other hands had written them (`ktavik_models.hands`, ADR-0012). On fonts it never saw, the classifier went from accuracy 0.731 to 0.832 and macro F1 from 0.688 to 0.812, at strength 1.5. Lachish did not move, 0.621: its letters are built differently, and bending varies a shape but does not invent one. |
-| **Next step** | Phase 2 step 4, the truth set: decide which openly licensed photographs to cut glyphs from and how to label them (ADR-0007), then read them with the network of `classifier-bend-1.5`, and with Tesseract and Google Vision beside it. |
+| **Last completed** | Phase 2 step 4, first part: the classifier was tested on 720 real letters, traced by researchers from the Samaria and Arad ostraca and written in our ink on our clay (`ktavik_synth.ostraca`, `ktavik_models.real_hands`, ADR-0013). It read 90.0% of them, against a yardstick of 86.5% set beforehand. Without bent letters it reads 79.0%, without the Lachish font 83.2%. Only 11 of the 22 letters are there, and none is a photograph. |
+| **Next step** | Phase 2 step 4, second part, the truth set: decide which photographs to cut glyphs from and how to label them (ADR-0007), then read them with the network of `classifier-bend-1.5`, and with Tesseract and Google Vision beside it. |
 | **Updated** | 2026-12-25 |
 
 > Keep this table current. It is the fastest way for a new session to know where things stand.
@@ -73,10 +73,11 @@ splits into three parts of wildly different difficulty:
 present this project as "an AI that translates ancient Hebrew" — that claim is a lookup table
 wearing a costume, and it reads as a red flag.
 
-**2. No labeled dataset exists, so the synthetic data generator is the centerpiece.** The entire
-known corpus — Arad ostraca, Siloam inscription, Gezer calendar, Lachish letters, seals, bullae,
-Yehud coins — is a few thousand items, mostly a handful of words each. Classical supervised training
-is impossible.
+**2. No labeled dataset to train on exists, so the synthetic data generator is the centerpiece.** The
+entire known corpus — Arad ostraca, Siloam inscription, Gezer calendar, Lachish letters, seals,
+bullae, Yehud coins — is a few thousand items, mostly a handful of words each. Classical supervised
+training is impossible. The one labeled set found so far, 720 letters traced from the Samaria and
+Arad ostraca, is only big enough to test on (ADR-0013).
 
 The blueprint is *Deep Aramaic* (PLOS One, 2024): 250k synthetic images from fonts plus a
 photorealistic degradation pipeline, ResNet, 95% on real 8th-century BCE inscriptions. **The gap
