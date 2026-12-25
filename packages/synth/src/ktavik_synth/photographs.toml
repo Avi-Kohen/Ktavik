@@ -1,0 +1,52 @@
+# Ktavik: real inscriptions for testing the classifier on photographs, letter by letter.
+#
+# Each one is a folder of photographs/ that holds the same letters seen in several ways:
+#   drawing.png   the researchers' drawing of what they read
+#   infrared.png  a photograph in near infrared, where carbon ink stays black and clay turns pale
+#   colour.png    an ordinary photograph
+#   letters.jsonl one line for each letter: the line of writing it stands in, its class, its box
+#                 [left, top, right, bottom] in the drawing and in the infrared photograph, which
+#                 lie exactly on each other, and its box in the colour photograph
+#
+# Only openly licensed pictures are vendored (ADR-0007).
+#
+# Required fields:
+#   id         the folder's name
+#   object     what the photographs show, and when it was written
+#   authors    whom to credit
+#   source     the paper whose figure the pictures were cut from
+#   reading    the publication whose transcription names the letters
+#   license    of the figure, as the paper states it
+#   file_url   the paper's PDF, which holds the figure without loss
+#   sha1       checksum of that PDF
+#   letters    how many letters letters.jsonl names
+#   sha256     checksum of each picture's pixels, in RGB, and of letters.jsonl. Not of the PNG files:
+#              the same pixels can be packed in many ways, and a file can carry credentials
+#   retrieved  the date the figure and its licence were read
+#
+# How arad-16 was made. The figure is the image `pdfimages -png -f 5 -l 5` takes out of the PDF,
+# 2255 x 1088 pixels, three panels side by side. The pictures are cut from it at
+#   drawing [1530, 80, 2230, 740], infrared [777, 81, 1477, 741], colour [0, 60, 740, 800].
+# A letter's box is the box of its strokes in the drawing; strokes that touch another letter's were
+# parted by hand. The drawing leaves conjectured letters hollow, and those are left out, as are two
+# pairs of letters drawn as one shape. The colour photograph was taken from a slightly different
+# angle, so its boxes were moved by matching 295 patches of the sherd's surface between the two
+# photographs, to within a pixel.
+
+[[inscription]]
+id = "arad-16"
+object = "Arad ostracon 16, front, about 600 BCE"
+authors = "Faigenbaum-Golovin, Mendel-Geberovich, Shaus, Sober, Cordonsky, Levin, Moinester, Sass, Turkel, Piasetzky and Finkelstein"
+source = "https://doi.org/10.1371/journal.pone.0178400"
+reading = "https://doi.org/10.5615/bullamerschoorie.378.0113"
+license = "CC BY 4.0"
+file_url = "https://pmc-oa-opendata.s3.amazonaws.com/PMC5470672.1/PMC5470672.1.pdf"
+sha1 = "44dc9c25c46cfdebb82491c9571dccda4ac2102e"
+letters = 118
+retrieved = 2026-12-25
+
+[inscription.sha256]
+drawing = "eed01f33b36731df3612b7d05914a4716ed841a45127ab4c278e64ad20719d84"
+infrared = "3883792d1f973be46b841ca541f95f5a9ce0b90b1f5cd31263bee60d1a0d5722"
+colour = "48e5646c7f4a785b623b46ab58fcc2f0379af154b5376808cb7060e77cfc89a4"
+letters = "394761cf88ff7d024e1cd29be0ded7d0bb0a3ef651e415ddabe4e93f3a991b0c"
