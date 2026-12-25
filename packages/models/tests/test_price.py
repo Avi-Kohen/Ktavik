@@ -104,6 +104,14 @@ def test_every_view_is_scored_and_recorded(tracking: Path, tmp_path: Path) -> No
         assert recorded.data.metrics[f"test_accuracy_{view}"] == 0.75
 
 
+def test_the_views_are_those_of_the_run_and_the_first_is_the_clean_one(
+    tracking: Path, tmp_path: Path
+) -> None:
+    run = _run(tmp_path / "sherds-001", {"clay": [YOD, YOD], "arad-40": [YOD, YOD]})
+    lines = score_and_record("a-training", run, tracking).splitlines()
+    assert "clay to         both    lost  gained  neither  change" in lines
+
+
 def test_views_that_hold_other_letters_are_refused(tracking: Path, tmp_path: Path) -> None:
     letters = {view: [YOD, LAMED] for view in VIEWS} | {"colour": [LAMED, YOD]}
     with pytest.raises(ValueError, match="the colour does not hold the letters"):

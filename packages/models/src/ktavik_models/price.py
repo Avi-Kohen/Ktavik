@@ -9,6 +9,12 @@ letter lost and another gained leave the score as it was. So the letters are com
 how many the network read in the drawing and lost in the photograph, and how many the other way.
 
 As with ktavik_models.real_hands, these letters judge the work and never steer it.
+
+The same question can be asked about the surface alone, of a run of ktavik_synth.sherds, whose views
+are our clay and real sherds. Those are there to steer by (ADR-0015).
+
+    uv run python -m ktavik_synth.sherds data/runs/sherds-001
+    uv run python -m ktavik_models.price classifier-bend-1.5 data/runs/sherds-001
 """
 
 import argparse
@@ -20,7 +26,6 @@ from pathlib import Path
 import mlflow
 import torch
 from ktavik_synth.generate import git
-from ktavik_synth.photographs import VIEWS
 from torch import nn
 
 from ktavik_models.crops import GlyphCrops
@@ -75,7 +80,7 @@ def compare(clean: Sequence[bool], photo: Sequence[bool]) -> Price:
 
 
 def price_table(right: dict[str, list[bool]]) -> str:
-    """What each photograph cost, letter against letter, beside the drawing."""
+    """What each view cost, letter against letter, beside the first one, which is the clean one."""
     clean, *photos = right
     lines = [f"{f'{clean} to':<12}{'both':>8}{'lost':>8}{'gained':>8}{'neither':>9}  change"]
     for view in photos:
@@ -91,7 +96,9 @@ def score_photographs(
 ) -> tuple[dict[str, torch.Tensor], dict[str, list[bool]]]:
     """For each view of the run, its confusion matrix, and which of its letters were read right."""
     confusions, right, letters = {}, {}, None
-    for view in VIEWS:
+    # The views in the order the run was written in, the clean one first.
+    views = dict.fromkeys(row["font"] for _, row in GlyphCrops(run, "test").rows)
+    for view in views:
         crops = GlyphCrops(run, "test", only=view)
         numbers = [(row["text"], row["number"], row["letter"]) for _, row in crops.rows]
         if letters not in (None, numbers):
@@ -127,7 +134,7 @@ def score_and_record(training: str, run: Path, tracking_dir: Path = TRACKING_DIR
 def main() -> None:
     parser = argparse.ArgumentParser(description="Say what a photograph costs a network.")
     parser.add_argument("training", help="the name of a finished training in MLflow")
-    parser.add_argument("run", type=Path, help="a run of ktavik_synth.photographs")
+    parser.add_argument("run", type=Path, help="a run of ktavik_synth.photographs or .sherds")
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args()
     if not args.allow_dirty and git("status", "--porcelain"):
