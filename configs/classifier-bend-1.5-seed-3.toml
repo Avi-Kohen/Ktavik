@@ -1,0 +1,11 @@
+# classifier-bend-1.5.toml again, with another seed: how far a score moves by chance alone (ADR-0016).
+
+[train]
+name = "classifier-bend-1.5-seed-3"
+run = "glyphs-002"
+balanced = true
+bend = 1.5
+epochs = 5
+batch_size = 128
+learning_rate = 1e-4
+seed = 3
