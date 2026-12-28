@@ -115,7 +115,15 @@ def grain(size: tuple[int, int], rng: np.random.Generator, strength: float) -> G
     - What comes back is 1 plus strength times that. So a surface keeps its average brightness, and
       strength is how far a pixel typically strays from it: 0.3 is 30%.
     """
-    raise NotImplementedError
+    width, height = size
+    total = np.zeros((height, width), dtype=np.float32)
+    for lump in LUMPS:
+        rows, columns = math.ceil(height / lump), math.ceil(width / lump)
+        grid = rng.standard_normal((rows, columns), dtype=np.float32)
+        layer = Image.fromarray(grid).resize((width, height), Image.Resampling.BICUBIC)
+        total += np.asarray(layer, dtype=np.float32)
+    total = (total - total.mean()) / total.std()
+    return (1 + strength * total).astype(np.float32)
 
 
 def clay(size: tuple[int, int], rng: np.random.Generator, roughest: float = 0.0) -> Colour:
