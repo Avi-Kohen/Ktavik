@@ -126,6 +126,12 @@ def test_the_bent_trainings_differ_from_the_balanced_one_only_in_bending(bend: f
     assert bent == replace(straight, name=f"classifier-bend-{bend}", bend=bend)
 
 
+def test_the_rough_training_differs_from_the_bent_one_only_in_its_clay() -> None:
+    smooth = load_config(CONFIGS / "classifier-bend-1.5.toml")
+    rough = load_config(CONFIGS / "classifier-rough-0.3.toml")
+    assert rough == replace(smooth, name="classifier-rough-0.3", run="glyphs-003")
+
+
 # --- a whole training ------------------------------------------------------------------------
 
 

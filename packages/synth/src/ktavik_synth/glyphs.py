@@ -206,7 +206,7 @@ class _CutLine:
 def _cut(job: tuple[RunConfig, int, str]) -> _CutLine:
     config, line, out = job
     texts, specs, splits = inputs()
-    sample = make_sample(config.seed, line, texts, specs)
+    sample = make_sample(config.seed, line, texts, specs, roughest=config.roughest)
     located = locate_glyphs(sample)
     rows = []
     for cut in located.cuts:

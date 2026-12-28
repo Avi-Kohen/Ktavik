@@ -67,12 +67,14 @@ def make_sample(
     specs: Sequence[FontSpec],
     jitter: Jitter = DEFAULT_JITTER,
     damage: Damage = DEFAULT_DAMAGE,
+    roughest: float = 0.0,
 ) -> Sample:
     """Draw image number index of a run. It depends on no other image of the run.
 
     Every random choice comes from one RNG seeded for this image, in a fixed order: the verse,
     the font, the divider, the technique, the words, then everything write_line() draws.
-    Changing that order changes every image.
+    Changing that order changes every image. roughest is how rough clay may be, and changes nothing
+    else in the image; see degrade.clay.
     """
     seed = image_seed(run_seed, index)
     rng = random.Random(seed)
@@ -81,7 +83,7 @@ def make_sample(
     divider = rng.choice(DIVIDERS)
     technique = rng.choice(TECHNIQUES)
     line = sample_line(verse, rng)
-    written = write_line(line, spec, divider, technique, rng, jitter, damage)
+    written = write_line(line, spec, divider, technique, rng, jitter, damage, roughest)
     return Sample(
         written.image,
         written.label,

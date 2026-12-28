@@ -66,6 +66,10 @@ UNREADABLE = "?"
 # 70% nearly all. Phase 2's real images can move it.
 READABLE = 0.5
 
+# The grain of a real sherd has lumps of several sizes. These are their widths, in pixels, all
+# equally strong: that comes out between the three sherds of sherds.toml (ADR-0016).
+LUMPS = (1, 2, 4, 8)
+
 
 def fractal_noise(
     size: tuple[int, int], rng: np.random.Generator, octaves: int = 4, cells: int = 4
@@ -97,22 +101,51 @@ def to_picture(colour: Colour) -> Image.Image:
     return Image.fromarray(np.round(np.clip(colour, 0, 1) * 255).astype(np.uint8))
 
 
-def clay(size: tuple[int, int], rng: np.random.Generator) -> Colour:
-    """A fired-clay surface: a warm base colour, uneven firing, fine grain and grit."""
+def grain(size: tuple[int, int], rng: np.random.Generator, strength: float) -> Grey:
+    """A rough surface, as a number for each pixel to multiply its brightness by.
+
+    The contract, which tests/test_degrade.py checks:
+
+    - The result is a float32 array of (height, width). size is (width, height).
+    - It is a sum of layers, one for each width in LUMPS. A layer starts as a small grid of random
+      numbers from rng.standard_normal, one for each lump-by-lump square of the image, rounded up.
+      The grid is then stretched to the image's size with Image.Resampling.BICUBIC, as in
+      fractal_noise.
+    - The sum is then set to a mean of 0 and a standard deviation of 1, whatever the layers gave.
+    - What comes back is 1 plus strength times that. So a surface keeps its average brightness, and
+      strength is how far a pixel typically strays from it: 0.3 is 30%.
+    """
+    raise NotImplementedError
+
+
+def clay(size: tuple[int, int], rng: np.random.Generator, roughest: float = 0.0) -> Colour:
+    """A fired-clay surface: a warm base colour, uneven firing, a faint texture and grit.
+
+    Each surface is as rough as chance makes it, from smooth up to roughest: the strength of its
+    grain is drawn once, evenly between 0 and roughest. At 0 the clay is the smooth one that every
+    run before glyphs-003 was drawn on, and that our letters are measured on.
+    """
     width, height = size
     base = np.array(
         [rng.uniform(0.62, 0.78), rng.uniform(0.42, 0.56), rng.uniform(0.28, 0.40)],
         dtype=np.float32,
     )
     firing = fractal_noise(size, rng, octaves=3, cells=2)  # broad lighter and darker patches
-    grain = fractal_noise(size, rng, octaves=2, cells=24)  # the texture of the surface
-    shade = 0.85 + 0.25 * firing + 0.08 * (grain - 0.5)
+    texture = fractal_noise(size, rng, octaves=2, cells=24)  # faint and soft
+    shade = 0.85 + 0.25 * firing + 0.08 * (texture - 0.5)
     surface = base[np.newaxis, np.newaxis, :] * shade[:, :, np.newaxis]
 
     # Grit: a few light and dark specks, one pixel each, as temper shows on a broken sherd.
     specks = rng.random((height, width), dtype=np.float32)
     surface[specks > 0.997] *= 1.25
     surface[specks < 0.003] *= 0.6
+
+    if roughest > 0:
+        # The grain has an RNG of its own, which leaves the caller's where it was. So the colour,
+        # the ink and the damage are those of the same image on smooth clay: only the grain is new.
+        own = rng.spawn(1)[0]
+        strength = own.uniform(0, roughest)
+        surface *= grain(size, own, strength)[:, :, np.newaxis]
     return surface.astype(np.float32)
 
 
@@ -321,19 +354,20 @@ def write_line(
     rng: random.Random,
     jitter: Jitter = DEFAULT_JITTER,
     damage: Damage = DEFAULT_DAMAGE,
+    roughest: float = 0.0,
 ) -> Written:
     """Render, write and damage one line, and label what can still be read of it.
 
     The random draws go in a fixed order: the renderer's, then one seed for numpy, from which
-    come the damage, then the surface, then the writing.
+    come the damage, then the surface, then the writing. roughest is how rough clay may be; see
+    clay(). Stone has no such setting.
     """
     rendered = render_glyphs(line, spec, divider, jitter, rng)
     np_rng = np.random.default_rng(rng.getrandbits(64))
     size = rendered.image.size
     hurt = harm(size, np_rng, damage)
 
-    surface = clay if technique == "ink" else stone
-    background = surface(size, np_rng)
+    background = clay(size, np_rng, roughest) if technique == "ink" else stone(size, np_rng)
     # A fresh break is a little paler than the weathered face around it; a crack is dark.
     background = background * (1 + 0.12 * hurt.lost)[:, :, np.newaxis]
     background = background * (1 - 0.45 * hurt.cracks)[:, :, np.newaxis]
