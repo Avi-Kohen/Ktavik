@@ -39,6 +39,10 @@ uv run python -m ktavik_synth.photographs data/runs/arad-16-001
 uv run python -m ktavik_models.price classifier-bend-1.5 data/runs/arad-16-001
 uv run python -m ktavik_synth.sherds data/runs/sherds-001
 uv run python -m ktavik_models.price classifier-bend-1.5 data/runs/sherds-001
+uv run python -m ktavik_synth.glyphs configs/glyphs-003.toml
+uv run python -m ktavik_models.train configs/classifier-rough-0.3.toml
+uv run python -m ktavik_models.price classifier-rough-0.3 data/runs/sherds-001
+uv run python -m ktavik_models.price classifier-rough-0.3 data/runs/arad-16-001
 uv run mlflow ui --backend-store-uri sqlite:///data/mlflow/mlflow.db
 ```
 
@@ -97,16 +101,22 @@ clay, so that only the hand is new (2026-12-25):
 ### Letters in photographs
 
 The 118 letters of Arad ostracon 16, published as a drawing and two photographs at one scale, read
-by the network trained with bent letters (2026-12-25):
+by the network trained with bent letters, on smooth clay (2026-12-25) and on clay as grainy as real
+sherds (2026-12-29,
+[ADR-0016](../../docs/adr/0016-draw-the-clay-as-grainy-as-real-sherds.md)):
 
-| view | accuracy | lost since the drawing | gained |
-|---|---:|---:|---:|
-| the drawing, in our ink on our clay | 0.653 | | |
-| infrared photograph | 0.093 | 69 | 3 |
-| colour photograph | 0.034 | 73 | 0 |
+| view | smooth clay | rough clay | lost since the drawing | gained |
+|---|---:|---:|---:|---:|
+| the drawing, in our ink on our clay | 0.653 | 0.669 | | |
+| infrared photograph | 0.093 | 0.220 | 58 | 5 |
+| colour photograph | 0.034 | 0.195 | 64 | 8 |
 
-- It does not read photographs yet. To most of these letters it answers samekh, and to the bare sherd
-  too: the real surface is more than three times as grainy as the clay it was trained on.
+The last two columns are those of the network trained on rough clay.
+
+- It does not read photographs yet. Trained on smooth clay it answered samekh to most of these
+  letters, and to the bare sherd too. On rough clay it answers samekh to 14 of the 118 in infrared.
+  What is left is probably faint ink and crowded letters.
+- Rough clay costs nothing on the 720 letters above: 0.893, five letters fewer.
 - The drawing itself is harder than the 720 letters above. Those stood alone, and this scribe's crowd
   each other: the boxes of 41% of neighbours overlap, against 4% in the generator's lines.
 - One sherd by one scribe says nothing yet about photographs in general.
@@ -114,15 +124,15 @@ by the network trained with bent letters (2026-12-25):
 ### Known letters on real sherds
 
 The 22 letters of the eight training fonts, in the same ink, on our clay and on bare parts of three
-real sherds, read by the same network (2026-12-26). This is the development set that the generator's
-rougher clay is steered by, and the line to reach is at most 10 points below our clay on each:
+real sherds. This is the development set that the generator's rougher clay was steered by. The line to
+reach, at most 10 points below our clay on each, is 159 letters:
 
-| surface | read, of 176 | change |
+| surface | trained on smooth clay, of 176 | on rough clay |
 |---|---:|---:|
-| our clay | 176 | |
-| Samaria 14 | 156 | -11 points |
-| Samaria 18 | 93 | -47 points |
-| Arad 40, in colour | 69 | -61 points |
+| our clay | 176 | 176 |
+| Samaria 14 | 156 | 176 |
+| Samaria 18 | 93 | 168 |
+| Arad 40, in colour | 69 | 174 |
 
 PyTorch comes from its own package index, built for CUDA on Windows and for the CPU elsewhere.
 [ADR-0008](../../docs/adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md) says why.
