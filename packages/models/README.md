@@ -129,10 +129,13 @@ reach, at most 10 points below our clay on each, is 159 letters:
 
 | surface | trained on smooth clay, of 176 | on rough clay |
 |---|---:|---:|
-| our clay | 176 | 176 |
-| Samaria 14 | 156 | 176 |
-| Samaria 18 | 93 | 168 |
-| Arad 40, in colour | 69 | 174 |
+| our clay | 176, 176, 176 | 176, 176, 176 |
+| Samaria 14 | 156, 158, 162 | 176, 175, 176 |
+| Samaria 18 | 93, 93, 106 | 168, 167, 173 |
+| Arad 40, in colour | 69, 53, 94 | 174, 173, 175 |
+
+Each score is a training of its own, with another seed. The first of each three is the network that
+the other results here are from.
 
 PyTorch comes from its own package index, built for CUDA on Windows and for the CPU elsewhere.
 [ADR-0008](../../docs/adr/0008-pytorch-with-cuda-on-windows-and-cpu-elsewhere.md) says why.

@@ -78,7 +78,21 @@ On the development set, of 176 letters:
 | Samaria 18 | 93 | 168 | 159 |
 | Arad 40, in colour | 69 | 174 | 159 |
 
-**All three pass.** Then Arad 16 was read, once:
+**All three pass, and not by luck.** Both trainings were repeated twice with another seed, which draws
+other starting weights and another order of the letters. The three networks of each kind read:
+
+| surface | trained on smooth clay | on rough clay |
+|---|---:|---:|
+| our clay | 176, 176, 176 | 176, 176, 176 |
+| Samaria 14 | 156, 158, 162 | 176, 175, 176 |
+| Samaria 18 | 93, 93, 106 | 168, 167, 173 |
+| Arad 40, in colour | 69, 53, 94 | 174, 173, 175 |
+
+The worst network trained on rough clay beats the best one trained on smooth clay on every sherd, by
+13, 61 and 79 letters. It is also steadier: on Arad 40 the smooth ones are 41 letters apart, and the
+rough ones 2. A network that never met grain reads it by accident.
+
+Then Arad 16 was read, once, by the first network of each kind:
 
 | view | trained on smooth clay | on rough clay |
 |---|---:|---:|
@@ -112,4 +126,7 @@ On the development set, of 176 letters:
   the score is taken on. The score on them is therefore on the kind side; Arad 16 was not looked at.
 - **Arad 16 has now been read by two networks.** Every reading spends a little of it, so it is read
   once for each change to the generator, and never to choose between settings.
-- One training of each kind. A difference of a few letters means nothing.
+- **On Arad 16 and on the real hands there is still one network of each kind**, so their scores carry
+  a chance that was not measured. The sherds show that it can be large.
+- A network's seed is not chosen by its score. `classifier-rough-0.3`, the first one trained, stays the
+  one that goes on.
