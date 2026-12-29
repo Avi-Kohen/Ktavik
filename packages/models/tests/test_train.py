@@ -126,6 +126,20 @@ def test_the_bent_trainings_differ_from_the_balanced_one_only_in_bending(bend: f
     assert bent == replace(straight, name=f"classifier-bend-{bend}", bend=bend)
 
 
+def test_the_rough_training_differs_from_the_bent_one_only_in_its_clay() -> None:
+    smooth = load_config(CONFIGS / "classifier-bend-1.5.toml")
+    rough = load_config(CONFIGS / "classifier-rough-0.3.toml")
+    assert rough == replace(smooth, name="classifier-rough-0.3", run="glyphs-003")
+
+
+@pytest.mark.parametrize("seed", [2, 3])
+@pytest.mark.parametrize("name", ["classifier-rough-0.3", "classifier-bend-1.5"])
+def test_a_repeated_training_differs_only_in_its_seed(name: str, seed: int) -> None:
+    first = load_config(CONFIGS / f"{name}.toml")
+    again = load_config(CONFIGS / f"{name}-seed-{seed}.toml")
+    assert again == replace(first, name=f"{name}-seed-{seed}", seed=seed)
+
+
 # --- a whole training ------------------------------------------------------------------------
 
 

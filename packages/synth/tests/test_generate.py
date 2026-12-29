@@ -30,6 +30,18 @@ def test_bad_font_group_is_refused(tmp_path: Path) -> None:
         load_config(path)
 
 
+def test_a_run_is_drawn_on_smooth_clay_unless_its_config_says_otherwise() -> None:
+    assert load_config(CONFIG).roughest == 0
+    assert load_config(CONFIG.with_name("glyphs-003.toml")).roughest == 0.3
+
+
+def test_roughness_given_in_percent_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "bad.toml"
+    path.write_text('[run]\nname = "x"\nseed = 1\ncount = 5\nroughest = 30\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="roughest"):
+        load_config(path)
+
+
 def test_a_run_writes_its_images_labels_and_provenance(tmp_path: Path) -> None:
     out = generate(_small("run"), runs_dir=tmp_path, workers=2)
     rows = [json.loads(line) for line in (out / "labels.jsonl").read_text("utf-8").splitlines()]

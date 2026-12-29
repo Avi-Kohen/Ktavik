@@ -2,7 +2,7 @@ import math
 import random
 
 import numpy as np
-from ktavik_synth.degrade import carve, clay, degrade, fractal_noise, stone
+from ktavik_synth.degrade import carve, clay, degrade, fractal_noise, grain, stone
 from ktavik_synth.fonts import fonts_in_use
 from ktavik_synth.render import DEFAULT_JITTER, Line, render_line
 from PIL import Image
@@ -40,6 +40,53 @@ def test_clay_is_a_warm_colour() -> None:
     assert surface.shape == (60, 300, 3)
     red, green, blue = (float(surface[:, :, channel].mean()) for channel in range(3))
     assert red > green > blue
+
+
+def test_grain_strays_from_one_by_its_strength() -> None:
+    for strength in (0.1, 0.3):
+        rough = grain(SIZE, np.random.default_rng(0), strength)
+        assert rough.shape == (60, 300)
+        assert rough.dtype == np.float32
+        assert np.isclose(rough.mean(), 1, atol=1e-4)  # as bright on average as it was
+        assert np.isclose(rough.std(), strength, atol=1e-4)
+
+
+def test_grain_without_strength_changes_nothing() -> None:
+    assert np.array_equal(grain(SIZE, np.random.default_rng(0), 0), np.ones((60, 300)))
+
+
+def test_grain_has_lumps_of_several_sizes() -> None:
+    rough = grain(SIZE, np.random.default_rng(0), 0.2) - 1
+    # Averaging squares of four by four pixels takes white noise down to a quarter of its strength,
+    # and leaves smooth noise as it was. Grain is both, so it lands between.
+    squares = rough.reshape(15, 4, 75, 4).mean(axis=(1, 3))
+    assert 0.4 < squares.std() / rough.std() < 0.8
+
+
+def test_grain_comes_from_its_seed() -> None:
+    first = grain(SIZE, np.random.default_rng(1), 0.2)
+    assert np.array_equal(first, grain(SIZE, np.random.default_rng(1), 0.2))
+    assert not np.array_equal(first, grain(SIZE, np.random.default_rng(2), 0.2))
+
+
+def _roughness(seed: int, roughest: float) -> float:
+    """The strength of the grain that clay drew, read back by dividing the smooth clay out."""
+    smooth = clay(SIZE, np.random.default_rng(seed))
+    return float((clay(SIZE, np.random.default_rng(seed), roughest) / smooth).std())
+
+
+def test_each_clay_draws_its_own_roughness_up_to_the_roughest() -> None:
+    drawn = [_roughness(seed, 0.3) for seed in range(40)]
+    assert max(drawn) < 0.3
+    assert min(drawn) < 0.05 and max(drawn) > 0.25  # smooth and rough alike
+
+
+def test_rough_clay_leaves_the_rng_where_smooth_clay_does() -> None:
+    # So the ink that is drawn next is the same on both.
+    smooth, rough = np.random.default_rng(5), np.random.default_rng(5)
+    clay(SIZE, smooth)
+    clay(SIZE, rough, 0.3)
+    assert smooth.random() == rough.random()
 
 
 def test_degraded_line_keeps_its_size_in_colour() -> None:

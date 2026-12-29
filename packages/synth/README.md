@@ -51,6 +51,16 @@ The pictures are vendored in `src/ktavik_synth/photographs/`, cut from a figure 
   Piasetzky and Finkelstein, [Multispectral imaging reveals biblical-period inscription unnoticed for
   half a century](https://doi.org/10.1371/journal.pone.0178400), PLOS ONE, 2017, CC BY 4.0.
 
+## Rough clay
+
+A run's config can set `roughest`, the strongest grain its clay may have. Each line then draws a
+strength of its own, from smooth up to it
+([ADR-0016](../../docs/adr/0016-draw-the-clay-as-grainy-as-real-sherds.md)):
+
+```
+uv run python -m ktavik_synth.glyphs configs/glyphs-003.toml
+```
+
 ## Real sherds
 
 `ktavik_synth.sherds` writes the letters of our fonts on bare parts of real sherds, to measure how

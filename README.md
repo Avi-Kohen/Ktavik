@@ -108,16 +108,24 @@ was bending every training letter, as if another hand had written it:
 What this is not: the accuracy on photographs. Researchers traced these letters clean and
 whole, the ink and the clay are synthetic, and only 11 of the 22 letters are among them.
 
-**On photographs it fails, and we know why.** One ostracon, Arad 16, was published as a drawing, an
-infrared photograph and a colour photograph of the same letters. The network reads 65% of its
-118 letters in the drawing, 9% in infrared and 3% in colour. The real sherd is more than three
-times as grainy as the generator's clay, and the network answers "samekh" even where there is no
-letter at all. So the generator's clay is rebuilt next.
+**On photographs it still fails, and one reason is out of the way.** One ostracon, Arad 16, was
+published as a drawing, an infrared photograph and a colour photograph of the same letters. Real
+sherds are several times as grainy as the clay the network learned on, and it answered "samekh" even
+where there was no letter at all. So the generator now draws clay as grainy as theirs:
+
+| of the same letters, read right | trained on smooth clay | on rough clay |
+|---|---:|---:|
+| known letters on three real sherds | 89%, 53%, 39% | 100%, 95%, 99% |
+| Arad 16, infrared photograph | 9% | 22% |
+| Arad 16, colour photograph | 3% | 19% |
+| Arad 16, the researchers' drawing | 65% | 67% |
+
+Under dark ink the surface no longer stops it. Real ink is far fainter, and that comes next.
 
 The [models package](packages/models/README.md) has the full results,
-[ADR-0013](docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md) and
-[ADR-0014](docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md) the
-reasoning.
+[ADR-0013](docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md),
+[ADR-0014](docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md) and
+[ADR-0016](docs/adr/0016-draw-the-clay-as-grainy-as-real-sherds.md) the reasoning.
 
 ### What the generator draws
 
@@ -301,6 +309,7 @@ and consequences including the costs.
 - [ADR-0013 — Test the classifier on real hands, written in our ink](docs/adr/0013-test-the-classifier-on-real-hands-written-in-our-ink.md)
 - [ADR-0014 — Price a photograph against a drawing of the same letters](docs/adr/0014-price-a-photograph-against-a-drawing-of-the-same-letters.md)
 - [ADR-0015 — Steer the generator by known letters on real sherds](docs/adr/0015-steer-the-generator-by-known-letters-on-real-sherds.md)
+- [ADR-0016 — Draw the clay as grainy as real sherds](docs/adr/0016-draw-the-clay-as-grainy-as-real-sherds.md)
 
 ## Roadmap
 

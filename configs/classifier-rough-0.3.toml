@@ -1,0 +1,13 @@
+# The classifier of classifier-bend-1.5.toml, trained on rough clay.
+# It differs from that one in the name and in `run` alone, so the distance between their scores on
+# real sherds is what the grain is worth (ADR-0015, ADR-0016).
+
+[train]
+name = "classifier-rough-0.3"
+run = "glyphs-003"
+balanced = true
+bend = 1.5
+epochs = 5
+batch_size = 128
+learning_rate = 1e-4
+seed = 1

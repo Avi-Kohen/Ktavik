@@ -1,0 +1,16 @@
+# The crops of glyphs-002, on clay as rough as real sherds.
+# The seed and the count are those of glyphs-002, so the lines, the hands, the ink and the damage are
+# the same, crop for crop. Only the grain of the clay is new. Whatever a network trained on these
+# crops reads better or worse is what the grain is worth.
+# Its output goes to data/runs/glyphs-003/ and is versioned with DVC, not git.
+
+[run]
+name = "glyphs-003"
+seed = 1
+count = 10000  # lines, not crops
+fonts = "core"
+validation = 0.05
+roughest = 0.30  # each sherd draws its own grain, from 0 to this; the roughest measured is 0.26
+
+[test]
+books = ["esther", "song-of-songs", "lamentations", "ecclesiastes"]

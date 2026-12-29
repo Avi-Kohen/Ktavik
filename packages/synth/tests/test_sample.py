@@ -69,6 +69,19 @@ def test_sample_label_is_a_run_of_words_from_its_verse() -> None:
     assert techniques == set(TECHNIQUES)
 
 
+def test_rough_clay_changes_the_surface_and_nothing_else() -> None:
+    changed = {"ink": 0, "carving": 0}
+    for index in range(20):
+        smooth = make_sample(11, index, TEXTS, _specs())
+        rough = make_sample(11, index, TEXTS, _specs(), roughest=0.3)
+        assert (smooth.label, smooth.survivals) == (rough.label, rough.survivals)
+        assert smooth.glyphs == rough.glyphs
+        changed[smooth.technique] += smooth.image.tobytes() != rough.image.tobytes()
+        if smooth.technique == "carving":  # stone is not clay
+            assert smooth.image.tobytes() == rough.image.tobytes()
+    assert changed["ink"] > 0
+
+
 # A finished image, pinned pixel for pixel. Any change to the fonts, the corpus reduction, the
 # order of the random draws, the drawing, the surfaces or the damage shows up here as a failure.
 # When a change is intended, redraw it from the repository root and commit the new file:

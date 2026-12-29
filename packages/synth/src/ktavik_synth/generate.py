@@ -49,6 +49,7 @@ class RunConfig:
     fonts: str  # "core", or "all" for the core and experiment fonts
     validation: float
     test_books: tuple[str, ...]
+    roughest: float = 0.0  # the strongest grain that clay is drawn with; see degrade.clay
 
 
 def load_config(path: Path) -> RunConfig:
@@ -63,11 +64,14 @@ def load_config(path: Path) -> RunConfig:
         fonts=run.get("fonts", "core"),
         validation=run.get("validation", 0.05),
         test_books=tuple(data.get("test", {}).get("books", TEST_BOOKS)),
+        roughest=run.get("roughest", 0.0),
     )
     if config.fonts not in FONT_GROUPS:
         raise ValueError(f"fonts must be one of {', '.join(FONT_GROUPS)}, not {config.fonts!r}")
     if config.count < 1:
         raise ValueError(f"count must be at least 1, not {config.count}")
+    if not 0 <= config.roughest < 1:
+        raise ValueError(f"roughest is a share, from 0 to 1, not {config.roughest}")
     return config
 
 
@@ -133,7 +137,7 @@ def inputs() -> tuple[list[Verse], list[FontSpec], dict[str, Split]]:
 
 def _draw(job: tuple[RunConfig, int, str]) -> dict[str, Any]:
     config, index, out = job
-    sample = make_sample(config.seed, index, _TEXTS, _SPECS)
+    sample = make_sample(config.seed, index, _TEXTS, _SPECS, roughest=config.roughest)
     file = f"images/{index:06d}.png"
     sample.image.save(Path(out) / file)
     return {
